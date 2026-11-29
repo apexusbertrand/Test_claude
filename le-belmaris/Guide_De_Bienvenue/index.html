@@ -84,6 +84,7 @@
   .wifi figure{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.18);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
   .wifi figure img{width:157px;height:auto;border-radius:10px;background:#fff}
   .wifi figcaption{flex:1;min-width:150px;font-size:.92rem;color:var(--sand)}
+  .wifi figure.qr img{width:170px;height:170px;border-radius:12px;image-rendering:auto}
   .copy{background:var(--sand);color:var(--navy);border:0;border-radius:10px;padding:10px 14px;font-weight:600;font-family:var(--sans);font-size:.88rem;cursor:pointer;min-height:44px}
   .copy.done{background:#CDE7D2}
 
@@ -317,6 +318,10 @@
             <dd><code id="wifi-pass">belmaris62</code><button class="copy" type="button" data-copy="belmaris62">Copier</button></dd>
           </div>
         </dl>
+        <figure class="qr">
+          <img src="wifi/wifi-qr.png" width="210" height="210" alt="QR code de connexion Wi-Fi à la Livebox" loading="lazy">
+          <figcaption><strong>Connexion rapide :</strong> scannez ce QR code avec l’appareil photo de votre téléphone, puis appuyez sur le lien qui s’affiche pour vous connecter au Wi-Fi.</figcaption>
+        </figure>
         <figure>
           <img src="wifi-reseau.png" width="157" height="110" alt="Capture d’écran : le réseau Livebox-4FC0 dans la liste des réseaux Wi-Fi de l’appareil" loading="lazy">
           <figcaption>Voici comment le réseau apparaît dans la liste Wi-Fi de votre appareil.</figcaption>
