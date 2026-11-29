@@ -260,7 +260,6 @@
     <li><a href="#depart">Avant de partir</a></li>
     <li><a href="#wimereux">Wimereux</a></li>
     <li><a href="#adresses">Bonnes adresses</a></li>
-    <li><a href="#conseils">Conseils</a></li>
     <li><a href="#urgences">Urgences</a></li>
   </ul>
 </nav>
@@ -692,18 +691,6 @@
     </div>
   </section>
 
-  <!-- CONSEILS -->
-  <section class="block" id="conseils">
-    <div class="wrap">
-      <p class="eyebrow">Conseils pratiques</p>
-      <h2>Bon à savoir</h2>
-      <ul class="list">
-        <li>Le vent fait partie du charme de la Côte d’Opale. Même pendant les beaux jours, pensez à prévoir une petite veste.</li>
-        <li>Les horaires des marées peuvent transformer totalement les paysages : consultez-les avant vos promenades.</li>
-      </ul>
-    </div>
-  </section>
-
   <!-- URGENCES -->
   <section class="block" id="urgences">
     <div class="wrap">
@@ -809,12 +796,26 @@
     navList.scrollTo({ left: left, behavior: reduce ? 'auto' : 'smooth' });
   }
   function targetTop(el){ return el.getBoundingClientRect().top + window.pageYOffset - navEl.offsetHeight - 8; }
+  var settleToken = 0;
+  // si la personne fait défiler elle-même, on n'ajuste plus
+  ['wheel','touchstart','keydown'].forEach(function(ev){ window.addEventListener(ev, function(){ settleToken++; }, { passive: true }); });
   function goTo(id){
     var el = document.getElementById(id);
     if (!el) return;
     window.scrollTo({ top: targetTop(el), behavior: reduce ? 'auto' : 'smooth' });
-    // les photos chargées en différé peuvent décaler la page : on ajuste en fin de trajet
-    setTimeout(function(){ var d = targetTop(el) - window.pageYOffset; if (Math.abs(d) > 4) window.scrollTo({ top: targetTop(el), behavior: 'auto' }); }, reduce ? 50 : 900);
+    // Ajustement une fois le défilement terminé (jamais pendant : cela fausserait la position)
+    var token = ++settleToken, last = -1, still = 0, t0 = Date.now();
+    (function tick(){
+      if (token !== settleToken) return;
+      var y = window.pageYOffset;
+      still = Math.abs(y - last) < 1 ? still + 1 : 0; last = y;
+      if (still >= 8 || Date.now() - t0 > 4000) {
+        var d = targetTop(el) - y;
+        if (Math.abs(d) > 4) window.scrollTo({ top: targetTop(el), behavior: 'auto' });
+        return;
+      }
+      window.requestAnimationFrame(tick);
+    })();
     if (history.replaceState) history.replaceState(null, '', '#' + id);
   }
   document.addEventListener('click', function(e){
