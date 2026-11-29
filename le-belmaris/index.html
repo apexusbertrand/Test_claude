@@ -509,6 +509,10 @@
   .contact-wrap{max-width:640px;margin:0 auto;}
   .contact h2{text-align:center;margin-bottom:12px;font-size:clamp(1.8rem,3.4vw,2.4rem);}
   .contact-sub{text-align:center;color:var(--texte-clair);margin-bottom:44px;}
+  .contact-tel{display:inline-block;margin-top:6px;font-size:.95rem;}
+  .contact-tel a{color:var(--bleu-profond);font-weight:600;white-space:nowrap;}
+  .hp-field{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;}
+  .form-status a{color:inherit;font-weight:600;}
   form{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
   .field{display:flex;flex-direction:column;gap:6px;}
   .field.full{grid-column:1/-1;}
@@ -858,7 +862,7 @@
   <section class="contact" id="contact">
     <div class="container contact-wrap">
       <h2>Une question ?</h2>
-      <p class="contact-sub">Écrivez-nous, nous répondons rapidement.</p>
+      <p class="contact-sub">Écrivez-nous, nous répondons rapidement.<br><span class="contact-tel">Une question urgente ? Appelez <a href="tel:+33321330044">La Villa Conciergerie au 03&nbsp;21&nbsp;33&nbsp;00&nbsp;44</a>.</span></p>
       <form id="contactForm" novalidate>
         <div class="field">
           <label for="nom">Nom *</label>
@@ -879,6 +883,10 @@
           <label for="telephone">Téléphone *</label>
           <input type="tel" id="telephone" name="telephone" required autocomplete="tel">
           <span class="error-msg" id="err-telephone"></span>
+        </div>
+        <div class="hp-field" aria-hidden="true">
+          <label for="site_web">Ne pas remplir ce champ</label>
+          <input type="text" id="site_web" name="site_web" tabindex="-1" autocomplete="off">
         </div>
         <div class="field full">
           <label for="message">Message (optionnel)</label>
@@ -941,8 +949,9 @@
   "use strict";
 
   /* ============ CONFIG ============ */
-  var CONTACT_EMAIL = "bertrand.marat@gmail.com"; // adresse de réception du formulaire
-  var FORMSPREE_ENDPOINT = ""; // ex: "https://formspree.io/f/xxxxxxx" — laisser vide pour fallback mailto
+  // Le formulaire est envoyé par n8n (workflow « Site Le Belmaris — Formulaire de contact »), qui transmet le mail
+  var FORM_ENDPOINT = "https://apexus.app.n8n.cloud/webhook/contact-lebelmaris";
+  var FORM_START = Date.now();
 
   /* ============ HEADER SCROLL ============ */
   var header = document.getElementById('siteHeader');
@@ -1285,15 +1294,7 @@
     return valid;
   }
 
-  function mailtoFallback(payload){
-    var body = "Nom: " + payload.nom + "\nPrénom: " + payload.prenom +
-      "\nEmail: " + payload.email + "\nTéléphone: " + payload.telephone +
-      "\nMessage: " + (payload.message || "(aucun message)");
-    var url = "mailto:" + CONTACT_EMAIL +
-      "?subject=" + encodeURIComponent("Demande de contact — Le Belmaris") +
-      "&body=" + encodeURIComponent(body);
-    window.location.href = url;
-  }
+  var FALLBACK_HTML = 'L’envoi n’a pas abouti. Vous pouvez appeler <a href="tel:+33321330044">La Villa Conciergerie au 03&nbsp;21&nbsp;33&nbsp;00&nbsp;44</a>.';
 
   form.addEventListener('submit', function(e){
     e.preventDefault();
@@ -1309,7 +1310,9 @@
       email: document.getElementById('email').value.trim(),
       telephone: document.getElementById('telephone').value.trim(),
       message: document.getElementById('message').value.trim(),
-      _to: CONTACT_EMAIL
+      site_web: document.getElementById('site_web').value,
+      duree: Date.now() - FORM_START,
+      page: location.href
     };
 
     submitBtn.disabled = true;
@@ -1317,32 +1320,35 @@
     statusEl.className = 'form-status loading';
     statusEl.textContent = "Envoi de votre message…";
 
-    if(FORMSPREE_ENDPOINT){
-      fetch(FORMSPREE_ENDPOINT, {
-        method: 'POST',
-        headers: {'Accept':'application/json', 'Content-Type':'application/json'},
-        body: JSON.stringify(payload)
-      }).then(function(res){
-        if(!res.ok) throw new Error('form http ' + res.status);
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 20000) : null;
+    fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function(res){
+      return res.json().catch(function(){ return {}; }).then(function(data){ return { ok: res.ok, status: res.status, data: data }; });
+    }).then(function(r){
+      if (r.ok && r.data && r.data.success) {
         statusEl.className = 'form-status success';
-        statusEl.textContent = "Merci ! Votre message a bien été envoyé, nous vous répondrons rapidement.";
+        statusEl.textContent = r.data.message || "Merci ! Votre message a bien été envoyé, nous vous répondrons rapidement.";
         form.reset();
-      }).catch(function(){
+        FORM_START = Date.now();
+      } else if (r.status === 400) {
         statusEl.className = 'form-status error';
-        statusEl.textContent = "L'envoi automatique a échoué. Ouverture de votre messagerie…";
-        mailtoFallback(payload);
-      }).finally(function(){
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Envoyer le message";
-      });
-    } else {
-      // Pas de service backend configuré : fallback direct vers mailto
-      mailtoFallback(payload);
-      statusEl.className = 'form-status success';
-      statusEl.textContent = "Votre messagerie s'ouvre pour finaliser l'envoi à " + CONTACT_EMAIL + ".";
+        statusEl.textContent = (r.data && r.data.message) || "Merci de vérifier les champs du formulaire.";
+      } else {
+        throw new Error('form http ' + r.status);
+      }
+    }).catch(function(){
+      statusEl.className = 'form-status error';
+      statusEl.innerHTML = FALLBACK_HTML;
+    }).finally(function(){
+      if (timer) clearTimeout(timer);
       submitBtn.disabled = false;
       submitBtn.textContent = "Envoyer le message";
-    }
+    });
   });
 
   /* ============ FOOTER YEAR ============ */
