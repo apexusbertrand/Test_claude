@@ -10,6 +10,11 @@
 <meta name="author" content="Le Belmaris">
 <meta name="theme-color" content="#0F2B46">
 <link rel="canonical" href="https://lebelmaris.fr/">
+<link rel="alternate" hreflang="fr" href="https://lebelmaris.fr/">
+<link rel="alternate" hreflang="en" href="https://lebelmaris.fr/en/">
+<link rel="alternate" hreflang="nl" href="https://lebelmaris.fr/nl/">
+<link rel="alternate" hreflang="de" href="https://lebelmaris.fr/de/">
+<link rel="alternate" hreflang="x-default" href="https://lebelmaris.fr/">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png">
@@ -23,6 +28,9 @@
 <meta property="og:image:width" content="1350">
 <meta property="og:image:height" content="1800">
 <meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="nl_NL">
+<meta property="og:locale:alternate" content="de_DE">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Le Belmaris — Location de vacances à Wimereux">
@@ -186,6 +194,16 @@
   .nav-links{display:flex;gap:24px;}
   @media (max-width:860px){ .nav-links{display:none;} }
   header .btn-primary{padding:10px 22px;font-size:.85rem;}
+  .lang-switch{position:relative;}
+  .lang-switch summary{list-style:none;cursor:pointer;color:#fff;font-size:.85rem;font-weight:600;letter-spacing:.06em;padding:8px 10px;border:1px solid rgba(255,255,255,.55);border-radius:var(--radius);transition:color .35s ease,border-color .35s ease;}
+  .lang-switch summary::-webkit-details-marker{display:none;}
+  .lang-switch summary::after{content:' ▾';font-size:.75em;}
+  header.scrolled .lang-switch summary{color:var(--bleu-profond);border-color:rgba(15,43,70,.35);}
+  .lang-menu{position:absolute;right:0;top:calc(100% + 8px);background:#fff;border-radius:8px;box-shadow:0 10px 30px rgba(15,43,70,.18);padding:6px;min-width:150px;display:flex;flex-direction:column;}
+  .lang-menu a{color:var(--bleu-profond);text-decoration:none;font-size:.9rem;padding:9px 12px;border-radius:6px;}
+  .lang-menu a:hover{background:var(--sable);}
+  .lang-menu a[aria-current]{font-weight:700;background:var(--sable);}
+  @media (max-width:860px){ nav{gap:12px;} }
 
   /* ---------- HERO ---------- */
   .hero{
@@ -594,6 +612,15 @@
         <a class="navlink" href="#reservation">Réserver</a>
         <a class="navlink" href="#contact">Contact</a>
       </div>
+      <details class="lang-switch" translate="no">
+        <summary aria-label="Langue : français">FR</summary>
+        <div class="lang-menu">
+          <a href="/" hreflang="fr" lang="fr" aria-current="true">Français</a>
+          <a href="/en/" hreflang="en" lang="en">English</a>
+          <a href="/nl/" hreflang="nl" lang="nl">Nederlands</a>
+          <a href="/de/" hreflang="de" lang="de">Deutsch</a>
+        </div>
+      </details>
       <a href="#reservation" class="btn btn-primary">Réserver</a>
     </nav>
   </div>
@@ -1312,7 +1339,8 @@
       message: document.getElementById('message').value.trim(),
       site_web: document.getElementById('site_web').value,
       duree: Date.now() - FORM_START,
-      page: location.href
+      page: location.href,
+      langue: document.documentElement.lang
     };
 
     submitBtn.disabled = true;

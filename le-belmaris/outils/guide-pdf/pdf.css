@@ -30,7 +30,7 @@ html { font-size: 12.6px; scroll-padding-top: 0; }
 * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 body { background: #fff; line-height: 1.5; color: var(--text); }
 .wrap { max-width: none; padding: 0; }
-.skip, .toast, dialog, .copy, .noprint, .dl-hero, footer .btn { display: none !important; }
+.skip, .toast, dialog, .copy, .noprint, .dl-hero, .lang-bar, footer .btn { display: none !important; }
 .pin { animation: none !important; }
 a { color: var(--link); text-decoration: none; }
 p, li { orphans: 3; widows: 3; }
@@ -414,3 +414,15 @@ footer.back .wrap { padding: 4mm 18mm 0; }
 #regles { break-inside: avoid; margin-top: 9mm; }
 #maison details .body > .list { display: block; columns: 2; column-gap: 8mm; }
 #maison details .body > .list li { break-inside: avoid; margin-bottom: 1.3mm; }
+
+/* =================== Passe 8 : versions traduites (textes plus longs) =================== */
+#wimereux .gallery.two img { aspect-ratio: 3/1; }
+#wimereux .moment { padding: 2.2mm 3.4mm; }
+#wimereux .dgrid details { margin-top: 3.2mm; }
+#wimereux .days li { padding: .9mm 0; }
+#wimereux > .wrap > h3 { margin: 4mm 0 2.2mm !important; }
+#wimereux .gallery.two img { aspect-ratio: 3.6/1; }
+#wimereux .gallery.two figcaption { margin-top: .8mm; }
+#wimereux .moments { gap: 2.4mm !important; }
+#wimereux .dgrid { row-gap: 0 !important; }
+#wimereux .days li { padding: .6mm 0; line-height: 1.3; }

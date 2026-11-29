@@ -1,6 +1,6 @@
 // Exécuté dans la page (page.evaluate) : transforme la page web en document A4.
 // Ne retire ni n'ajoute d'information : réorganise seulement la présentation.
-async function transform({ qr, maps, pageNums, online, onlineLabel, css, backImg }) {
+async function transform({ qr, maps, pageNums, online, onlineLabel, css, backImg, S }) {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
@@ -15,12 +15,12 @@ async function transform({ qr, maps, pageNums, online, onlineLabel, css, backImg
   // 1. Couverture : lien vers la version en ligne
   const foot = el('div', 'cover-foot');
   foot.append(qrBox(online));
-  foot.append(el('div', '', `<b>Version en ligne de ce guide</b><a href="${online}">${onlineLabel}</a>`));
+  foot.append(el('div', '', `<b>${S.online}</b><a href="${online}">${onlineLabel}</a>`));
   $('.hero .wrap').append(foot);
 
   // 2. Sommaire (= barre de navigation du site, dans le même ordre)
   const nav = $('.nav');
-  const head = el('div', 'toc-head', '<p class="eyebrow">Le Belmaris · Guide de bienvenue</p><h2>Sommaire</h2>');
+  const head = el('div', 'toc-head', `<p class="eyebrow">${S.brand}</p><h2>${S.toc}</h2>`);
   nav.prepend(head);
   const links = $$('#navlist a');
   links.forEach((a, i) => {
@@ -102,9 +102,9 @@ async function transform({ qr, maps, pageNums, online, onlineLabel, css, backImg
   footer.prepend(bg);
   bg.after(el('div', 'fade'));
   const row = el('div', 'end-row');
-  row.append(qrBox(online), el('p', '', `<b>Version en ligne de ce guide</b><a href="${online}">${onlineLabel}</a>`));
+  row.append(qrBox(online), el('p', '', `<b>${S.online}</b><a href="${online}">${onlineLabel}</a>`));
   fw.innerHTML = '';
-  fw.append(el('p', 'end-eyebrow', 'Wimereux · Côte d’Opale'), el('p', 'end-title', 'Le Belmaris<br>Guide de bienvenue'), note, row);
+  fw.append(el('p', 'end-eyebrow', S.endEyebrow), el('p', 'end-title', S.endTitle), note, row);
 
   // 12. Feuille de style A4
   const st = document.createElement('style'); st.textContent = css; document.head.append(st);
