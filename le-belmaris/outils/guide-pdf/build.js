@@ -28,6 +28,9 @@ const dataUri = f => 'data:image/jpeg;base64,' + fs.readFileSync(f).toString('ba
   await page.waitForTimeout(1500);
   await page.emulateMedia({ media: 'screen' });
 
+  // Chapitres = menu du site, dans son ordre (pour le sommaire et les signets)
+  const chapters = await page.evaluate(() => Array.from(document.querySelectorAll('#navlist a')).map(a => ({ id: a.getAttribute('href').slice(1), label: a.textContent.trim() })));
+  fs.writeFileSync(path.join(__dirname, 'chapters.json'), JSON.stringify(chapters));
   const urls = await page.evaluate(() => Array.from(document.querySelectorAll('a.btn[href^="http"], .addr a')).map(a => a.href));
   urls.push(ONLINE);
   const qr = {};
@@ -35,7 +38,8 @@ const dataUri = f => 'data:image/jpeg;base64,' + fs.readFileSync(f).toString('ba
 
   const maps = [0, 1, 2].map(i => dataUri(path.join(__dirname, `assets/map-${i}.jpg`)));
   const css = fs.readFileSync(path.join(__dirname, 'pdf.css'), 'utf8');
-  const res = await page.evaluate(transform, { qr, maps, pageNums, online: ONLINE, onlineLabel: ONLINE_LABEL, css });
+  const backImg = dataUri(path.join(__dirname, 'assets/fin-digue-wimereux-pdf.jpg'));
+  const res = await page.evaluate(transform, { qr, maps, pageNums, online: ONLINE, onlineLabel: ONLINE_LABEL, css, backImg });
   await page.waitForTimeout(400);
 
   await page.pdf({ path: OUT, format: 'A4', printBackground: true, preferCSSPageSize: true, outline: true, tagged: true });

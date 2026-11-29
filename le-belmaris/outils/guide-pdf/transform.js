@@ -1,6 +1,6 @@
 // Exécuté dans la page (page.evaluate) : transforme la page web en document A4.
 // Ne retire ni n'ajoute d'information : réorganise seulement la présentation.
-async function transform({ qr, maps, pageNums, online, onlineLabel, css }) {
+async function transform({ qr, maps, pageNums, online, onlineLabel, css, backImg }) {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
@@ -92,14 +92,15 @@ async function transform({ qr, maps, pageNums, online, onlineLabel, css }) {
   });
 
   // 11. Fin du document : mention du site + lien vers la page web
-  //     (4e de couverture, sur la photo de la Pointe aux Oies déjà présente dans le guide)
+  //     (4e de couverture : photo de la digue de Wimereux fournie pour la fin du guide)
   const footer = $('footer');
   const fw = $('footer .wrap');
   const note = fw.querySelector('p:not(.noprint)');
   note.className = 'end-note';
-  const bg = el('img', 'bg'); bg.src = '../photo-16.jpg'; bg.alt = '';
+  const bg = el('img', 'bg'); bg.src = backImg; bg.alt = 'La digue de Wimereux au coucher du soleil';
   footer.classList.add('back');
   footer.prepend(bg);
+  bg.after(el('div', 'fade'));
   const row = el('div', 'end-row');
   row.append(qrBox(online), el('p', '', `<b>Version en ligne de ce guide</b><a href="${online}">${onlineLabel}</a>`));
   fw.innerHTML = '';

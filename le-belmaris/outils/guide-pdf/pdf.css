@@ -377,3 +377,40 @@ footer.back .end-row a { color: #F1E3C4; font-weight: 500; }
 /* Télécommande Orange : étiquettes « Volume » et « Chaînes » écartées */
 .shot:has(img[src*="tv-2"]) > span:nth-of-type(2) .lbl { transform: translateX(-66%); }
 .shot:has(img[src*="tv-2"]) > span:nth-of-type(3) .lbl { transform: translateX(-34%); }
+
+/* =================== Passe 6 : nouvelle structure du guide =================== */
+/* L'essentiel en deux parties */
+.part + .part { margin-top: 6mm; padding-top: 5mm; border-top: .6pt solid var(--line); break-inside: avoid; }
+h3.subhead { font-size: 13.5pt; gap: 2.5mm; margin: 0 0 3.5mm; break-after: avoid; }
+h3.subhead::before { width: 1.4mm; height: 4.6mm; border-radius: 1mm; }
+#essentiel .wifi { margin-top: 0; }
+
+/* Stationnement : places privées + parking public */
+.park.pub { background: #E4EEF3; border-color: var(--mist); margin-top: 4mm; }
+.park.pub .tag { background: #fff; color: var(--navy); }
+#stationnement .callout { margin-top: 4mm; }
+
+/* 4e de couverture : photo de la digue (paysage) en haut, texte sur fond marine */
+footer.back { display: block; }
+footer.back::after { content: none; }
+footer.back > img.bg { position: relative; inset: auto; display: block; width: 210mm; height: 172mm; object-fit: cover; object-position: 38% 60%; }
+footer.back .fade { position: absolute; left: 0; right: 0; top: 132mm; height: 41mm; background: linear-gradient(180deg, rgba(15,43,70,0) 0%, var(--navy) 100%); z-index: 1; }
+footer.back .wrap { padding: 4mm 18mm 0; }
+
+/* =================== Passe 7 : pagination de la nouvelle structure =================== */
+#regles { break-before: auto; margin-top: 12mm; }
+.part + .part { break-inside: auto; margin-top: 4.5mm; padding-top: 4mm; }
+#essentiel .actions { margin-bottom: 3.2mm; }
+#essentiel .btn { padding: 2.4mm 3mm; }
+#essentiel .btn.has-qr { padding: 1.8mm 3mm 1.8mm 1.8mm; }
+#essentiel .btn .qrbox { width: 15mm; height: 15mm; flex-basis: 15mm; }
+#essentiel .big { font-size: 17pt; }
+#essentiel .card { padding: 3mm 4.5mm; }
+#essentiel .card[style] { margin-top: 3mm !important; }
+#essentiel .steps { gap: 1.6mm; }
+#essentiel .list { gap: 1.2mm; }
+#essentiel h3.subhead { margin-bottom: 3mm; }
+.wifi { padding: 3.6mm 5.5mm 4mm; }
+#regles { break-inside: avoid; margin-top: 9mm; }
+#maison details .body > .list { display: block; columns: 2; column-gap: 8mm; }
+#maison details .body > .list li { break-inside: avoid; margin-bottom: 1.3mm; }

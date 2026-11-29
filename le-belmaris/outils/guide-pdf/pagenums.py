@@ -1,6 +1,6 @@
 import pymupdf, json, sys
 d = pymupdf.open(sys.argv[1])
-ids = json.load(open('ids.json'))
+ids = [c['id'] for c in json.load(open('chapters.json'))]
 toc = d[1]
 links = [l for l in toc.get_links() if l.get('kind') in (pymupdf.LINK_GOTO, pymupdf.LINK_NAMED)]
 links.sort(key=lambda l: l['from'].y0)
