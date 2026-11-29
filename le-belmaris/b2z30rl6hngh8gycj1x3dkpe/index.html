@@ -167,6 +167,9 @@
   .tvsteps h3{display:flex;gap:12px;align-items:center;font-size:1.2rem;margin-bottom:8px}
   .tvsteps h3::before{content:counter(t);flex:0 0 38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:1.15rem}
   .tvsteps .txt p + p{margin-top:8px}
+  .pfig{margin:12px 0 0;border-radius:12px;overflow:hidden;background:#fff}
+  .pfig img{width:100%;height:auto;display:block}
+  .pfig figcaption{font-size:.85rem;padding:6px 4px 0;color:var(--muted,#5b6b78)}
   .shot{position:relative;border-radius:12px;overflow:hidden;line-height:1.2;margin:12px auto 0;max-width:380px;background:#222}
   .shot img{width:100%;height:auto;display:block}
   .pin{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;border:4px solid #FFE600;outline:3px solid #0F2B46;border-radius:50%;box-shadow:0 0 14px rgba(0,0,0,.55);animation:pulse 1.8s ease-in-out infinite}
@@ -348,7 +351,9 @@
         <span class="tag">Véhicules hauts uniquement</span>
         <h3>La place de parking</h3>
         <p>Elle est <strong>accessible uniquement aux véhicules hauts</strong> (SUV, 4×4, monospaces…) et <strong>n’est pas adaptée aux véhicules bas de caisse</strong>.</p>
-        <p style="margin-top:8px">Emplacement et accès : <span class="todo">✗ À COMPLÉTER</span></p>
+        <p style="margin-top:8px"><strong>Où se trouve-t-elle ?</strong> Juste à côté de la maison, à droite en regardant la façade. Sur le plan ci-dessous, elle est repérée par le <strong>P</strong> bleu.</p>
+        <figure class="pfig"><img src="parking/parking-plan.jpg" width="974" height="850" loading="lazy" alt="Vue aérienne de la rue Maryse Bastié : le P bleu indique la place de parking, à côté de la maison Le Belmaris"></figure>
+        <figure class="pfig"><img src="parking/parking-photo.jpg" width="900" height="675" loading="lazy" alt="La place de parking vue depuis la rue, avec ses marquages blancs au sol"><figcaption>La place de parking vue depuis la rue.</figcaption></figure>
       </div>
 
       <div class="callout">
