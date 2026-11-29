@@ -22,7 +22,7 @@
     --radius:14px; --maxw:760px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+  html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
   body{font-family:var(--sans);color:var(--text);background:var(--cream);line-height:1.6;font-size:1rem;-webkit-font-smoothing:antialiased}
   img{max-width:100%;display:block}
   a{color:var(--link)}
@@ -179,7 +179,7 @@
   .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:999px;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .25s;z-index:200}
   .toast.show{opacity:1}
 
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
   /* ---------- Impression / PDF ---------- */
   @media print{
@@ -593,22 +593,62 @@
     });
   });
 
-  // Lien actif dans le menu
-  var links = Array.prototype.slice.call(document.querySelectorAll('#navlist a'));
-  var map = {};
-  links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (e.isIntersecting) {
-          links.forEach(function(a){ a.classList.remove('active'); a.removeAttribute('aria-current'); });
-          var a = map[e.target.id];
-          if (a) { a.classList.add('active'); a.setAttribute('aria-current','true'); a.scrollIntoView({inline:'center', block:'nearest'}); }
-        }
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    Object.keys(map).forEach(function(id){ var s = document.getElementById(id); if (s) io.observe(s); });
+  // Défilement vers une section (sans jamais être interrompu par la mise à jour du menu)
+  var navEl = document.querySelector('.nav');
+  var navList = document.getElementById('navlist');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function centerNav(a){
+    // fait défiler uniquement la barre de menu (horizontalement), jamais la page
+    var left = a.offsetLeft - (navList.clientWidth - a.offsetWidth) / 2;
+    navList.scrollTo({ left: left, behavior: reduce ? 'auto' : 'smooth' });
   }
+  function targetTop(el){ return el.getBoundingClientRect().top + window.pageYOffset - navEl.offsetHeight - 8; }
+  function goTo(id){
+    var el = document.getElementById(id);
+    if (!el) return;
+    window.scrollTo({ top: targetTop(el), behavior: reduce ? 'auto' : 'smooth' });
+    // les photos chargées en différé peuvent décaler la page : on ajuste en fin de trajet
+    setTimeout(function(){ var d = targetTop(el) - window.pageYOffset; if (Math.abs(d) > 4) window.scrollTo({ top: targetTop(el), behavior: 'auto' }); }, reduce ? 50 : 900);
+    if (history.replaceState) history.replaceState(null, '', '#' + id);
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if (!id || id === 'top' || id === 'contenu' || !document.getElementById(id)) return;
+    e.preventDefault();
+    goTo(id);
+  });
+
+  // Lien actif dans le menu : dernière section dont le haut a dépassé la barre de menu
+  var links = Array.prototype.slice.call(document.querySelectorAll('#navlist a'));
+  var sections = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); });
+  var current = null, ticking = false;
+  function updateActive(){
+    ticking = false;
+    var limit = navEl.offsetHeight + 24, idx = 0;
+    for (var i = 0; i < sections.length; i++) { if (sections[i] && sections[i].getBoundingClientRect().top <= limit) idx = i; }
+    if (window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 4) idx = sections.length - 1;
+    var firstTop = sections[0] ? sections[0].getBoundingClientRect().top : 0;
+    var a = firstTop > limit ? null : links[idx];
+    if (a === current) return;
+    current = a;
+    links.forEach(function(l){ l.classList.remove('active'); l.removeAttribute('aria-current'); });
+    if (a) { a.classList.add('active'); a.setAttribute('aria-current','true'); centerNav(a); }
+  }
+  window.addEventListener('scroll', function(){ if (!ticking) { ticking = true; window.requestAnimationFrame(updateActive); } }, { passive: true });
+  window.addEventListener('resize', updateActive);
+  updateActive();
+
+  // Lien direct avec ancre (ex. …/#wimereux) : positionnement exact une fois la page chargée
+  var userMoved = false;
+  ['wheel','touchstart','keydown','mousedown'].forEach(function(ev){ window.addEventListener(ev, function(){ userMoved = true; }, { passive: true, once: true }); });
+  function jumpToHash(){
+    if (userMoved) return;
+    var id = location.hash.slice(1), el = id && document.getElementById(id);
+    if (el && Math.abs(targetTop(el) - window.pageYOffset) > 3) window.scrollTo({ top: targetTop(el), behavior: 'auto' });
+  }
+  window.addEventListener('load', function(){ [100, 900, 2200].forEach(function(t){ setTimeout(jumpToHash, t); }); });
 
   // Photos agrandies
   var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg');
