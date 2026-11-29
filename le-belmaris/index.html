@@ -347,28 +347,28 @@
   .wcard .wsun span{display:inline-flex;align-items:center;gap:2px;}
   .wcard .wsun svg{width:11px;height:11px;margin:0;}
 
-  /* Soleil + marées, sous la bande météo */
-  .context{display:grid;grid-template-columns:minmax(0,1fr) 214px;gap:14px;padding:14px 24px 0;}
-  .ctx-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:16px 18px;color:#fff;}
-  .ctx-card h3{font-family:var(--sans);font-size:.95rem;font-weight:600;color:#fff;margin:0 0 4px;letter-spacing:.02em;display:flex;align-items:center;gap:8px;}
-  .ctx-card h3 svg{width:20px;height:20px;flex:0 0 auto;}
-  .ctx-sub{font-size:.78rem;color:var(--bleu-brume);margin:0 0 10px;}
-  .ctx-note{font-size:.74rem;color:var(--bleu-brume);line-height:1.45;margin-top:10px;}
-  .ctx-note a{color:#fff;}
-  .sun-arc{display:block;width:100%;max-width:420px;height:auto;margin:6px auto 4px;}
-  .sun-times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px;}
-  .sun-times div{background:rgba(255,255,255,.05);border-radius:10px;padding:10px 8px;text-align:center;}
-  .sun-times dt{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--bleu-brume);}
-  .sun-times dd{margin:2px 0 0;font-family:var(--serif);font-size:1.35rem;font-weight:600;color:#fff;font-variant-numeric:tabular-nums;}
-  .sun-more dd{font-family:var(--sans);font-size:1rem;color:#F6D58E;}
-  .weather-head{flex-wrap:wrap;gap:4px 16px;}
-  .ctx-tide{display:flex;flex-direction:column;align-items:center;text-align:center;}
-  .ctx-tide h3{align-self:stretch;}
-  .tide-frame{width:162px;height:350px;border:0;border-radius:6px;overflow:hidden;display:block;background:#002554;}
-  @media (max-width:640px){
-    .context{grid-template-columns:1fr;}
-    .sun-times dd{font-size:1.2rem;}
+  /* Cartes du jour (soleil, lumière, marées) dans le carrousel météo */
+  .weather-strip{align-items:stretch;}
+  .wgroup{display:contents;}
+  .wcard{display:flex;flex-direction:column;justify-content:center;}
+  .ccard{
+    flex:0 0 176px;scroll-snap-align:start;display:flex;flex-direction:column;
+    background:rgba(217,119,87,.10);border:1px solid rgba(217,119,87,.45);
+    border-radius:10px;padding:12px 12px 10px;color:#fff;text-align:left;
   }
+  .ccard .ctitle{display:flex;align-items:center;gap:6px;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:#f0c3ac;font-weight:600;}
+  .ccard .ctitle svg{width:16px;height:16px;flex:0 0 auto;margin:0;}
+  .ccard .csub{font-size:.68rem;color:rgba(255,255,255,.6);margin:2px 0 6px;}
+  .ccard .crow{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.74rem;color:var(--bleu-brume);padding:3px 0;border-top:1px solid rgba(255,255,255,.08);}
+  .ccard .crow b{font-size:.9rem;font-weight:600;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .ccard .cbig{font-family:var(--serif);font-size:1.25rem;font-weight:600;color:#F6D58E;font-variant-numeric:tabular-nums;margin:2px 0 0;white-space:nowrap;}
+  .ccard .csmall{font-size:.68rem;color:var(--bleu-brume);margin-bottom:6px;}
+  .ccard .sun-arc{display:block;width:100%;height:auto;margin:0 0 4px;}
+  .ccard.tide{flex-basis:156px;align-items:center;}
+  .ccard.tide .ctitle,.ccard.tide .csub{align-self:stretch;}
+  .tide-crop{width:130px;height:216px;overflow:hidden;border-radius:6px;background:#002554;flex:0 0 auto;}
+  .tide-crop iframe{width:162px;height:270px;border:0;display:block;transform:scale(.8);transform-origin:0 0;}
+  @media (max-width:640px){ .weather-head{flex-direction:column;align-items:flex-start;gap:2px;} }
 
   /* ---------- PRESENTATION ---------- */
   .presentation{background:var(--blanc-casse);}
@@ -633,32 +633,30 @@
         <h2>Météo, soleil et marées à Wimereux</h2>
         <span id="weatherSpan">Prévisions sur 16 jours</span>
       </div>
-      <div class="weather-strip" id="weatherStrip" aria-label="Prévisions météo à Wimereux sur 16 jours" role="list">
-        <!-- filled by JS, skeleton below as fallback -->
-      </div>
-      <div class="context">
-        <div class="ctx-card ctx-sun" aria-live="polite">
-          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#FDC351"/><g stroke="#FDC351" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>Soleil</h3>
-          <p class="ctx-sub" id="sunDate">Aujourd’hui à Wimereux</p>
+      <div class="weather-strip" id="weatherStrip" aria-label="Prévisions météo sur 16 jours, soleil et marées du jour à Wimereux" role="list">
+        <div class="wgroup" id="wToday"></div>
+        <div class="ccard sun" role="listitem">
+          <div class="ctitle"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#FDC351"/><g stroke="#FDC351" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>Soleil</div>
+          <div class="csub" id="sunDate">Aujourd’hui</div>
           <div id="sunArc"></div>
-          <dl class="sun-times">
-            <div><dt>Lever</dt><dd id="sunRise">--:--</dd></div>
-            <div><dt>Coucher</dt><dd id="sunSet">--:--</dd></div>
-            <div><dt>Durée du jour</dt><dd id="dayLen">--</dd></div>
-          </dl>
-          <dl class="sun-times sun-more">
-            <div><dt>Premières lueurs</dt><dd id="sunDawn">--:--</dd></div>
-            <div><dt>Heure dorée</dt><dd id="sunGold">--:--</dd></div>
-            <div><dt>Dernières lueurs</dt><dd id="sunDusk">--:--</dd></div>
-          </dl>
-          <p class="ctx-note">Heures locales calculées pour Wimereux. L’heure dorée est la lumière chaude de fin de journée, idéale pour les photos de coucher de soleil sur la digue ou à la Pointe aux Oies. Lever et coucher figurent aussi pour chaque jour dans les prévisions ci-dessus.</p>
+          <div class="crow"><span>Lever</span><b id="sunRise">--:--</b></div>
+          <div class="crow"><span>Coucher</span><b id="sunSet">--:--</b></div>
+          <div class="crow"><span>Durée du jour</span><b id="dayLen">--</b></div>
         </div>
-        <div class="ctx-card ctx-tide">
-          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2" fill="none" stroke="#7FA8C0" stroke-width="1.8" stroke-linecap="round"/><path d="M2 19.5c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2" fill="none" stroke="#4FA3D8" stroke-width="1.8" stroke-linecap="round"/><path d="M12 3v7m-3-3 3 3 3-3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Marées</h3>
-          <p class="ctx-sub">Horaires officiels du Shom</p>
-          <iframe class="tide-frame" title="Horaires des marées à Boulogne-sur-Mer (Shom)" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" srcdoc="<!doctype html><html><head><meta charset='utf-8'><style>html,body{margin:0;background:#002554;overflow:hidden}</style></head><body><script src='https://services.data.shom.fr/hdm/vignette/petite/BOULOGNE-SUR-MER?locale=fr'></script></body></html>"></iframe>
-          <p class="ctx-note">Port de référence : Boulogne-sur-Mer, voisin de Wimereux. <a href="https://maree.shom.fr/harbor/BOULOGNE-SUR-MER" target="_blank" rel="noopener">Marées des 7 prochains jours</a></p>
+        <div class="ccard light" role="listitem">
+          <div class="ctitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h18" stroke="#7FA8C0" stroke-width="1.8" stroke-linecap="round"/><path d="M6.5 17a5.5 5.5 0 0111 0" fill="#F0A27F"/><g stroke="#F6D58E" stroke-width="1.6" stroke-linecap="round"><path d="M12 6.5V9M5.2 9.6l1.7 1.6M18.8 9.6l-1.7 1.6M2.5 14h1.8M19.7 14h1.8"/></g></svg>Lumière</div>
+          <div class="csub">Couchers de soleil</div>
+          <div class="cbig" id="sunGold">--:--</div>
+          <div class="csmall">Heure dorée du soir</div>
+          <div class="crow"><span>Premières lueurs</span><b id="sunDawn">--:--</b></div>
+          <div class="crow"><span>Dernières lueurs</span><b id="sunDusk">--:--</b></div>
         </div>
+        <div class="ccard tide" role="listitem">
+          <div class="ctitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2" fill="none" stroke="#7FA8C0" stroke-width="1.8" stroke-linecap="round"/><path d="M2 19.5c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2" fill="none" stroke="#4FA3D8" stroke-width="1.8" stroke-linecap="round"/><path d="M12 3v7m-3-3 3 3 3-3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Marées</div>
+          <div class="csub" title="Port de référence voisin de Wimereux, heure légale">Boulogne-sur-Mer</div>
+          <div class="tide-crop"><iframe title="Horaires officiels des marées à Boulogne-sur-Mer (Shom)" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" srcdoc="<!doctype html><html><head><meta charset='utf-8'><style>html,body{margin:0;background:#002554;overflow:hidden}iframe{display:block}</style></head><body><script src='https://services.data.shom.fr/hdm/vignette/petite/BOULOGNE-SUR-MER?locale=fr'></script><script>(function(){var f=document.querySelector('iframe');if(!f)return;function crop(){try{var t=f.contentDocument.querySelector('#data-container .hlt');if(t)f.style.marginTop='-'+Math.round(t.getBoundingClientRect().top)+'px';}catch(e){}}f.style.marginTop='-81px';f.addEventListener('load',crop);[300,1000,2500].forEach(function(ms){setTimeout(crop,ms);});})()</script></body></html>"></iframe></div>
+        </div>
+        <div class="wgroup" id="wDays"></div>
       </div>
     </div>
   </section>
@@ -996,6 +994,7 @@
   var WEATHER_URL = "https://api.open-meteo.com/v1/forecast?latitude=50.7798027&longitude=1.6136528&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe/Paris&forecast_days=16";
   var weatherSection = document.getElementById('weatherSection');
   var weatherStrip = document.getElementById('weatherStrip');
+  var wToday = document.getElementById('wToday'), wDays = document.getElementById('wDays');
   var JOURS = ["dim.","lun.","mar.","mer.","jeu.","ven.","sam."];
 
   function renderSkeleton(){
@@ -1008,7 +1007,8 @@
                 '<div class="skel-line" style="width:50%"></div>' +
               '</div>';
     }
-    weatherStrip.innerHTML = html;
+    wToday.innerHTML = html.slice(0, html.indexOf('</div></div>') + 12);
+    wDays.innerHTML = html.slice(html.indexOf('</div></div>') + 12);
   }
 
   function weatherIcon(code){
@@ -1074,22 +1074,19 @@
     document.getElementById('dayLen').textContent = Math.floor(mins/60) + ' h ' + String(mins%60).padStart(2,'0');
     var civ = sunTimes(today, -6), gold = sunTimes(today, 6);
     document.getElementById('sunDawn').textContent = hm(civ.rise);
-    document.getElementById('sunGold').textContent = hm(gold.set) + ' – ' + hm(t.set);
+    document.getElementById('sunGold').textContent = hm(gold.set) + '–' + hm(t.set);
     document.getElementById('sunDusk').textContent = hm(civ.set);
-    document.getElementById('sunDate').textContent = 'Aujourd’hui à Wimereux, ' + now.toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long', timeZone:'Europe/Paris' });
+    document.getElementById('sunDate').textContent = now.toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long', timeZone:'Europe/Paris' });
     // arc de course du soleil, avec sa position actuelle
     var f = (now - t.rise)/(t.set - t.rise), day = f >= 0 && f <= 1;
-    var cx = 20 + 280*Math.min(1, Math.max(0, f)), cy = 100 - 78*Math.sin(Math.PI*Math.min(1, Math.max(0, f)));
+    var x = 10 + 140*Math.min(1, Math.max(0, f)), y = 46 - 38*Math.sin(Math.PI*Math.min(1, Math.max(0, f)));
     document.getElementById('sunArc').innerHTML =
-      '<svg class="sun-arc" viewBox="0 0 320 118" role="img" aria-label="Course du soleil aujourd’hui' + (day ? ' : il est actuellement levé' : ' : il est couché') + '">' +
-        '<defs><linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDC351" stop-opacity=".22"/><stop offset="1" stop-color="#FDC351" stop-opacity="0"/></linearGradient></defs>' +
-        '<path d="M20 100 Q160 -56 300 100 Z" fill="url(#skyg)"/>' +
-        '<path d="M20 100 Q160 -56 300 100" fill="none" stroke="rgba(253,195,81,.55)" stroke-width="2" stroke-dasharray="4 5"/>' +
-        '<line x1="8" y1="100" x2="312" y2="100" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/>' +
-        '<text x="20" y="116" fill="#7FA8C0" font-size="11" text-anchor="middle">' + hm(t.rise) + '</text>' +
-        '<text x="300" y="116" fill="#7FA8C0" font-size="11" text-anchor="middle">' + hm(t.set) + '</text>' +
-        (day ? '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="13" fill="#FDC351" opacity=".25"/><circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="8" fill="#FDC351"/>'
-             : '<text x="160" y="72" fill="#C9D6E2" font-size="12" text-anchor="middle">Le soleil est couché</text>') +
+      '<svg class="sun-arc" viewBox="0 0 160 52" role="img" aria-label="Course du soleil aujourd’hui' + (day ? ' : il est levé' : ' : il est couché') + '">' +
+        '<path d="M10 46 Q80 -30 150 46 Z" fill="rgba(253,195,81,.14)"/>' +
+        '<path d="M10 46 Q80 -30 150 46" fill="none" stroke="rgba(253,195,81,.6)" stroke-width="1.5" stroke-dasharray="3 4"/>' +
+        '<line x1="2" y1="46" x2="158" y2="46" stroke="rgba(255,255,255,.3)"/>' +
+        (day ? '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="9" fill="#FDC351" opacity=".25"/><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="5.5" fill="#FDC351"/>'
+             : '<text x="80" y="36" fill="#C9D6E2" font-size="10" text-anchor="middle">Soleil couché</text>') +
       '</svg>';
   }
   renderSun();
@@ -1123,11 +1120,14 @@
                   (function(){ var st = sunTimes(dateStr); return '<div class="wsun" aria-label="Soleil : lever '+hm(st.rise)+', coucher '+hm(st.set)+'"><span>'+SUN_UP+hm(st.rise)+'</span><span>'+SUN_DOWN+hm(st.set)+'</span></div>'; })() +
                 '</div>';
       }
-      weatherStrip.innerHTML = html;
+      var cut = html.indexOf('<div class="wcard', 1);
+      wToday.innerHTML = cut > 0 ? html.slice(0, cut) : html;
+      wDays.innerHTML = cut > 0 ? html.slice(cut) : '';
+      weatherStrip.scrollLeft = 0;   // le navigateur peut garder l’accroche sur une autre carte
     }).catch(function(){
       // sans prévisions, on garde le soleil et les marées
-      weatherStrip.style.display = 'none';
-      var sp = document.getElementById('weatherSpan'); if (sp) sp.textContent = '';
+      wToday.innerHTML = ''; wDays.innerHTML = '';
+      var sp = document.getElementById('weatherSpan'); if (sp) sp.textContent = 'Soleil et marées du jour';
     });
   }
   loadWeather();
