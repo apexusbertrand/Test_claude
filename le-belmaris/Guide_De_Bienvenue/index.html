@@ -60,12 +60,18 @@
   .intro .accent{font-family:var(--serif);font-style:italic;color:var(--navy);font-size:1.2rem;margin-top:6px}
   .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px}
   .card + .card{margin-top:12px}
+  .grid2 > .card + .card{margin-top:0}
   .grid2{display:grid;gap:12px}
   @media(min-width:640px){.grid2{grid-template-columns:1fr 1fr}}
   .kicker{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--brass-text);margin-bottom:6px}
   .big{font-family:var(--serif);font-size:2rem;color:var(--navy);font-weight:600;line-height:1.1}
   .muted{color:var(--soft)}
   .small{font-size:.92rem}
+
+  /* Sous-parties d'un chapitre */
+  .part + .part{margin-top:34px;padding-top:26px;border-top:1px solid var(--line)}
+  h3.subhead{display:flex;align-items:center;gap:10px;font-size:1.35rem;margin:0 0 14px}
+  h3.subhead::before{content:'';flex:0 0 auto;width:5px;height:1.2em;border-radius:3px;background:var(--coral)}
 
   /* Actions rapides */
   .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
@@ -276,13 +282,14 @@
       <p class="eyebrow">Les informations essentielles</p>
       <h2>L’essentiel de votre séjour</h2>
 
+      <div class="part" id="accueil">
+        <h3 class="subhead">Conciergerie, contacts et horaires</h3>
       <div class="actions" aria-label="Contacts rapides">
         <a class="btn btn-navy" href="tel:+33665188820">Appeler Pauline<small>06 65 18 88 20</small></a>
         <a class="btn btn-navy" href="tel:+33658291666">Appeler Théo<small>06 58 29 16 66</small></a>
         <a class="btn btn-line" href="tel:+33321330044">La Villa Conciergerie<small>03 21 33 00 44</small></a>
         <a class="btn btn-coral" href="https://www.google.com/maps/dir/?api=1&destination=50.7798027,1.6136528" target="_blank" rel="noopener noreferrer">Itinéraire<small>vers le Belmaris</small></a>
       </div>
-
       <div class="grid2">
         <div class="card">
           <p class="kicker">Arrivée</p>
@@ -298,7 +305,14 @@
         </div>
       </div>
       <p class="small muted" style="margin-top:10px">Horaires de la conciergerie : <strong>24h/24, 7j/7</strong> · <a href="https://www.lavilla-conciergerie.fr/#contact" target="_blank" rel="noopener noreferrer">Contacter la conciergerie en ligne</a></p>
-
+      <div class="card" style="margin-top:12px">
+        <p class="kicker">Contacts</p>
+        <ul class="list">
+          <li><strong>Pauline</strong> — <a href="tel:+33665188820">06 65 18 88 20</a> · <a href="https://wa.me/33665188820" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+          <li><strong>Théo</strong> — <a href="tel:+33658291666">06 58 29 16 66</a> · <a href="https://wa.me/33658291666" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+          <li><strong>La Villa Conciergerie</strong> — <a href="tel:+33321330044">03 21 33 00 44</a> (24h/24, 7j/7) · <a href="https://www.lavilla-conciergerie.fr/#contact" target="_blank" rel="noopener noreferrer">Contact en ligne</a></li>
+        </ul>
+      </div>
       <div class="card" style="margin-top:12px">
         <p class="kicker">Pour bien commencer</p>
         <ol class="steps">
@@ -309,7 +323,11 @@
         </ol>
       </div>
 
-      <div class="wifi" role="group" aria-label="Connexion Wi-Fi">
+      </div>
+
+      <div class="part" id="wifi">
+        <h3 class="subhead">Wi-Fi</h3>
+      <div class="wifi" style="margin-top:0" role="group" aria-label="Connexion Wi-Fi">
         <p class="kicker">Wi-Fi haut débit</p>
         <dl>
           <div>
@@ -331,13 +349,6 @@
         </figure>
       </div>
 
-      <div class="card" style="margin-top:12px">
-        <p class="kicker">Contacts</p>
-        <ul class="list">
-          <li><strong>Pauline</strong> — <a href="tel:+33665188820">06 65 18 88 20</a> · <a href="https://wa.me/33665188820" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
-          <li><strong>Théo</strong> — <a href="tel:+33658291666">06 58 29 16 66</a> · <a href="https://wa.me/33658291666" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
-          <li><strong>La Villa Conciergerie</strong> — <a href="tel:+33321330044">03 21 33 00 44</a> (24h/24, 7j/7) · <a href="https://www.lavilla-conciergerie.fr/#contact" target="_blank" rel="noopener noreferrer">Contact en ligne</a></li>
-        </ul>
       </div>
     </div>
   </section>
