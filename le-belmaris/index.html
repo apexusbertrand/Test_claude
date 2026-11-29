@@ -363,7 +363,6 @@
   .ccard .crow b{font-size:.9rem;font-weight:600;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap;}
   .ccard .cbig{font-family:var(--serif);font-size:1.25rem;font-weight:600;color:#F6D58E;font-variant-numeric:tabular-nums;margin:2px 0 0;white-space:nowrap;}
   .ccard .csmall{font-size:.68rem;color:var(--bleu-brume);margin-bottom:6px;}
-  .ccard .sun-arc{display:block;width:100%;height:auto;margin:0 0 4px;}
   .ccard.tide{flex-basis:156px;align-items:center;}
   .ccard.tide .ctitle,.ccard.tide .csub{align-self:stretch;}
   .tide-crop{width:130px;height:216px;overflow:hidden;border-radius:6px;background:#002554;flex:0 0 auto;}
@@ -633,16 +632,8 @@
         <h2>Météo, soleil et marées à Wimereux</h2>
         <span id="weatherSpan">Prévisions sur 16 jours</span>
       </div>
-      <div class="weather-strip" id="weatherStrip" aria-label="Prévisions météo sur 16 jours, soleil et marées du jour à Wimereux" role="list">
+      <div class="weather-strip" id="weatherStrip" aria-label="Prévisions météo sur 16 jours, lumière et marées du jour à Wimereux" role="list">
         <div class="wgroup" id="wToday"></div>
-        <div class="ccard sun" role="listitem">
-          <div class="ctitle"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#FDC351"/><g stroke="#FDC351" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>Soleil</div>
-          <div class="csub" id="sunDate">Aujourd’hui</div>
-          <div id="sunArc"></div>
-          <div class="crow"><span>Lever</span><b id="sunRise">--:--</b></div>
-          <div class="crow"><span>Coucher</span><b id="sunSet">--:--</b></div>
-          <div class="crow"><span>Durée du jour</span><b id="dayLen">--</b></div>
-        </div>
         <div class="ccard light" role="listitem">
           <div class="ctitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h18" stroke="#7FA8C0" stroke-width="1.8" stroke-linecap="round"/><path d="M6.5 17a5.5 5.5 0 0111 0" fill="#F0A27F"/><g stroke="#F6D58E" stroke-width="1.6" stroke-linecap="round"><path d="M12 6.5V9M5.2 9.6l1.7 1.6M18.8 9.6l-1.7 1.6M2.5 14h1.8M19.7 14h1.8"/></g></svg>Lumière</div>
           <div class="csub">Couchers de soleil</div>
@@ -1067,27 +1058,11 @@
   var SUN_UP = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 9.5V3M3.5 5.5 6 3l2.5 2.5" fill="none" stroke="#F6D58E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var SUN_DOWN = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2.5V9M3.5 6.5 6 9l2.5-2.5" fill="none" stroke="#F0A27F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function renderSun(){
-    var now = new Date(), today = parisDate(now), t = sunTimes(today);
-    document.getElementById('sunRise').textContent = hm(t.rise);
-    document.getElementById('sunSet').textContent = hm(t.set);
-    var mins = Math.round((t.set - t.rise)/60000);
-    document.getElementById('dayLen').textContent = Math.floor(mins/60) + ' h ' + String(mins%60).padStart(2,'0');
+    var today = parisDate(new Date()), t = sunTimes(today);
     var civ = sunTimes(today, -6), gold = sunTimes(today, 6);
     document.getElementById('sunDawn').textContent = hm(civ.rise);
     document.getElementById('sunGold').textContent = hm(gold.set) + '–' + hm(t.set);
     document.getElementById('sunDusk').textContent = hm(civ.set);
-    document.getElementById('sunDate').textContent = now.toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long', timeZone:'Europe/Paris' });
-    // arc de course du soleil, avec sa position actuelle
-    var f = (now - t.rise)/(t.set - t.rise), day = f >= 0 && f <= 1;
-    var x = 10 + 140*Math.min(1, Math.max(0, f)), y = 46 - 38*Math.sin(Math.PI*Math.min(1, Math.max(0, f)));
-    document.getElementById('sunArc').innerHTML =
-      '<svg class="sun-arc" viewBox="0 0 160 52" role="img" aria-label="Course du soleil aujourd’hui' + (day ? ' : il est levé' : ' : il est couché') + '">' +
-        '<path d="M10 46 Q80 -30 150 46 Z" fill="rgba(253,195,81,.14)"/>' +
-        '<path d="M10 46 Q80 -30 150 46" fill="none" stroke="rgba(253,195,81,.6)" stroke-width="1.5" stroke-dasharray="3 4"/>' +
-        '<line x1="2" y1="46" x2="158" y2="46" stroke="rgba(255,255,255,.3)"/>' +
-        (day ? '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="9" fill="#FDC351" opacity=".25"/><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="5.5" fill="#FDC351"/>'
-             : '<text x="80" y="36" fill="#C9D6E2" font-size="10" text-anchor="middle">Soleil couché</text>') +
-      '</svg>';
   }
   renderSun();
   setInterval(renderSun, 5*60*1000);
