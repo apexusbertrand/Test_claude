@@ -107,10 +107,12 @@
   .park + .park{margin-top:12px}
   .park.ok{background:var(--ok);border-color:var(--ok-bar)}
   .park.warn{background:var(--warn);border-color:var(--warn-bar)}
+  .park.pub{background:#E4EEF3;border-color:var(--mist);margin-top:14px}
   .park h3{font-size:1.25rem;margin-bottom:6px}
   .tag{display:inline-block;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:10px}
   .park.ok .tag{background:#fff;color:#2F5A3D}
   .park.warn .tag{background:#fff;color:#8A3B1B}
+  .park.pub .tag{background:#fff;color:var(--navy)}
   .park ul{margin:8px 0 0 18px}
 
   /* Listes */
@@ -358,25 +360,30 @@
     <div class="wrap">
       <p class="eyebrow">Garer votre véhicule</p>
       <h2>Stationnement</h2>
-      <p style="margin-bottom:14px">Le Belmaris dispose de <strong>3 places de parking</strong> : 2 pour tous les véhicules et 1 réservée aux véhicules hauts. Merci de choisir en fonction de la hauteur de votre véhicule.</p>
+      <p style="margin-bottom:14px">Le Belmaris dispose de <strong>3 places de parking privées</strong> : 2 pour tous les véhicules et 1 réservée aux véhicules hauts. Merci de choisir en fonction de la hauteur de votre véhicule. Un <strong>parking public</strong>, juste à côté, offre aussi 4 places supplémentaires possibles.</p>
 
       <div class="park ok">
-        <span class="tag">Tous véhicules</span>
+        <span class="tag">Privé · Tous véhicules</span>
         <h3>2 places devant la maison</h3>
         <p>Ces 2 places sont <strong>adaptées à tous les véhicules</strong>, y compris les voitures basses.</p>
       </div>
 
       <div class="park warn">
-        <span class="tag">Véhicules hauts uniquement</span>
+        <span class="tag">Privé · Véhicules hauts uniquement</span>
         <h3>1 place derrière le portail</h3>
         <p>Elle est <strong>accessible uniquement aux véhicules hauts</strong> (SUV, 4×4, monospaces…) : <strong>la pente n’est pas adaptée aux véhicules bas de caisse</strong>.</p>
-        <p style="margin-top:8px"><strong>Où se trouve-t-elle ?</strong> Juste à côté de la maison, à droite en regardant la façade. Sur le plan ci-dessous, elle est repérée par le <strong>P</strong> bleu.</p>
-        <figure class="pfig"><img src="parking/parking-plan.jpg" width="974" height="850" loading="lazy" alt="Vue aérienne de la rue Maryse Bastié : le P bleu indique la place de parking, à côté de la maison Le Belmaris"></figure>
-        <figure class="pfig"><img src="parking/parking-photo.jpg" width="900" height="675" loading="lazy" alt="La place de parking vue depuis la rue, avec ses marquages blancs au sol"><figcaption>La place de parking vue depuis la rue.</figcaption></figure>
       </div>
 
       <div class="callout">
         <strong>Votre véhicule est bas ?</strong> Garez-vous sur l’une des 2 places devant la maison. En cas de doute, c’est toujours le bon choix.
+      </div>
+
+      <div class="park pub">
+        <span class="tag">Parking public</span>
+        <h3>4 places supplémentaires possibles</h3>
+        <p>Un parking public se trouve <strong>juste à côté de la maison</strong>, à droite en regardant la façade. Sur le plan ci-dessous, il est repéré par le <strong>P</strong> bleu.</p>
+        <figure class="pfig"><img src="parking/parking-plan.jpg" width="974" height="850" loading="lazy" alt="Vue aérienne de la rue Maryse Bastié : le P bleu indique le parking public, à côté de la maison Le Belmaris"></figure>
+        <figure class="pfig"><img src="parking/parking-photo.jpg" width="900" height="675" loading="lazy" alt="Le parking public vu depuis la rue, avec ses marquages blancs au sol"><figcaption>Le parking public vu depuis la rue.</figcaption></figure>
       </div>
     </div>
   </section>
