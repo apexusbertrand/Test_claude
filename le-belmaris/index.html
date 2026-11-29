@@ -343,6 +343,32 @@
   }
   @keyframes pulse{ 0%,100%{opacity:.5;} 50%{opacity:1;} }
   .weather.hidden{display:none;}
+  .wcard .wsun{display:flex;justify-content:center;gap:6px;margin-top:6px;font-size:.66rem;color:#F6D58E;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .wcard .wsun span{display:inline-flex;align-items:center;gap:2px;}
+  .wcard .wsun svg{width:11px;height:11px;margin:0;}
+
+  /* Soleil + marées, sous la bande météo */
+  .context{display:grid;grid-template-columns:minmax(0,1fr) 214px;gap:14px;padding:14px 24px 0;}
+  .ctx-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:16px 18px;color:#fff;}
+  .ctx-card h3{font-family:var(--sans);font-size:.95rem;font-weight:600;color:#fff;margin:0 0 4px;letter-spacing:.02em;display:flex;align-items:center;gap:8px;}
+  .ctx-card h3 svg{width:20px;height:20px;flex:0 0 auto;}
+  .ctx-sub{font-size:.78rem;color:var(--bleu-brume);margin:0 0 10px;}
+  .ctx-note{font-size:.74rem;color:var(--bleu-brume);line-height:1.45;margin-top:10px;}
+  .ctx-note a{color:#fff;}
+  .sun-arc{display:block;width:100%;max-width:420px;height:auto;margin:6px auto 4px;}
+  .sun-times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px;}
+  .sun-times div{background:rgba(255,255,255,.05);border-radius:10px;padding:10px 8px;text-align:center;}
+  .sun-times dt{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--bleu-brume);}
+  .sun-times dd{margin:2px 0 0;font-family:var(--serif);font-size:1.35rem;font-weight:600;color:#fff;font-variant-numeric:tabular-nums;}
+  .sun-more dd{font-family:var(--sans);font-size:1rem;color:#F6D58E;}
+  .weather-head{flex-wrap:wrap;gap:4px 16px;}
+  .ctx-tide{display:flex;flex-direction:column;align-items:center;text-align:center;}
+  .ctx-tide h3{align-self:stretch;}
+  .tide-frame{width:162px;height:350px;border:0;border-radius:6px;overflow:hidden;display:block;background:#002554;}
+  @media (max-width:640px){
+    .context{grid-template-columns:1fr;}
+    .sun-times dd{font-size:1.2rem;}
+  }
 
   /* ---------- PRESENTATION ---------- */
   .presentation{background:var(--blanc-casse);}
@@ -604,11 +630,35 @@
   <section class="weather" id="weatherSection">
     <div class="container">
       <div class="weather-head">
-        <h2>Météo à Wimereux</h2>
-        <span>Prévisions sur 16 jours</span>
+        <h2>Météo, soleil et marées à Wimereux</h2>
+        <span id="weatherSpan">Prévisions sur 16 jours</span>
       </div>
       <div class="weather-strip" id="weatherStrip" aria-label="Prévisions météo à Wimereux sur 16 jours" role="list">
         <!-- filled by JS, skeleton below as fallback -->
+      </div>
+      <div class="context">
+        <div class="ctx-card ctx-sun" aria-live="polite">
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#FDC351"/><g stroke="#FDC351" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>Soleil</h3>
+          <p class="ctx-sub" id="sunDate">Aujourd’hui à Wimereux</p>
+          <div id="sunArc"></div>
+          <dl class="sun-times">
+            <div><dt>Lever</dt><dd id="sunRise">--:--</dd></div>
+            <div><dt>Coucher</dt><dd id="sunSet">--:--</dd></div>
+            <div><dt>Durée du jour</dt><dd id="dayLen">--</dd></div>
+          </dl>
+          <dl class="sun-times sun-more">
+            <div><dt>Premières lueurs</dt><dd id="sunDawn">--:--</dd></div>
+            <div><dt>Heure dorée</dt><dd id="sunGold">--:--</dd></div>
+            <div><dt>Dernières lueurs</dt><dd id="sunDusk">--:--</dd></div>
+          </dl>
+          <p class="ctx-note">Heures locales calculées pour Wimereux. L’heure dorée est la lumière chaude de fin de journée, idéale pour les photos de coucher de soleil sur la digue ou à la Pointe aux Oies. Lever et coucher figurent aussi pour chaque jour dans les prévisions ci-dessus.</p>
+        </div>
+        <div class="ctx-card ctx-tide">
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2" fill="none" stroke="#7FA8C0" stroke-width="1.8" stroke-linecap="round"/><path d="M2 19.5c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2" fill="none" stroke="#4FA3D8" stroke-width="1.8" stroke-linecap="round"/><path d="M12 3v7m-3-3 3 3 3-3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Marées</h3>
+          <p class="ctx-sub">Horaires officiels du Shom</p>
+          <iframe class="tide-frame" title="Horaires des marées à Boulogne-sur-Mer (Shom)" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" srcdoc="<!doctype html><html><head><meta charset='utf-8'><style>html,body{margin:0;background:#002554;overflow:hidden}</style></head><body><script src='https://services.data.shom.fr/hdm/vignette/petite/BOULOGNE-SUR-MER?locale=fr'></script></body></html>"></iframe>
+          <p class="ctx-note">Port de référence : Boulogne-sur-Mer, voisin de Wimereux. <a href="https://maree.shom.fr/harbor/BOULOGNE-SUR-MER" target="_blank" rel="noopener">Marées des 7 prochains jours</a></p>
+        </div>
       </div>
     </div>
   </section>
@@ -994,6 +1044,57 @@
     return '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.4" fill="'+SUN+'"/></svg>';
   }
 
+  /* ============ SOLEIL (calcul local, équation du lever du soleil) ============ */
+  var LAT = 50.7798027, LON = 1.6136528;
+  function sunTimes(dateStr, alt){
+    alt = (alt == null) ? -0.833 : alt;   // hauteur du soleil (°) : -0,833 = lever/coucher, -6 = aube/crépuscule civils
+    var rad = Math.PI/180;
+    var noon = Date.parse(dateStr + 'T12:00:00Z');
+    var n = Math.round(noon/86400000 + 2440587.5 - 2451545.0);
+    var Js = n - LON/360;
+    var M = (357.5291 + 0.98560028*Js) % 360;
+    var C = 1.9148*Math.sin(M*rad) + 0.02*Math.sin(2*M*rad) + 0.0003*Math.sin(3*M*rad);
+    var L = (M + C + 180 + 102.9372) % 360;
+    var Jt = 2451545.0 + Js + 0.0053*Math.sin(M*rad) - 0.0069*Math.sin(2*L*rad);
+    var sd = Math.sin(L*rad)*Math.sin(23.4397*rad), cd = Math.cos(Math.asin(sd));
+    var cw = (Math.sin(alt*rad) - Math.sin(LAT*rad)*sd)/(Math.cos(LAT*rad)*cd);
+    var w = Math.acos(Math.max(-1, Math.min(1, cw)))/rad;
+    var toDate = function(J){ return new Date((J - 2440587.5)*86400000); };
+    return { rise: toDate(Jt - w/360), set: toDate(Jt + w/360) };
+  }
+  function hm(d){ return new Date(d.getTime() + 30000).toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit', timeZone:'Europe/Paris' }); } // arrondi à la minute
+  function parisDate(d){ return d.toLocaleDateString('en-CA', { timeZone:'Europe/Paris' }); }
+  var SUN_UP = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 9.5V3M3.5 5.5 6 3l2.5 2.5" fill="none" stroke="#F6D58E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var SUN_DOWN = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 2.5V9M3.5 6.5 6 9l2.5-2.5" fill="none" stroke="#F0A27F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function renderSun(){
+    var now = new Date(), today = parisDate(now), t = sunTimes(today);
+    document.getElementById('sunRise').textContent = hm(t.rise);
+    document.getElementById('sunSet').textContent = hm(t.set);
+    var mins = Math.round((t.set - t.rise)/60000);
+    document.getElementById('dayLen').textContent = Math.floor(mins/60) + ' h ' + String(mins%60).padStart(2,'0');
+    var civ = sunTimes(today, -6), gold = sunTimes(today, 6);
+    document.getElementById('sunDawn').textContent = hm(civ.rise);
+    document.getElementById('sunGold').textContent = hm(gold.set) + ' – ' + hm(t.set);
+    document.getElementById('sunDusk').textContent = hm(civ.set);
+    document.getElementById('sunDate').textContent = 'Aujourd’hui à Wimereux, ' + now.toLocaleDateString('fr-FR', { weekday:'long', day:'numeric', month:'long', timeZone:'Europe/Paris' });
+    // arc de course du soleil, avec sa position actuelle
+    var f = (now - t.rise)/(t.set - t.rise), day = f >= 0 && f <= 1;
+    var cx = 20 + 280*Math.min(1, Math.max(0, f)), cy = 100 - 78*Math.sin(Math.PI*Math.min(1, Math.max(0, f)));
+    document.getElementById('sunArc').innerHTML =
+      '<svg class="sun-arc" viewBox="0 0 320 118" role="img" aria-label="Course du soleil aujourd’hui' + (day ? ' : il est actuellement levé' : ' : il est couché') + '">' +
+        '<defs><linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDC351" stop-opacity=".22"/><stop offset="1" stop-color="#FDC351" stop-opacity="0"/></linearGradient></defs>' +
+        '<path d="M20 100 Q160 -56 300 100 Z" fill="url(#skyg)"/>' +
+        '<path d="M20 100 Q160 -56 300 100" fill="none" stroke="rgba(253,195,81,.55)" stroke-width="2" stroke-dasharray="4 5"/>' +
+        '<line x1="8" y1="100" x2="312" y2="100" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/>' +
+        '<text x="20" y="116" fill="#7FA8C0" font-size="11" text-anchor="middle">' + hm(t.rise) + '</text>' +
+        '<text x="300" y="116" fill="#7FA8C0" font-size="11" text-anchor="middle">' + hm(t.set) + '</text>' +
+        (day ? '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="13" fill="#FDC351" opacity=".25"/><circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="8" fill="#FDC351"/>'
+             : '<text x="160" y="72" fill="#C9D6E2" font-size="12" text-anchor="middle">Le soleil est couché</text>') +
+      '</svg>';
+  }
+  renderSun();
+  setInterval(renderSun, 5*60*1000);
+
   function loadWeather(){
     renderSkeleton();
     fetch(WEATHER_URL).then(function(res){
@@ -1002,7 +1103,7 @@
     }).then(function(data){
       if(!data || !data.daily || !data.daily.time){ throw new Error('bad payload'); }
       var d = data.daily;
-      var todayStr = new Date().toISOString().slice(0,10);
+      var todayStr = parisDate(new Date());
       var html = "";
       for(var i=0;i<d.time.length;i++){
         var dateStr = d.time[i];
@@ -1019,11 +1120,14 @@
                   weatherIcon(d.weather_code[i]) +
                   '<div class="wtemp">'+tmax+'° <span class="min">'+tmin+'°</span></div>' +
                   '<div class="wrain">☂ '+(rain!=null?rain:0)+'%</div>' +
+                  (function(){ var st = sunTimes(dateStr); return '<div class="wsun" aria-label="Soleil : lever '+hm(st.rise)+', coucher '+hm(st.set)+'"><span>'+SUN_UP+hm(st.rise)+'</span><span>'+SUN_DOWN+hm(st.set)+'</span></div>'; })() +
                 '</div>';
       }
       weatherStrip.innerHTML = html;
     }).catch(function(){
-      weatherSection.classList.add('hidden');
+      // sans prévisions, on garde le soleil et les marées
+      weatherStrip.style.display = 'none';
+      var sp = document.getElementById('weatherSpan'); if (sp) sp.textContent = '';
     });
   }
   loadWeather();
