@@ -1,5 +1,5 @@
 /*
- * Quarto — intelligence artificielle
+ * Quarto — intelligence artificielle (plateau 4×4 ou 5×5)
  * -----------------------------------------------------------------------------
  * Une décision de l'IA se fait en deux temps, comme pour un humain :
  *   1. PLACER la pièce reçue (phase 'place')
@@ -14,17 +14,25 @@
 (function () {
   const { findWinningLine } = window.QuartoCore;
 
+  // Nombre de cases vides à partir duquel le niveau difficile calcule
+  // exhaustivement la fin de partie. Le 5×5 a beaucoup plus de pièces
+  // disponibles à chaque coup, d'où un seuil plus bas.
+  const SEARCH_EMPTIES = { 4: 6, 5: 5 };
+  // Garde-fou : au-delà de ce nombre de positions explorées, on abandonne la
+  // recherche et on revient à l'heuristique (l'interface ne doit jamais figer).
+  const NODE_BUDGET = 400000;
+
   const emptyCells = (board) => {
     const cells = [];
-    for (let i = 0; i < 16; i++) if (board[i] === null) cells.push(i);
+    for (let i = 0; i < board.length; i++) if (board[i] === null) cells.push(i);
     return cells;
   };
 
   /** Existe-t-il une case où poser `piece` donne la victoire ? -> index ou -1 */
-  function winningCellFor(board, piece, useSquares) {
+  function winningCellFor(board, piece, lines, mask) {
     for (const cell of emptyCells(board)) {
       board[cell] = piece;
-      const win = findWinningLine(board, useSquares) !== null;
+      const win = findWinningLine(board, lines, mask) !== null;
       board[cell] = null;
       if (win) return cell;
     }
@@ -32,10 +40,10 @@
   }
 
   /** Une pièce est « sûre » à donner si l'adversaire ne peut pas gagner avec. */
-  function safePiecesToGive(board, available, useSquares) {
+  function safePiecesToGive(board, available, lines, mask) {
     const safe = [];
     for (const piece of available) {
-      if (winningCellFor(board, piece, useSquares) === -1) safe.push(piece);
+      if (winningCellFor(board, piece, lines, mask) === -1) safe.push(piece);
     }
     return safe;
   }
@@ -45,16 +53,16 @@
   // --- Placement -------------------------------------------------------------
 
   function choosePlacement(game) {
-    const { board, pieceInHand, useSquares, aiLevel } = game;
+    const { board, pieceInHand, lines, mask, aiLevel } = game;
 
     // Toujours prendre une victoire immédiate.
-    const winCell = winningCellFor(board, pieceInHand, useSquares);
+    const winCell = winningCellFor(board, pieceInHand, lines, mask);
     if (winCell !== -1) return winCell;
 
     const cells = emptyCells(board);
     if (aiLevel === 'facile') return randOf(cells);
 
-    if (aiLevel === 'difficile' && cells.length <= 6) {
+    if (aiLevel === 'difficile' && cells.length <= SEARCH_EMPTIES[game.size]) {
       const best = searchBestMove(game);
       if (best && best.cell !== undefined && best.cell !== null) return best.cell;
     }
@@ -63,12 +71,11 @@
     // préférer une case qui laisse ensuite le plus de pièces « sûres » à donner.
     let bestCells = [];
     let bestScore = -Infinity;
+    const remaining = [...game.available];
     for (const cell of cells) {
       board[cell] = pieceInHand;
-      const remaining = [...game.available];
-      const safe = safePiecesToGive(board, remaining, useSquares).length;
+      const score = safePiecesToGive(board, remaining, lines, mask).length;
       board[cell] = null;
-      const score = safe; // plus il reste d'options sûres, mieux c'est
       if (score > bestScore) { bestScore = score; bestCells = [cell]; }
       else if (score === bestScore) bestCells.push(cell);
     }
@@ -78,18 +85,17 @@
   // --- Don d'une pièce -------------------------------------------------------
 
   function chooseGift(game) {
-    const { board, useSquares, aiLevel } = game;
+    const { board, lines, mask, aiLevel } = game;
     const available = [...game.available];
 
     if (aiLevel === 'facile') return randOf(available);
 
-    const safe = safePiecesToGive(board, available, useSquares);
-
-    if (aiLevel === 'difficile' && emptyCells(board).length <= 6) {
+    if (aiLevel === 'difficile' && emptyCells(board).length <= SEARCH_EMPTIES[game.size]) {
       const best = searchBestMove(game);
       if (best && best.gift !== undefined && best.gift !== null) return best.gift;
     }
 
+    const safe = safePiecesToGive(board, available, lines, mask);
     if (safe.length > 0) return randOf(safe);
     return randOf(available); // aucune pièce sûre : on est probablement perdant
   }
@@ -98,44 +104,36 @@
   // État évalué du point de vue du joueur qui doit AGIR.
   // Score : +1 si le joueur courant finit par gagner, -1 s'il perd, 0 nul.
 
-  function cloneState(game) {
-    return {
-      board: game.board.slice(),
-      available: new Set(game.available),
-      phase: game.phase,
-      pieceInHand: game.pieceInHand,
-      current: game.currentPlayer,
-      useSquares: game.useSquares,
-    };
-  }
+  const BUDGET_EXCEEDED = {};
 
   function negamax(state, alpha, beta) {
-    // La phase 'place' : le joueur courant pose la pièce en main.
-    if (state.phase === 'place') {
-      let best = -Infinity;
-      const cells = emptyCells(state.board);
-      // Ordonner : essayer d'abord une victoire immédiate.
-      for (const cell of cells) {
-        state.board[cell] = state.pieceInHand;
-        if (findWinningLine(state.board, state.useSquares)) {
-          state.board[cell] = null;
-          return { score: 1 }; // victoire immédiate pour le joueur courant
-        }
-        state.board[cell] = null;
-      }
-      if (state.available.size === 0) return { score: 0 }; // plateau plein -> nul
+    if (++state.nodes > NODE_BUDGET) throw BUDGET_EXCEEDED;
+    const { board, lines, mask } = state;
 
+    // Phase 'place' : le joueur courant pose la pièce en main.
+    if (state.phase === 'place') {
+      const cells = emptyCells(board);
+      // Essayer d'abord une victoire immédiate.
+      for (const cell of cells) {
+        board[cell] = state.pieceInHand;
+        const win = findWinningLine(board, lines, mask) !== null;
+        board[cell] = null;
+        if (win) return { score: 1, cell };
+      }
+      // Dernière case et pas de victoire : plateau plein -> nul.
+      if (cells.length === 1) return { score: 0, cell: cells[0] };
+
+      let best = -Infinity;
       let bestMove = null;
       for (const cell of cells) {
-        state.board[cell] = state.pieceInHand;
         const saved = state.pieceInHand;
+        board[cell] = saved;
         state.pieceInHand = null;
         state.phase = 'give';
-        const res = negamax(state, alpha, beta);
-        const score = res.score; // même joueur agit encore -> pas de négation
+        const score = negamax(state, alpha, beta).score; // même joueur -> pas de négation
         state.phase = 'place';
         state.pieceInHand = saved;
-        state.board[cell] = null;
+        board[cell] = null;
         if (score > best) { best = score; bestMove = { cell }; }
         alpha = Math.max(alpha, best);
         if (alpha >= beta) break;
@@ -143,7 +141,7 @@
       return { score: best, ...bestMove };
     }
 
-    // La phase 'give' : le joueur courant donne une pièce, l'adversaire agit.
+    // Phase 'give' : le joueur courant donne une pièce, l'adversaire agit.
     // On itère sur une COPIE : muter le Set pendant un for...of le ferait
     // re-visiter indéfiniment les mêmes pièces.
     let best = -Infinity;
@@ -153,11 +151,7 @@
       state.available.delete(piece);
       state.pieceInHand = piece;
       state.phase = 'place';
-      const savedCurrent = state.current;
-      state.current = state.current === 1 ? 2 : 1;
-      const res = negamax(state, -beta, -alpha);
-      const score = -res.score; // c'est l'adversaire qui joue -> négation
-      state.current = savedCurrent;
+      const score = -negamax(state, -beta, -alpha).score; // l'adversaire joue -> négation
       state.phase = 'give';
       state.pieceInHand = null;
       state.available.add(piece);
@@ -169,9 +163,23 @@
     return { score: best, ...bestMove };
   }
 
+  /** Meilleur coup par recherche exhaustive, ou null si le budget est dépassé. */
   function searchBestMove(game) {
-    const state = cloneState(game);
-    return negamax(state, -Infinity, Infinity);
+    const state = {
+      board: game.board.slice(),
+      available: new Set(game.available),
+      phase: game.phase,
+      pieceInHand: game.pieceInHand,
+      lines: game.lines,
+      mask: game.mask,
+      nodes: 0,
+    };
+    try {
+      return negamax(state, -Infinity, Infinity);
+    } catch (e) {
+      if (e === BUDGET_EXCEEDED) return null;
+      throw e;
+    }
   }
 
   window.QuartoAI = { choosePlacement, chooseGift };

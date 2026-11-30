@@ -143,8 +143,8 @@ body {
 .board {
   --gap: 10px;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: repeat(4, 1fr);
+  grid-template-columns: repeat(var(--n, 4), 1fr);
+  grid-template-rows: repeat(var(--n, 4), 1fr);
   gap: var(--gap);
   aspect-ratio: 1 / 1;
   padding: var(--gap);
@@ -179,6 +179,10 @@ body {
   box-shadow: 0 0 0 3px var(--gold) inset, 0 0 22px rgba(242,196,107,.5);
   animation: pop .4s ease;
 }
+/* Plateau 5×5 : espacements un peu réduits pour garder des cases lisibles. */
+.board[data-size="5"] { --gap: 7px; }
+.board[data-size="5"] .cell { border-radius: 11px; }
+
 .cell .piece { width: 100%; height: 100%; }
 .cell .piece.placed { animation: drop .28s cubic-bezier(.2,.9,.3,1.3); }
 
@@ -240,6 +244,9 @@ body {
   padding: 4px;
   transition: transform .1s, box-shadow .15s, background .15s;
 }
+/* 32 pièces en 5×5 : 4 rangées de 8, cases un peu plus serrées. */
+.tray[data-size="5"] { gap: 6px; }
+.tray[data-size="5"] .tpiece { padding: 2px; border-radius: 10px; }
 .tray.selectable .tpiece:not(.used) {
   cursor: pointer;
   border-color: rgba(124,140,255,.25);

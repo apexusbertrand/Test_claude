@@ -1,11 +1,12 @@
 /*
  * Quarto — contrôleur d'interface.
  * Relie le moteur (QuartoGame), l'IA (QuartoAI) et le rendu (QuartoPieces)
- * aux éléments du DOM.
+ * aux éléments du DOM. Gère les plateaux 4×4 et 5×5.
  */
 
 (function () {
   const { pieceSVG, pieceLabel } = window.QuartoPieces;
+  const { findWinningLine } = window.QuartoCore;
 
   // --- Références DOM --------------------------------------------------------
   const el = (id) => document.getElementById(id);
@@ -20,34 +21,52 @@
   const statusSubEl = el('statusSub');
   const trayCountEl = el('trayCount');
   const trayTitleEl = el('trayTitle');
+  const footnoteEl = el('footnote');
 
   // --- Réglages choisis dans la modale --------------------------------------
-  const settings = { mode: '2p', level: 'moyen', first: 1, squares: false };
+  const settings = { size: 4, mode: '2p', level: 'moyen', first: 1, squares: false };
   let game = null;
   let busy = false;      // vrai pendant que l'IA « réfléchit »
   let hintCell = null;   // indice actif
 
-  // --- Construction du plateau ----------------------------------------------
-  const cells = [];
-  for (let i = 0; i < 16; i++) {
-    const c = document.createElement('div');
-    c.className = 'cell';
-    c.dataset.index = i;
-    c.addEventListener('click', () => onCellClick(i));
-    boardEl.appendChild(c);
-    cells.push(c);
-  }
+  // --- Construction du plateau et de la réserve (selon la taille) -----------
+  let cells = [];
+  let trayCells = [];
+  let builtSize = null;
 
-  const trayCells = [];
-  for (let p = 0; p < 16; p++) {
-    const t = document.createElement('div');
-    t.className = 'tpiece';
-    t.dataset.piece = p;
-    t.innerHTML = pieceSVG(p);
-    t.title = pieceLabel(p);
-    t.addEventListener('click', () => onTrayClick(p));
-    trayEl.appendChild(t);
-    trayCells.push(t);
+  function buildBoard(size) {
+    if (builtSize === size) return;
+    builtSize = size;
+    const nPieces = 1 << size;
+
+    boardEl.innerHTML = '';
+    boardEl.dataset.size = String(size);
+    boardEl.style.setProperty('--n', size);
+    cells = [];
+    for (let i = 0; i < size * size; i++) {
+      const c = document.createElement('div');
+      c.className = 'cell';
+      c.dataset.index = i;
+      c.addEventListener('click', () => onCellClick(i));
+      boardEl.appendChild(c);
+      cells.push(c);
+    }
+
+    trayEl.innerHTML = '';
+    trayEl.dataset.size = String(size);
+    trayCells = [];
+    for (let p = 0; p < nPieces; p++) {
+      const t = document.createElement('div');
+      t.className = 'tpiece';
+      t.dataset.piece = p;
+      t.innerHTML = pieceSVG(p);
+      t.title = pieceLabel(p, size);
+      t.addEventListener('click', () => onTrayClick(p));
+      trayEl.appendChild(t);
+      trayCells.push(t);
+    }
+
+    footnoteEl.textContent = `Aligne ${size} pièces partageant une caractéristique • ligne, colonne ou diagonale`;
   }
 
   // --- Noms des joueurs ------------------------------------------------------
@@ -59,18 +78,17 @@
   // --- Rendu -----------------------------------------------------------------
   function render() {
     // Plateau
-    for (let i = 0; i < 16; i++) {
+    for (let i = 0; i < cells.length; i++) {
       const cell = cells[i];
       const piece = game.board[i];
-      const wasEmpty = !cell.firstChild;
       if (piece === null) {
         cell.innerHTML = '';
+        cell.dataset.piece = '';
       } else if (cell.dataset.piece !== String(piece)) {
         cell.innerHTML = `<div class="piece">${pieceSVG(piece)}</div>`;
         cell.dataset.piece = String(piece);
         if (i === game.lastPlaced) cell.querySelector('.piece').classList.add('placed');
       }
-      if (piece === null) cell.dataset.piece = '';
 
       const canPlace = !busy && game.winner === null && game.phase === 'place'
         && piece === null && !game.isAiTurn();
@@ -88,7 +106,7 @@
     const canGive = !busy && game.winner === null && game.phase === 'give' && !game.isAiTurn();
     trayEl.classList.toggle('selectable', canGive);
     let count = 0;
-    for (let p = 0; p < 16; p++) {
+    for (let p = 0; p < trayCells.length; p++) {
       const used = !game.available.has(p) || game.pieceInHand === p;
       trayCells[p].classList.toggle('used', used);
       trayCells[p].classList.toggle('hint', false);
@@ -101,7 +119,7 @@
       handPieceEl.className = 'hand-piece';
       handPieceEl.innerHTML = pieceSVG(game.pieceInHand);
       handTitleEl.textContent = 'Pièce à poser';
-      handSubEl.textContent = pieceLabel(game.pieceInHand);
+      handSubEl.textContent = pieceLabel(game.pieceInHand, game.nAttrs);
       handWrapEl.classList.toggle('pulse', game.phase === 'place' && !game.isAiTurn() && !busy);
     } else {
       handPieceEl.className = 'hand-piece empty';
@@ -118,7 +136,7 @@
     statusEl.classList.toggle('p2', game.currentPlayer === 2);
     if (game.winner === 'draw') {
       statusMainEl.textContent = 'Match nul';
-      statusSubEl.textContent = 'Toutes les pièces sont posées';
+      statusSubEl.textContent = game.size === 5 ? 'Le plateau est complet' : 'Toutes les pièces sont posées';
       return;
     }
     if (game.winner !== null) {
@@ -198,14 +216,14 @@
   // --- Indice ----------------------------------------------------------------
   function showHint() {
     if (busy || game.winner !== null || game.isAiTurn()) return;
-    const core = window.QuartoCore;
+    const { board, lines, mask } = game;
     if (game.phase === 'place') {
       // Peut-on gagner avec la pièce en main ?
-      for (let c = 0; c < 16; c++) {
-        if (game.board[c] !== null) continue;
-        game.board[c] = game.pieceInHand;
-        const win = core.findWinningLine(game.board, game.useSquares) !== null;
-        game.board[c] = null;
+      for (let c = 0; c < board.length; c++) {
+        if (board[c] !== null) continue;
+        board[c] = game.pieceInHand;
+        const win = findWinningLine(board, lines, mask) !== null;
+        board[c] = null;
         if (win) { hintCell = c; render(); flashStatus('Une case gagnante existe ! 🎯'); return; }
       }
       flashStatus('Aucune victoire immédiate — pose sans créer de menace.');
@@ -214,11 +232,11 @@
       const safe = [];
       for (const p of game.available) {
         let danger = false;
-        for (let c = 0; c < 16 && !danger; c++) {
-          if (game.board[c] !== null) continue;
-          game.board[c] = p;
-          if (core.findWinningLine(game.board, game.useSquares)) danger = true;
-          game.board[c] = null;
+        for (let c = 0; c < board.length && !danger; c++) {
+          if (board[c] !== null) continue;
+          board[c] = p;
+          if (findWinningLine(board, lines, mask)) danger = true;
+          board[c] = null;
         }
         if (!danger) safe.push(p);
       }
@@ -241,6 +259,7 @@
   // --- Cycle de partie -------------------------------------------------------
   function startGame() {
     game = new window.QuartoGame({
+      size: settings.size,
       mode: settings.mode,
       aiLevel: settings.level,
       aiPlayer: settings.mode === 'ai' ? (settings.first === 1 ? 2 : 1) : 2,
@@ -251,6 +270,7 @@
     game.phase = 'give';
     busy = false;
     hintCell = null;
+    buildBoard(game.size);
     closeOverlay(setupOverlay);
     closeOverlay(endOverlay);
     render();
@@ -287,6 +307,8 @@
   function closeOverlay(o) { o.classList.remove('show'); }
 
   function syncSetupUI() {
+    document.querySelectorAll('#sizeSeg button').forEach((b) =>
+      b.classList.toggle('active', b.dataset.size === String(settings.size)));
     document.querySelectorAll('#modeSeg button').forEach((b) =>
       b.classList.toggle('active', b.dataset.mode === settings.mode));
     document.querySelectorAll('#levelSeg button').forEach((b) =>
@@ -297,6 +319,8 @@
     const aiOnly = settings.mode === 'ai';
     el('levelField').classList.toggle('hidden', !aiOnly);
     el('firstField').classList.toggle('hidden', !aiOnly);
+    // La variante des carrés 2×2 n'a de sens qu'en 4×4 (carré = 4 pièces).
+    el('squaresField').classList.toggle('hidden', settings.size !== 4);
   }
 
   // --- Écouteurs d'événements ------------------------------------------------
@@ -308,6 +332,8 @@
   el('endReplayBtn').addEventListener('click', startGame);
   el('endMenuBtn').addEventListener('click', () => { closeOverlay(endOverlay); syncSetupUI(); openOverlay(setupOverlay); });
 
+  document.querySelectorAll('#sizeSeg button').forEach((b) =>
+    b.addEventListener('click', () => { settings.size = Number(b.dataset.size); syncSetupUI(); }));
   document.querySelectorAll('#modeSeg button').forEach((b) =>
     b.addEventListener('click', () => { settings.mode = b.dataset.mode; syncSetupUI(); }));
   document.querySelectorAll('#levelSeg button').forEach((b) =>
@@ -316,8 +342,9 @@
     b.addEventListener('click', () => { settings.first = Number(b.dataset.first); syncSetupUI(); }));
   el('squaresToggle').addEventListener('change', (e) => { settings.squares = e.target.checked; });
 
-  // --- Démarrage : partie 2 joueurs par défaut, menu ouvert -----------------
-  game = new window.QuartoGame({ mode: '2p' });
+  // --- Démarrage : partie 2 joueurs 4×4 par défaut, menu ouvert ------------
+  game = new window.QuartoGame({ mode: '2p', size: settings.size });
+  buildBoard(game.size);
   render();
   syncSetupUI();
   openOverlay(setupOverlay);

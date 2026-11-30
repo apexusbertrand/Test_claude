@@ -65,7 +65,7 @@
         <button class="btn" id="newBtn">Nouvelle partie</button>
       </div>
 
-      <div class="footnote">Aligne 4 pièces partageant une caractéristique • ligne, colonne ou diagonale</div>
+      <div class="footnote" id="footnote">Aligne 4 pièces partageant une caractéristique • ligne, colonne ou diagonale</div>
     </div>
   </div>
 
@@ -73,7 +73,15 @@
   <div class="overlay" id="setupOverlay">
     <div class="modal">
       <h2>Nouvelle partie</h2>
-      <p class="sub">Choisis le mode et lance le jeu.</p>
+      <p class="sub">Choisis le plateau, le mode et lance le jeu.</p>
+
+      <div class="field">
+        <label>Plateau</label>
+        <div class="segmented" id="sizeSeg">
+          <button data-size="4" class="active">4×4 classique</button>
+          <button data-size="5">5×5 expert</button>
+        </div>
+      </div>
 
       <div class="field">
         <label>Mode de jeu</label>
@@ -100,7 +108,7 @@
         </div>
       </div>
 
-      <div class="field">
+      <div class="field" id="squaresField">
         <div class="toggle-row">
           <div class="t-label">
             <b>Variante carrés 2×2</b>
