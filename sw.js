@@ -1,5 +1,5 @@
 /* Quarto — service worker : cache applicatif pour un usage hors-ligne. */
-const CACHE = 'quarto-v5';
+const CACHE = 'quarto-v6';
 const ASSETS = [
   './',
   './index.html',

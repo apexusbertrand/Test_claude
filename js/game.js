@@ -7,7 +7,7 @@
  *   bit 1 (2)   : hauteur      0 = petite     / 1 = grande
  *   bit 2 (4)   : forme        0 = ronde      / 1 = carrée
  *   bit 3 (8)   : remplissage  0 = pleine     / 1 = creuse
- *   bit 4 (16)  : marque       0 = sans croix / 1 = avec croix  (5×5 uniquement)
+ *   bit 4 (16)  : fond         0 = sans fond  / 1 = fond rouge  (5×5 uniquement)
  * 4×4 : 16 pièces, 16 cases. 5×5 : 32 pièces, 25 cases.
  *
  * Le plateau est un tableau de N×N cases (ligne par ligne).
@@ -19,7 +19,7 @@ const ATTRIBUTES = [
   { key: 'height', bit: 2, labels: ['petite', 'grande'] },
   { key: 'shape', bit: 4, labels: ['ronde', 'carrée'] },
   { key: 'fill', bit: 8, labels: ['pleine', 'creuse'] },
-  { key: 'mark', bit: 16, labels: ['sans croix', 'avec croix'] },
+  { key: 'backdrop', bit: 16, labels: ['sans fond', 'fond rouge'] },
 ];
 
 /**

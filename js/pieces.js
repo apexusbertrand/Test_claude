@@ -7,7 +7,7 @@
  *                            (même diamètre : seule la hauteur change)
  *   - forme (bit 2)        : ronde (cylindre) / carrée (bloc)
  *   - remplissage (bit 3)  : pleine / creuse (trou sur le dessus)
- *   - marque (bit 4, 5×5)  : sans croix / avec croix « + » sur le dessus
+ *   - fond (bit 4, 5×5)    : sans fond / tuile de fond rouge derrière la pièce
  */
 
 (function () {
@@ -26,8 +26,9 @@
       hole: '#301c0d', holeDark: '#1c1007',
     },
   };
-  // Croix de la 5e caractéristique : même couleur sur toutes les pièces.
-  const MARK = { fill: '#d32f2f', stroke: '#fbe9d0' };
+  // Fond coloré de la 5e caractéristique : même couleur sur toutes les pièces,
+  // choisie pour trancher sur les deux bois et sur les couleurs de l'interface.
+  const BACKDROP = { inner: '#c94a5e', outer: '#8c2a3c', edge: '#e47a8a' };
 
   function pieceSVG(piece) {
     const dark = (piece & 1) !== 0;
@@ -94,26 +95,25 @@
       }
     }
 
-    // 5e caractéristique (5×5) : croix « + » incrustée sur le dessus, vue en
-    // perspective comme le reste de la pièce. Rouge vif avec un liseré pour
-    // rester lisible sur bois clair comme sur bois foncé, même en petit.
-    // Le trou est dessiné APRÈS la croix : une pièce creuse reste creuse.
-    if (marked) {
-      const hx = rx * 0.78;     // demi-longueur de la branche horizontale
-      const vy = capRy * 0.86;  // demi-longueur de la branche verticale
-      const th = 4.2;           // épaisseur de la branche horizontale
-      const tv = 6.5;           // épaisseur de la branche verticale
-      body += `
-        <g fill="${MARK.fill}" stroke="${MARK.stroke}" stroke-width="0.9">
-          <rect x="${cx - hx}" y="${topY - th / 2}" width="${hx * 2}" height="${th}" rx="1.6"/>
-          <rect x="${cx - tv / 2}" y="${topY - vy}" width="${tv}" height="${vy * 2}" rx="1.6"/>
-        </g>
-        <rect x="${cx - hx + 0.5}" y="${topY - th / 2 + 0.5}" width="${hx * 2 - 1}" height="${th - 1}" rx="1.2" fill="${MARK.fill}"/>`;
-    }
     body += hole;
 
+    // 5e caractéristique (5×5) : tuile de fond colorée derrière la pièce.
+    // Marge intérieure pour laisser visibles les contours de case (victoire).
+    let backdrop = '';
+    if (marked) {
+      backdrop = `
+        <radialGradient id="bd${id}" cx="50%" cy="45%" r="70%">
+          <stop offset="0" stop-color="${BACKDROP.inner}"/>
+          <stop offset="1" stop-color="${BACKDROP.outer}"/>
+        </radialGradient>`;
+    }
+    const tile = marked
+      ? `<rect x="6" y="6" width="88" height="88" rx="14" ry="14" fill="url(#bd${id})" stroke="${BACKDROP.edge}" stroke-width="1.5"/>`
+      : '';
+
     return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <defs>${gradients}</defs>
+      <defs>${gradients}${backdrop}</defs>
+      ${tile}
       ${shadow}
       ${body}
     </svg>`;
@@ -127,7 +127,7 @@
       (piece & 2) ? 'grande' : 'petite',
       (piece & 8) ? 'creuse' : 'pleine',
     ];
-    if (nAttrs === 5) parts.push((piece & 16) ? 'avec croix' : 'sans croix');
+    if (nAttrs === 5) parts.push((piece & 16) ? 'fond rouge' : 'sans fond');
     return parts.join(', ');
   }
 
