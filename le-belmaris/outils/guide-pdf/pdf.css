@@ -1,0 +1,428 @@
+/* =====================================================================
+   Le Belmaris — feuille de style du guide PDF (A4)
+   Injectée par build.js dans la page web, après transformation du DOM.
+   ===================================================================== */
+
+@page {
+  size: A4;
+  margin: 14mm 15mm 19mm 15mm;
+  @bottom-left {
+    content: "Le Belmaris · Guide de bienvenue";
+    font-family: 'Work Sans', Arial, sans-serif; font-size: 7.5pt; font-weight: 500;
+    color: #6A7887; letter-spacing: .04em;
+    vertical-align: top; padding-top: 6mm;
+  }
+  @bottom-right {
+    content: "lebelmaris.fr/Guide_De_Bienvenue      " counter(page) " / " counter(pages);
+    font-family: 'Work Sans', Arial, sans-serif; font-size: 7.5pt; font-weight: 500;
+    color: #6A7887; white-space: pre;
+    vertical-align: top; padding-top: 6mm;
+  }
+}
+@page :first {
+  margin: 0;
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+
+/* ---------- Base ---------- */
+html { font-size: 12.6px; scroll-padding-top: 0; }
+* { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { background: #fff; line-height: 1.5; color: var(--text); }
+.wrap { max-width: none; padding: 0; }
+.skip, .toast, dialog, .copy, .noprint, .dl-hero, .lang-bar, footer .btn { display: none !important; }
+.pin { animation: none !important; }
+a { color: var(--link); text-decoration: none; }
+p, li { orphans: 3; widows: 3; }
+h2, h3, summary, .kicker { break-after: avoid; }
+strong { font-weight: 600; }
+
+/* ---------- Couverture ---------- */
+.hero {
+  width: 210mm; height: 297mm; min-height: 0;
+  break-after: page; align-items: flex-end;
+}
+.hero img { object-position: center 40%; }
+.hero::after {
+  background: linear-gradient(180deg,
+    rgba(15,43,70,.30) 0%, rgba(15,43,70,0) 18%, rgba(15,43,70,0) 42%,
+    rgba(15,43,70,.55) 66%, rgba(15,43,70,.94) 100%);
+}
+.hero .wrap { padding: 0 18mm 22mm; }
+.hero .eyebrow { font-size: 12.5pt; letter-spacing: .16em; }
+.hero h1 { font-size: 46pt; line-height: 1.02; margin: 5mm 0 4mm; max-width: 165mm; }
+.hero .lead { font-size: 17pt; }
+.cover-foot {
+  position: relative; z-index: 2; margin-top: 14mm; padding-top: 6mm;
+  border-top: .6pt solid rgba(241,227,196,.55);
+  display: flex; align-items: center; gap: 5mm;
+  color: #F1E3C4; font-size: 9.5pt; line-height: 1.45;
+}
+.cover-foot .qrbox { width: 21mm; height: 21mm; padding: 1.6mm; background: #fff; border-radius: 2mm; flex: 0 0 auto; }
+.cover-foot .qrbox svg { width: 100%; height: 100%; display: block; }
+.cover-foot b { color: #fff; font-weight: 600; display: block; font-size: 10.5pt; }
+.cover-foot a { color: #F1E3C4; }
+
+/* ---------- Sommaire (ancienne barre de navigation) ---------- */
+.nav { position: static; background: none; border: 0; backdrop-filter: none; padding-top: 4mm; }
+.toc-head .eyebrow { margin-bottom: 1mm; }
+.toc-head h2 { font-size: 26pt; margin: 0 0 6mm; }
+.nav ul { display: block; overflow: visible; padding: 0; margin: 0; max-width: none; }
+.nav li { break-inside: avoid; }
+.nav a, .nav a.active {
+  display: grid; grid-template-columns: 13mm 40mm 1fr 12mm; align-items: baseline;
+  white-space: normal; background: none; color: var(--navy);
+  border: 0; border-bottom: .5pt solid var(--line); border-radius: 0;
+  padding: 2.3mm 0; font-size: 11pt;
+}
+.nav li:first-child a { border-top: .5pt solid var(--line); }
+.nav .n { font-family: var(--serif); font-weight: 600; color: var(--coral); font-size: 14pt; line-height: 1; }
+.nav .t { font-weight: 600; }
+.nav .s { color: var(--soft); font-size: 9.5pt; font-weight: 400; }
+.nav .p { text-align: right; font-family: var(--serif); font-weight: 600; font-size: 12pt; }
+
+/* ---------- Sections / chapitres ---------- */
+main { padding: 0; }
+section.block { padding: 0; }
+#essentiel, #stationnement, #maison, #television, #regles, #wimereux, #adresses, #urgences { break-before: page; }
+#depart, #conseils { margin-top: 13mm; }
+
+.chap {
+  display: grid; grid-template-columns: auto 1fr; column-gap: 5mm; align-items: end;
+  padding-bottom: 3.5mm; margin-bottom: 6mm; border-bottom: 1.2pt solid var(--brass);
+  break-after: avoid; break-inside: avoid;
+}
+.chap .num { font-family: var(--serif); font-size: 42pt; font-weight: 600; line-height: .82; color: var(--coral); letter-spacing: -.02em; }
+.chap .eyebrow { font-size: 7.8pt; margin: 0 0 1.2mm; }
+section.block > .wrap > .chap h2, .chap h2 { font-size: 23pt; margin: 0; line-height: 1.08; }
+
+/* Bienvenue : encart sous le sommaire */
+#bienvenue { margin-top: 10mm; padding: 7mm 9mm 6mm !important; background: var(--sand); border-radius: 3mm; break-inside: avoid; }
+#bienvenue .eyebrow { margin-bottom: 1mm; }
+#bienvenue h2 { font-size: 19pt !important; margin: 0 0 3.5mm !important; }
+.intro p { font-size: 10.5pt; margin-bottom: 2.5mm; }
+.intro .accent { font-size: 13pt; margin: 3mm 0 0; }
+
+/* ---------- Éléments communs ---------- */
+.card { border: .75pt solid var(--line); border-radius: 3mm; padding: 4mm 5mm; break-inside: avoid; }
+.card + .card { margin-top: 4mm; }
+.grid2 { grid-template-columns: 1fr 1fr; gap: 4mm; }
+.kicker { font-size: 7.6pt; margin-bottom: 1.6mm; }
+.big { font-size: 20pt; }
+.small { font-size: 9pt; }
+.callout { border-radius: 2mm; padding: 3.2mm 4.5mm; margin-top: 4.5mm; border-left-width: 1.4mm; break-inside: avoid; font-size: 9.6pt; }
+.list { gap: 1.6mm; }
+.list li { padding-left: 5.5mm; }
+.list li::before { width: 2mm; height: 2mm; left: .5mm; top: .6em; }
+
+/* Boutons -> pavés de liens (cliquables dans le PDF) */
+.actions { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 3mm; margin: 0 0 5mm; }
+.btn { min-height: 0; padding: 3mm 3.2mm; border-radius: 2.5mm; font-size: 9.6pt; line-height: 1.25; break-inside: avoid; }
+.btn small { font-size: 8.4pt; white-space: normal; }
+.btn.has-qr { flex-direction: row; justify-content: flex-start; align-items: center; text-align: left; gap: 3.2mm; padding: 2.4mm 3.2mm 2.4mm 2.4mm; }
+.btn .qrbox { width: 17mm; height: 17mm; flex: 0 0 17mm; background: #fff; padding: 1.2mm; border-radius: 1.6mm; }
+.btn .qrbox svg { width: 100%; height: 100%; display: block; }
+.btn .t { display: flex; flex-direction: column; gap: .6mm; }
+.btn .scan { font-size: 7.2pt; font-weight: 500; opacity: .85; letter-spacing: .02em; }
+.card .actions { grid-template-columns: repeat(2, minmax(0,1fr)); margin: 3.5mm 0 3mm; }
+.actions.solo { grid-template-columns: 92mm; }
+
+/* ---------- 01 L'essentiel ---------- */
+#essentiel .actions { grid-template-columns: 1fr 1fr 1fr 1.35fr; }
+#essentiel .actions .btn-coral { grid-row: span 1; }
+.steps { gap: 2.2mm; }
+.steps li { grid-template-columns: 8mm 1fr; gap: 2mm; font-size: 10pt; }
+.steps li::before { font-size: 15pt; }
+
+.wifi {
+  display: grid; grid-template-columns: 1.15fr 1fr 1fr; column-gap: 6mm; align-items: start;
+  background: #EDF3F7; color: var(--text); border: .75pt solid #C8D8E3; border-radius: 3mm;
+  padding: 4.5mm 6mm 5mm; margin-top: 4mm; break-inside: avoid;
+}
+.wifi .kicker { grid-column: 1 / -1; color: var(--brass-text); margin-bottom: 3mm; }
+.wifi dl { gap: 4mm; }
+.wifi dt { color: var(--soft); font-size: 7.6pt; }
+.wifi code { color: var(--navy); font-size: 15pt; }
+.wifi figure { margin: 0; padding: 0; border: 0; display: block; }
+.wifi figure.qr img { width: 29mm; height: 29mm; border-radius: 0; background: #fff; }
+.wifi figure img { width: 40mm; border-radius: 2mm; }
+.wifi figcaption { color: var(--text); font-size: 8.4pt; margin-top: 2mm; line-height: 1.4; }
+
+/* ---------- 02 Stationnement ---------- */
+.park { border-radius: 3mm; padding: 4.5mm 5.5mm; border-left-width: 2mm; break-inside: avoid; }
+.park + .park { margin-top: 4mm; }
+.park h3 { font-size: 14pt; margin-bottom: 1.5mm; }
+.tag { font-size: 7pt; padding: .9mm 2.6mm; margin-bottom: 2.4mm; }
+.figrow { display: grid; grid-template-columns: 1fr 1.05fr; gap: 4mm; margin-top: 3.5mm; align-items: start; }
+.figrow .pfig { margin: 0; }
+.pfig { border-radius: 2mm; background: transparent; break-inside: avoid; }
+.pfig img { border-radius: 2mm; }
+.pfig figcaption { font-size: 8.4pt; padding: 1.4mm 0 0; color: var(--soft); }
+
+/* ---------- 03 La maison ---------- */
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 3mm; margin: 5mm 0 2mm; }
+.gallery.two { grid-template-columns: 1fr 1fr; }
+.gallery figure { margin: 0; break-inside: avoid; }
+.gallery img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 2mm; }
+.gallery.two img { aspect-ratio: 16/9; }
+.gallery figcaption { font-size: 7.8pt; color: var(--soft); margin-top: 1mm; line-height: 1.3; }
+
+details { border: 0; border-radius: 0; background: none; margin-top: 6mm; overflow: visible; }
+summary {
+  display: flex; align-items: center; gap: 2.5mm; padding: 0 0 1.8mm; min-height: 0;
+  font-size: 13.5pt; border-bottom: .6pt solid var(--line); margin-bottom: 3mm; break-after: avoid;
+}
+summary::before { content: ''; width: 1.4mm; height: 4.6mm; border-radius: 1mm; background: var(--coral); flex: 0 0 auto; }
+summary::after { display: none !important; content: none !important; }
+details > .body { padding: 0; }
+details > .body > * + * { margin-top: 3mm; }
+.chips { gap: 1.8mm; }
+.chips li { font-size: 8.8pt; padding: 1.1mm 3mm; }
+#maison .pfig[style*="max-width"] { max-width: 62mm !important; }
+#maison .pfig img[src*="containers"] { max-width: 120mm; }
+#maison details:has(.pfig[style*="max-width"]) .body { display: grid; grid-template-columns: 1fr 62mm; column-gap: 6mm; align-items: start; }
+#maison details:has(.pfig[style*="max-width"]) .body > * + * { margin-top: 0; }
+
+/* ---------- 04 Télévision ---------- */
+.remotes { grid-template-columns: 1fr 1fr; gap: 3mm; margin-top: 4mm; }
+.remote { border-radius: 2.5mm; padding: 3mm 3.5mm; gap: 3mm; font-size: 9.6pt; }
+.remote b.k { font-size: 7pt; padding: .9mm 2.4mm; }
+.tvsteps { gap: 3.5mm; margin-top: 5mm; }
+.tvsteps > li {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; column-gap: 6mm; row-gap: 3mm; align-items: center;
+  border-radius: 3mm; padding: 4mm 5mm; break-inside: avoid;
+}
+.tvsteps > li > .txt, .tvsteps > li > p { grid-column: 1; }
+.tvsteps > li > p.small { margin-top: 0 !important; align-self: center; }
+.tvsteps > li > .shot { grid-column: 2; margin: 0 !important; max-width: none; border-radius: 2mm; }
+.shot.portrait { width: 47mm; }
+.shot.square { width: 56mm; }
+.shot.landscape { width: 82mm; }
+.tvsteps h3 { font-size: 13.5pt; gap: 3mm; margin-bottom: 2mm; }
+.tvsteps h3::before { flex: 0 0 8.5mm; height: 8.5mm; font-size: 11pt; }
+.tvsteps .txt p { font-size: 10pt; }
+.tvsteps .txt p + p { margin-top: 1.6mm; }
+.pin { border-width: 3px; outline-width: 2px; box-shadow: none; }
+.pin .lbl { font-size: 8pt; padding: 1mm 2mm; border-radius: 1.4mm; box-shadow: none; }
+
+/* ---------- 05 Règles ---------- */
+#regles .list li { font-size: 10.5pt; }
+
+/* ---------- 06 Avant de partir ---------- */
+.check { gap: 1.8mm; }
+.check label { grid-template-columns: 7mm 1fr; gap: 2mm; padding: 2.3mm 3.5mm; border-radius: 2mm; align-items: center; break-inside: avoid; font-size: 10pt; }
+.check input { -webkit-appearance: none; appearance: none; width: 4.4mm; height: 4.4mm; margin: 0; border: 1.2pt solid var(--navy); border-radius: 1mm; background: #fff; }
+.thanks { border-radius: 3mm; padding: 6mm 9mm 6mm; margin-top: 6mm; break-inside: avoid; }
+.thanks h3 { font-size: 18pt; margin-bottom: 2mm; }
+.thanks p { font-size: 9.8pt; margin-bottom: 1.6mm; }
+.thanks .actions { grid-template-columns: repeat(2, 72mm); justify-content: center; margin: 4mm 0 0; }
+.thanks .btn-line { background: transparent; color: #fff; border-color: #fff; }
+.thanks p[style] { font-size: 12pt !important; margin-top: 4mm !important; }
+
+/* ---------- 07 Wimereux ---------- */
+#wimereux h3 { break-after: avoid; }
+#wimereux > .wrap > h3 { margin: 7mm 0 3mm !important; font-size: 14pt !important; }
+.moments { grid-template-columns: 1fr 1fr; gap: 3mm; }
+.moment { grid-template-columns: 1fr; gap: 1mm; padding: 3mm 4mm; border-radius: 2.5mm; break-inside: avoid; font-size: 9.8pt; }
+.moment .when { font-size: 7.4pt; padding: 0; }
+.days { gap: 0; }
+.days li { grid-template-columns: 18mm 1fr; padding: 1.8mm 0; font-size: 10pt; }
+
+/* ---------- 08 Bonnes adresses ---------- */
+#adresses > .wrap > h3 { margin: 7mm 0 3mm !important; font-size: 14pt !important; }
+.addr { grid-template-columns: 1fr 1fr; gap: 3mm; }
+.addr li { border-radius: 2.5mm; padding: 2.4mm 2.4mm 2.4mm 4mm; break-inside: avoid; }
+.addr .n { font-size: 10.5pt; }
+.addr a { background: none; padding: 0; min-height: 0; display: flex; align-items: center; gap: 2.4mm; font-size: 8pt; font-weight: 500; color: var(--soft); text-align: right; line-height: 1.25; }
+.addr a .qrbox { width: 14mm; height: 14mm; flex: 0 0 14mm; }
+.addr a .qrbox svg { width: 100%; height: 100%; display: block; }
+
+/* ---------- 10 Urgences ---------- */
+.sos { grid-template-columns: repeat(6, minmax(0,1fr)); gap: 2.5mm; }
+.sos a { min-height: 19mm; border-radius: 2.5mm; padding: 2.5mm 1mm; }
+.sos b { font-size: 17pt; }
+.sos span { font-size: 6.6pt; margin-top: 1.2mm; }
+#urgences .card { display: grid; grid-template-columns: minmax(0,1fr) 72mm; column-gap: 6mm; align-items: start; margin-top: 4mm; }
+#urgences .card > * { grid-column: 1; }
+#urgences .card > .mapframe { grid-column: 2; grid-row: 1 / span 6; aspect-ratio: 4/3; border-radius: 2mm; }
+#urgences .card h3 { font-size: 13.5pt !important; }
+#urgences .card .actions { grid-template-columns: minmax(0,1fr); gap: 2.5mm; }
+.mapframe img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ---------- Fin du document (pied de page du site) ---------- */
+footer { margin-top: 12mm; padding: 6mm 0 0; border-top: 1.2pt solid var(--brass); text-align: left; color: var(--text); break-inside: avoid; }
+footer .wrap { display: flex; align-items: center; gap: 6mm; }
+footer .qrbox { width: 24mm; height: 24mm; flex: 0 0 24mm; }
+footer .qrbox svg { width: 100%; height: 100%; display: block; }
+footer p { font-size: 9.6pt; }
+footer .end-title { font-family: var(--serif); font-size: 13pt; font-weight: 600; color: var(--navy); margin-bottom: 1mm; }
+footer .end-link { margin-top: 1.5mm; }
+footer .end-link a { font-weight: 600; color: var(--link); }
+
+/* =================== Ajustements de pagination (passe 2) =================== */
+summary { justify-content: flex-start; }
+
+/* L'essentiel : tient sur une page */
+#essentiel .actions { margin-bottom: 4mm; }
+#essentiel .card { padding: 3.4mm 4.5mm; }
+#essentiel .grid2 .card p[style] { margin-top: 1mm !important; }
+#essentiel .grid2 .small { margin-top: 1.4mm !important; }
+#essentiel .card[style] { margin-top: 3.5mm !important; }
+#essentiel > .wrap > p.small { margin-top: 2.5mm !important; }
+.steps li { font-size: 9.6pt; }
+.wifi { padding: 4mm 5.5mm 4.5mm; margin-top: 3.5mm; }
+.wifi figure.qr img { width: 26mm; height: 26mm; }
+.wifi figure img { width: 36mm; }
+.wifi figcaption { font-size: 8pt; }
+
+/* La maison : 2 pages */
+.gallery img { aspect-ratio: 3/2; }
+#maison .pfig[style*="max-width"] { max-width: 50mm !important; }
+#maison details:has(.pfig[style*="max-width"]) .body { grid-template-columns: 1fr 50mm; }
+#maison details:has(img[src*="containers"]) .body { display: grid; grid-template-columns: minmax(0,1fr) 74mm; column-gap: 5mm; align-items: center; }
+#maison details:has(img[src*="containers"]) .body > p { grid-column: 1 / -1; }
+#maison details:has(img[src*="containers"]) .body > * + * { margin-top: 0; }
+#maison details:has(img[src*="containers"]) .body > p + * { margin-top: 0; }
+#maison .pfig img[src*="containers"] { max-width: none; }
+#maison details:has(img[src*="containers"]) .actions.solo { grid-template-columns: 1fr; margin: 0 !important; }
+
+/* Télévision */
+.shot.portrait { width: 39mm; }
+.shot.square { width: 47mm; }
+.shot.landscape { width: 72mm; }
+.tvsteps > li { padding: 3.4mm 4.5mm; }
+.tvsteps { gap: 3mm; }
+
+/* Règles + Avant de partir + Merci : une page */
+#depart { margin-top: 10mm; }
+.check { gap: 1.4mm; }
+.check label { padding: 1.7mm 3.2mm; font-size: 9.6pt; }
+.thanks { padding: 5mm 8mm 5mm; margin-top: 5mm; }
+.thanks h3 { font-size: 16pt; margin-bottom: 1.5mm; }
+.thanks .actions { margin-top: 3mm; }
+.thanks p[style] { margin-top: 3mm !important; font-size: 11pt !important; }
+
+/* Urgences : une page */
+#urgences .card { grid-template-columns: minmax(0,1fr) 66mm; padding: 3.6mm 4.5mm; margin-top: 3.5mm !important; }
+#urgences .card .actions { grid-template-columns: repeat(2, minmax(0,1fr)); margin: 2.6mm 0 2mm; }
+#urgences .card .actions.solo { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+#urgences .card h3 { margin-bottom: .6mm !important; }
+#urgences .card > p.small[style] { margin-top: 0 !important; }
+
+/* 4e de couverture : pied de page du site */
+@page back { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+footer.back {
+  page: back; break-before: page; margin: 0; border: 0; padding: 0;
+  width: 210mm; height: 297mm; position: relative; overflow: hidden; color: #fff; background: var(--navy);
+  display: flex; align-items: flex-end;
+}
+footer.back > img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+footer.back::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,43,70,.05) 0%, rgba(15,43,70,.25) 45%, rgba(15,43,70,.93) 78%); }
+footer.back .wrap { position: relative; z-index: 2; padding: 0 18mm 24mm; display: block; }
+footer.back .end-eyebrow { font-size: 10pt; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #F1E3C4; }
+footer.back .end-title { font-family: var(--serif); font-size: 30pt; font-weight: 600; color: #fff; line-height: 1.08; margin: 3mm 0 3mm; }
+footer.back .end-note { font-size: 10.5pt; color: var(--sand); }
+footer.back .end-row { display: flex; align-items: center; gap: 5mm; margin-top: 10mm; padding-top: 6mm; border-top: .6pt solid rgba(241,227,196,.55); }
+footer.back .qrbox { width: 26mm; height: 26mm; flex: 0 0 26mm; background: #fff; padding: 1.8mm; border-radius: 2mm; }
+footer.back .end-row p { font-size: 9.8pt; color: #F1E3C4; line-height: 1.45; }
+footer.back .end-row b { display: block; color: #fff; font-size: 11pt; font-weight: 600; }
+footer.back .end-row a { color: #F1E3C4; font-weight: 500; }
+
+/* =================== Ajustements (passe 3) =================== */
+/* Avant de partir + Merci sur la même page que les Règles */
+#depart { margin-top: 8mm; }
+#regles .list { gap: 1.2mm; }
+.check label { padding: 1.35mm 3.2mm; }
+.thanks { padding: 4mm 8mm 4.2mm; margin-top: 4mm; }
+.thanks h3 { font-size: 15pt; margin-bottom: 1mm; }
+.thanks p { font-size: 9.4pt; margin-bottom: 1mm; line-height: 1.42; }
+.thanks .actions { margin-top: 2.6mm; }
+.thanks .btn.has-qr { padding: 1.8mm 3mm 1.8mm 1.8mm; }
+.thanks .btn .qrbox { width: 15mm; height: 15mm; flex-basis: 15mm; }
+.thanks p[style] { margin-top: 2.6mm !important; font-size: 10.5pt !important; }
+
+/* Wimereux sur une page : rubriques sur deux colonnes (ordre de lecture conservé) */
+.dgrid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8mm; align-items: start; }
+.dgrid details { margin-top: 5mm; }
+#wimereux .gallery.two { margin-top: 4mm; }
+#wimereux .gallery.two img { aspect-ratio: 2/1; }
+#wimereux .moment { padding: 2.6mm 3.6mm; }
+#wimereux .dgrid .list { gap: 1mm; }
+#wimereux .days li { padding: 1.3mm 0; grid-template-columns: 15mm 1fr; }
+
+/* =================== Ajustements (passe 4) =================== */
+.chap { margin-bottom: 5mm; }
+#regles > .wrap > p[style] { margin-bottom: 2.5mm !important; }
+#regles .intro.accent, #regles p.accent { margin-top: 3mm !important; }
+#depart { margin-top: 6mm; }
+#depart > .wrap > p[style] { margin-bottom: 2.5mm !important; }
+.check { gap: 1.1mm; }
+.check label { padding: 1.15mm 3.2mm; font-size: 9.4pt; }
+.thanks { padding: 3.6mm 8mm 3.8mm; margin-top: 3.5mm; }
+.thanks .btn.has-qr { padding: 1.5mm 3mm 1.5mm 1.5mm; }
+.thanks .btn .qrbox { width: 13.5mm; height: 13.5mm; flex-basis: 13.5mm; }
+.thanks p[style] { margin-top: 2.2mm !important; }
+#wimereux .gallery.two img { aspect-ratio: 5/2; }
+#wimereux > .wrap > h3 { margin: 5mm 0 2.5mm !important; }
+#wimereux .dgrid details { margin-top: 4mm; }
+#wimereux .moments { gap: 2.4mm; }
+
+/* =================== Ajustements (passe 5) =================== */
+.grid2 .card + .card { margin-top: 0; }
+.shot.portrait { width: 44mm; }
+.pin .lbl { font-size: 6.6pt; padding: .7mm 1.3mm; letter-spacing: 0; }
+.pin .lbl.r { left: calc(100% + 1.2mm); }
+.pin .lbl:not(.r):not(.b) { bottom: calc(100% + 1.4mm); }
+.pin .lbl.b { top: calc(100% + 1.4mm); }
+/* Télécommande Orange : étiquettes « Volume » et « Chaînes » écartées */
+.shot:has(img[src*="tv-2"]) > span:nth-of-type(2) .lbl { transform: translateX(-66%); }
+.shot:has(img[src*="tv-2"]) > span:nth-of-type(3) .lbl { transform: translateX(-34%); }
+
+/* =================== Passe 6 : nouvelle structure du guide =================== */
+/* L'essentiel en deux parties */
+.part + .part { margin-top: 6mm; padding-top: 5mm; border-top: .6pt solid var(--line); break-inside: avoid; }
+h3.subhead { font-size: 13.5pt; gap: 2.5mm; margin: 0 0 3.5mm; break-after: avoid; }
+h3.subhead::before { width: 1.4mm; height: 4.6mm; border-radius: 1mm; }
+#essentiel .wifi { margin-top: 0; }
+
+/* Stationnement : places privées + parking public */
+.park.pub { background: #E4EEF3; border-color: var(--mist); margin-top: 4mm; }
+.park.pub .tag { background: #fff; color: var(--navy); }
+#stationnement .callout { margin-top: 4mm; }
+
+/* 4e de couverture : photo de la digue (paysage) en haut, texte sur fond marine */
+footer.back { display: block; }
+footer.back::after { content: none; }
+footer.back > img.bg { position: relative; inset: auto; display: block; width: 210mm; height: 172mm; object-fit: cover; object-position: 38% 60%; }
+footer.back .fade { position: absolute; left: 0; right: 0; top: 132mm; height: 41mm; background: linear-gradient(180deg, rgba(15,43,70,0) 0%, var(--navy) 100%); z-index: 1; }
+footer.back .wrap { padding: 4mm 18mm 0; }
+
+/* =================== Passe 7 : pagination de la nouvelle structure =================== */
+#regles { break-before: auto; margin-top: 12mm; }
+.part + .part { break-inside: auto; margin-top: 4.5mm; padding-top: 4mm; }
+#essentiel .actions { margin-bottom: 3.2mm; }
+#essentiel .btn { padding: 2.4mm 3mm; }
+#essentiel .btn.has-qr { padding: 1.8mm 3mm 1.8mm 1.8mm; }
+#essentiel .btn .qrbox { width: 15mm; height: 15mm; flex-basis: 15mm; }
+#essentiel .big { font-size: 17pt; }
+#essentiel .card { padding: 3mm 4.5mm; }
+#essentiel .card[style] { margin-top: 3mm !important; }
+#essentiel .steps { gap: 1.6mm; }
+#essentiel .list { gap: 1.2mm; }
+#essentiel h3.subhead { margin-bottom: 3mm; }
+.wifi { padding: 3.6mm 5.5mm 4mm; }
+#regles { break-inside: avoid; margin-top: 9mm; }
+#maison details .body > .list { display: block; columns: 2; column-gap: 8mm; }
+#maison details .body > .list li { break-inside: avoid; margin-bottom: 1.3mm; }
+
+/* =================== Passe 8 : versions traduites (textes plus longs) =================== */
+#wimereux .gallery.two img { aspect-ratio: 3/1; }
+#wimereux .moment { padding: 2.2mm 3.4mm; }
+#wimereux .dgrid details { margin-top: 3.2mm; }
+#wimereux .days li { padding: .9mm 0; }
+#wimereux > .wrap > h3 { margin: 4mm 0 2.2mm !important; }
+#wimereux .gallery.two img { aspect-ratio: 3.6/1; }
+#wimereux .gallery.two figcaption { margin-top: .8mm; }
+#wimereux .moments { gap: 2.4mm !important; }
+#wimereux .dgrid { row-gap: 0 !important; }
+#wimereux .days li { padding: .6mm 0; line-height: 1.3; }

@@ -1,0 +1,14 @@
+{
+ "fr": {"path": "", "file": "Guide-de-bienvenue-Le-Belmaris.pdf", "brand": "Le Belmaris · Guide de bienvenue", "toc": "Sommaire", "online": "Version en ligne de ce guide",
+        "endEyebrow": "Wimereux · Côte d’Opale", "endTitle": "Le Belmaris<br>Guide de bienvenue",
+        "outline": ["Couverture", "Sommaire", "Bienvenue", "Version en ligne"], "title": "Le Belmaris · Guide de bienvenue", "subject": "Guide de bienvenue des voyageurs — Wimereux, Côte d’Opale"},
+ "en": {"path": "en/", "file": "Welcome-guide-Le-Belmaris.pdf", "brand": "Le Belmaris · Welcome guide", "toc": "Contents", "online": "Online version of this guide",
+        "endEyebrow": "Wimereux · Opal Coast", "endTitle": "Le Belmaris<br>Welcome guide",
+        "outline": ["Cover", "Contents", "Welcome", "Online version"], "title": "Le Belmaris · Welcome guide", "subject": "Guest welcome guide — Wimereux, Opal Coast"},
+ "nl": {"path": "nl/", "file": "Welkomstgids-Le-Belmaris.pdf", "brand": "Le Belmaris · Welkomstgids", "toc": "Inhoud", "online": "Online versie van deze gids",
+        "endEyebrow": "Wimereux · Opaalkust", "endTitle": "Le Belmaris<br>Welkomstgids",
+        "outline": ["Omslag", "Inhoud", "Welkom", "Online versie"], "title": "Le Belmaris · Welkomstgids", "subject": "Welkomstgids voor gasten — Wimereux, Opaalkust"},
+ "de": {"path": "de/", "file": "Willkommensmappe-Le-Belmaris.pdf", "brand": "Le Belmaris · Willkommensmappe", "toc": "Inhalt", "online": "Online-Version dieser Mappe",
+        "endEyebrow": "Wimereux · Opalküste", "endTitle": "Le Belmaris<br>Willkommensmappe",
+        "outline": ["Titelseite", "Inhalt", "Willkommen", "Online-Version"], "title": "Le Belmaris · Willkommensmappe", "subject": "Willkommensmappe für Gäste — Wimereux, Opalküste"}
+}

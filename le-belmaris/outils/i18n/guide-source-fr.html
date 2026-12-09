@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide de bienvenue — Le Belmaris</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0F2B46">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --navy:#0F2B46; --mist:#7FA8C0; --sand:#EFE7DA; --cream:#FBF9F5; --coral:#D97757; --brass:#B08D57;
+    --brass-text:#80622F; --text:#1B2733; --soft:#4F6070; --line:#DDD3C2; --link:#1F5F8B;
+    --ok:#E3EBE3; --ok-bar:#4C7A5A; --warn:#F8E3DA; --warn-bar:#B4532E;
+    --serif:'Fraunces',Georgia,serif; --sans:'Work Sans','Helvetica Neue',Arial,sans-serif;
+    --radius:14px; --maxw:760px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+  body{font-family:var(--sans);color:var(--text);background:var(--cream);line-height:1.6;font-size:1rem;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:var(--link)}
+  a[href^="tel:"]{white-space:nowrap}
+  h1,h2,h3{font-family:var(--serif);color:var(--navy);line-height:1.15;font-weight:600}
+  :focus-visible{outline:3px solid var(--coral);outline-offset:2px;border-radius:4px}
+  .skip{position:absolute;left:12px;top:-60px;background:#fff;color:var(--navy);padding:10px 14px;border-radius:8px;z-index:100;transition:top .2s}
+  .skip:focus{top:10px}
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 18px}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;min-height:62svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--navy)}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,43,70,.25) 0%,rgba(15,43,70,.35) 40%,rgba(15,43,70,.88) 100%)}
+  .hero .wrap{position:relative;z-index:2;padding-bottom:34px;padding-top:80px}
+  .eyebrow{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--brass-text)}
+  .hero .eyebrow{color:#F1E3C4;font-size:clamp(1.05rem,4.8vw,1.4rem);letter-spacing:.1em;font-weight:700;line-height:1.3;text-wrap:balance;text-shadow:0 1px 10px rgba(15,43,70,.7)}
+  .hero h1{color:#fff;font-size:clamp(2.3rem,9vw,3.8rem);margin:8px 0 10px;text-shadow:0 2px 22px rgba(15,43,70,.55)}
+  .hero .lead{font-family:var(--serif);font-style:italic;font-size:1.2rem;color:var(--sand);text-shadow:0 1px 10px rgba(15,43,70,.6)}
+  .dl-hero{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:11px 18px;border-radius:999px;background:rgba(255,255,255,.95);color:var(--navy);font-weight:600;font-size:.95rem;text-decoration:none;box-shadow:0 4px 18px rgba(15,43,70,.35)}
+  .dl-hero svg{flex:0 0 auto}
+
+  /* ---------- Navigation d'ancres ---------- */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(251,249,245,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav ul{list-style:none;display:flex;gap:6px;overflow-x:auto;padding:10px 18px;max-width:var(--maxw);margin:0 auto;scrollbar-width:none}
+  .nav ul::-webkit-scrollbar{display:none}
+  .nav a{display:block;white-space:nowrap;text-decoration:none;color:var(--navy);font-weight:500;font-size:.9rem;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff}
+  .nav a.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+  /* ---------- Blocs ---------- */
+  main{padding-bottom:20px}
+  section.block{padding:44px 0 8px}
+  section.block > .wrap > h2{font-size:clamp(1.7rem,6vw,2.2rem);margin:6px 0 16px}
+  .intro p{margin-bottom:12px;font-size:1.05rem}
+  .intro .accent{font-family:var(--serif);font-style:italic;color:var(--navy);font-size:1.2rem;margin-top:6px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px}
+  .card + .card{margin-top:12px}
+  .grid2 > .card + .card{margin-top:0}
+  .grid2{display:grid;gap:12px}
+  @media(min-width:640px){.grid2{grid-template-columns:1fr 1fr}}
+  .kicker{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--brass-text);margin-bottom:6px}
+  .big{font-family:var(--serif);font-size:2rem;color:var(--navy);font-weight:600;line-height:1.1}
+  .muted{color:var(--soft)}
+  .small{font-size:.92rem}
+
+  /* Sous-parties d'un chapitre */
+  .part + .part{margin-top:34px;padding-top:26px;border-top:1px solid var(--line)}
+  h3.subhead{display:flex;align-items:center;gap:10px;font-size:1.35rem;margin:0 0 14px}
+  h3.subhead::before{content:'';flex:0 0 auto;width:5px;height:1.2em;border-radius:3px;background:var(--coral)}
+
+  /* Actions rapides */
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
+  .btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;min-height:52px;padding:12px 14px;border-radius:12px;font-weight:600;font-size:.98rem;text-decoration:none;border:0;cursor:pointer;font-family:var(--sans);line-height:1.2}
+  .btn-navy{background:var(--navy);color:#fff}
+  .btn-coral{background:var(--coral);color:var(--navy)}
+  .btn-line{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+  .btn small{display:block;font-weight:400;font-size:.8rem;opacity:.92;white-space:nowrap}
+  .btn.full{grid-column:1/-1}
+
+  /* Wi-Fi */
+  .wifi{background:var(--navy);color:#fff;border-radius:var(--radius);padding:20px 18px;margin-top:12px}
+  .wifi .kicker{color:#E7D6B4}
+  .wifi dl{display:grid;gap:14px}
+  .wifi dt{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mist);font-weight:600}
+  .wifi dd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .wifi code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.25rem;font-weight:700;letter-spacing:.02em;word-break:break-all}
+  .wifi figure{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.18);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .wifi figure img{width:157px;height:auto;border-radius:10px;background:#fff}
+  .wifi figcaption{flex:1;min-width:150px;font-size:.92rem;color:var(--sand)}
+  .wifi figure.qr img{width:170px;height:170px;border-radius:12px;image-rendering:auto}
+  .copy{background:var(--sand);color:var(--navy);border:0;border-radius:10px;padding:10px 14px;font-weight:600;font-family:var(--sans);font-size:.88rem;cursor:pointer;min-height:44px}
+  .copy.done{background:#CDE7D2}
+
+  /* Étapes */
+  .steps{list-style:none;counter-reset:s;display:grid;gap:12px}
+  .steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+  .steps li::before{content:counter(s);font-family:var(--serif);font-size:1.7rem;font-weight:700;color:var(--warn-bar);line-height:1.1;text-align:center}
+  .steps strong{color:var(--navy)}
+
+  /* Stationnement */
+  .park{border-radius:var(--radius);padding:18px;border-left:8px solid}
+  .park + .park{margin-top:12px}
+  .park.ok{background:var(--ok);border-color:var(--ok-bar)}
+  .park.warn{background:var(--warn);border-color:var(--warn-bar)}
+  .park.pub{background:#E4EEF3;border-color:var(--mist);margin-top:14px}
+  .park h3{font-size:1.25rem;margin-bottom:6px}
+  .tag{display:inline-block;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+  .park.ok .tag{background:#fff;color:#2F5A3D}
+  .park.warn .tag{background:#fff;color:#8A3B1B}
+  .park.pub .tag{background:#fff;color:var(--navy)}
+  .park ul{margin:8px 0 0 18px}
+
+  /* Listes */
+  .list{list-style:none;display:grid;gap:8px}
+  .list li{position:relative;padding-left:26px}
+  .list li::before{content:'';position:absolute;left:2px;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--coral)}
+  .chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+  .chips li{background:var(--sand);color:var(--navy);padding:8px 14px;border-radius:999px;font-weight:500;font-size:.95rem}
+  .chips li::before{content:'✓ ';color:var(--ok-bar);font-weight:700}
+  .chips.plain li::before{content:''}
+
+  /* Détails repliables */
+  details{background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin-top:12px;overflow:hidden}
+  summary{list-style:none;cursor:pointer;padding:16px 18px;font-family:var(--serif);font-size:1.15rem;font-weight:600;color:var(--navy);display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:'+';font-family:var(--sans);font-size:1.6rem;line-height:1;color:var(--coral);flex-shrink:0}
+  details[open] summary::after{content:'–'}
+  details > .body{padding:0 18px 18px}
+  details > .body > * + *{margin-top:12px}
+
+  /* Photos */
+  .carousel{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 18px 10px;margin:14px -18px 0;scrollbar-width:thin}
+  .carousel button{flex:0 0 78%;max-width:340px;scroll-snap-align:center;border:0;background:none;padding:0;cursor:zoom-in;border-radius:12px;overflow:hidden}
+  .carousel img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+  @media(min-width:640px){.carousel{margin:14px 0 0;padding:4px 0 10px}}
+  dialog{border:0;background:transparent;max-width:100vw;max-height:100vh;padding:0;margin:auto}
+  dialog::backdrop{background:rgba(8,18,28,.92)}
+  dialog img{max-width:96vw;max-height:86vh;object-fit:contain;border-radius:8px}
+  dialog .close{position:fixed;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--navy);font-size:1.5rem;cursor:pointer}
+
+  /* Coups de coeur / jours */
+  .moments{display:grid;gap:10px}
+  .moment{display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+  .moment .when{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--brass-text);padding-top:3px}
+  .days{list-style:none;display:grid;gap:8px}
+  .days li{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+  .days b{font-family:var(--serif);color:var(--coral);color:var(--warn-bar)}
+
+  /* Callouts */
+  .callout{background:var(--sand);border-left:6px solid var(--coral);border-radius:10px;padding:14px 16px;margin-top:14px}
+  .callout strong{color:var(--navy)}
+  .callout.sea{background:#E4EEF3;border-left-color:var(--mist)}
+
+  /* Adresses */
+  .addr{list-style:none;display:grid;gap:10px}
+  .addr li{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .addr .n{font-weight:600;color:var(--navy)}
+  .addr .v{display:block;font-size:.85rem;color:var(--soft);font-weight:400}
+  .addr a{flex-shrink:0;font-weight:600;font-size:.9rem;text-decoration:none;color:var(--navy);background:var(--sand);padding:9px 12px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center}
+
+  /* Urgences */
+  .sos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .sos a{white-space:normal;text-decoration:none;text-align:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 6px;color:var(--navy);min-height:76px;display:flex;flex-direction:column;justify-content:center}
+  .sos a.main{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .sos b{font-family:var(--serif);font-size:1.55rem;line-height:1}
+  .sos span{font-size:.66rem;letter-spacing:.04em;text-transform:uppercase;margin-top:4px;font-weight:600;overflow-wrap:anywhere;line-height:1.2}
+  @media(min-width:640px){.sos{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+
+  /* Mode d'emploi TV */
+  .tvsteps{list-style:none;counter-reset:t;display:grid;gap:14px;margin-top:16px}
+  .tvsteps > li{counter-increment:t;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+  .tvsteps h3{display:flex;gap:12px;align-items:center;font-size:1.2rem;margin-bottom:8px}
+  .tvsteps h3::before{content:counter(t);flex:0 0 38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:1.15rem}
+  .tvsteps .txt p + p{margin-top:8px}
+  .pfig{margin:12px 0 0;border-radius:12px;overflow:hidden;background:#fff}
+  .pfig img{width:100%;height:auto;display:block}
+  .pfig figcaption{font-size:.85rem;padding:6px 4px 0;color:var(--muted,#5b6b78)}
+  .shot{position:relative;border-radius:12px;overflow:hidden;line-height:1.2;margin:12px auto 0;max-width:380px;background:#222}
+  .shot img{width:100%;height:auto;display:block}
+  .pin{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;border:4px solid #FFE600;outline:3px solid #0F2B46;border-radius:50%;box-shadow:0 0 14px rgba(0,0,0,.55);animation:pulse 1.8s ease-in-out infinite}
+  .pin.rect{transform:none;aspect-ratio:auto;border-radius:12px}
+  .pin .lbl{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + 10px);background:var(--navy);color:#fff;font-weight:700;font-size:.8rem;line-height:1.2;padding:6px 10px;border-radius:8px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.45);animation:none}
+  .pin .lbl.r{left:calc(100% + 10px);bottom:auto;top:50%;transform:translateY(-50%)}
+  .pin .lbl.b{bottom:auto;top:calc(100% + 10px)}
+  @keyframes pulse{0%,100%{box-shadow:0 0 14px rgba(0,0,0,.55)}50%{box-shadow:0 0 0 6px rgba(255,230,0,.45),0 0 14px rgba(0,0,0,.55)}}
+  @media(prefers-reduced-motion:reduce){.pin{animation:none}}
+  @media(min-width:720px){.tvsteps > li{display:grid;grid-template-columns:1fr 300px;gap:20px;align-items:center}.tvsteps .shot{margin:0}}
+  .remotes{display:grid;gap:10px;margin-top:14px}
+  .remote{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .remote b.k{flex:0 0 auto;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--navy);color:#fff;margin-top:2px}
+  .remote b.k.or{background:#FFD9B8;color:#5A2A00}
+
+  .mapframe{border-radius:12px;overflow:hidden;aspect-ratio:4/3;background:#E4EEF3}
+  .mapframe iframe{width:100%;height:100%;display:block}
+  /* Check-list */
+  .check{list-style:none;display:grid;gap:8px}
+  .check label{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 14px;cursor:pointer}
+  .check input{width:22px;height:22px;accent-color:var(--navy);margin-top:2px}
+  .check input:checked + span{text-decoration:line-through;color:var(--soft)}
+
+  /* Champs à compléter */
+  .todo{background:#FFE66B;color:#7A1414;font-weight:700;padding:1px 6px;border-radius:4px}
+
+  .thanks{background:var(--navy);color:#fff;border-radius:var(--radius);padding:26px 20px;text-align:center;margin-top:20px}
+  .thanks h3{color:#fff;font-size:1.7rem;margin-bottom:10px}
+  .thanks p{color:var(--sand);margin-bottom:10px}
+  .thanks .actions{margin:18px 0 0}
+  .thanks .btn-line{background:transparent;color:#fff;border-color:#fff}
+  footer{padding:30px 0 40px;text-align:center;color:var(--soft);font-size:.88rem}
+  .lang-bar{position:absolute;top:14px;right:14px;z-index:3;display:flex;gap:4px;background:rgba(15,43,70,.55);backdrop-filter:blur(6px);border-radius:999px;padding:4px}
+  .lang-bar a{color:#fff;text-decoration:none;font-size:.78rem;font-weight:600;letter-spacing:.06em;padding:6px 10px;border-radius:999px;min-width:36px;text-align:center}
+  .lang-bar a[aria-current]{background:#fff;color:var(--navy)}
+  .pdf-langs{margin:18px auto 0;max-width:520px}
+  .pdf-title{font-weight:600;color:var(--navy);margin-bottom:8px}
+  .pdf-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .pdf-list .btn{margin:0;min-height:44px}
+
+  footer .btn{display:inline-flex;margin:6px 4px;min-height:46px}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:999px;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .25s;z-index:200}
+  .toast.show{opacity:1}
+
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+  /* ---------- Impression / PDF ---------- */
+  @media print{
+    .nav,.actions,.copy,.skip,.toast,footer .btn,.noprint,.dl-hero,.lang-bar{display:none!important}
+    body{background:#fff;font-size:11pt}
+    .hero{min-height:0;height:170px;color:#fff;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+    .hero .wrap{padding-top:30px;padding-bottom:20px}
+    details{border:1px solid #bbb}
+    details > .body{display:block}
+    summary::after{display:none}
+    .card,.park,.moment,.callout,details,.check label,.addr li{break-inside:avoid}
+    section.block{padding-top:22px}
+    .wifi,.thanks,.park,.callout,.todo,.chips li{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+    a{color:inherit;text-decoration:none}
+    .carousel,.mapframe{display:none}
+  }
+</style>
+</head>
+
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="hero">
+  <img src="../photo-01.jpg" alt="Façade du Belmaris avec sa terrasse, son store banne et ses tables de pique-nique" fetchpriority="high">
+  <nav class="lang-bar" translate="no" aria-label="Langues · Languages">
+    <a href="./" hreflang="fr" lang="fr" aria-current="true">FR</a><a href="en/" hreflang="en" lang="en">EN</a><a href="nl/" hreflang="nl" lang="nl">NL</a><a href="de/" hreflang="de" lang="de">DE</a>
+  </nav>
+  <div class="wrap">
+    <p class="eyebrow">Le Belmaris · Guide de bienvenue</p>
+    <h1>Bienvenue au Belmaris à Wimereux</h1>
+    <p class="lead">Votre parenthèse sur la Côte d’Opale</p>
+    <a class="dl-hero" href="Guide-de-bienvenue-Le-Belmaris.pdf?v=db5978f1" download><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>Télécharger le guide en PDF</span></a>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Sommaire du guide">
+  <ul id="navlist">
+    <li><a href="#essentiel">L’essentiel</a></li>
+    <li><a href="#stationnement">Stationnement</a></li>
+    <li><a href="#maison">La maison</a></li>
+    <li><a href="#regles">Règles</a></li>
+    <li><a href="#television">Télévision</a></li>
+    <li><a href="#depart">Avant de partir</a></li>
+    <li><a href="#wimereux">Wimereux</a></li>
+    <li><a href="#adresses">Bonnes adresses</a></li>
+    <li><a href="#urgences">Urgences</a></li>
+  </ul>
+</nav>
+
+<main id="contenu">
+
+  <!-- BIENVENUE -->
+  <section class="block" id="bienvenue" style="padding-top:34px">
+    <div class="wrap intro">
+      <p class="eyebrow">Bienvenue</p>
+      <h2>Bienvenue dans votre maison de vacances</h2>
+      <p>Nous sommes très heureux de vous accueillir à Wimereux, une station balnéaire authentique où le charme des villas Belle Époque rencontre les paysages sauvages de la Côte d’Opale.</p>
+      <p>Que vous soyez ici pour vous détendre, découvrir les grands espaces ou partager des moments en famille, nous espérons que vous vous sentirez comme chez vous.</p>
+      <p class="accent">Installez-vous, respirez l’air marin… vos vacances commencent maintenant.</p>
+    </div>
+  </section>
+
+  <!-- L'ESSENTIEL -->
+  <section class="block" id="essentiel">
+    <div class="wrap">
+      <p class="eyebrow">Les informations essentielles</p>
+      <h2>L’essentiel de votre séjour</h2>
+
+      <div class="part" id="accueil">
+        <h3 class="subhead">Conciergerie, contacts et horaires</h3>
+      <div class="actions" aria-label="Contacts rapides">
+        <a class="btn btn-navy" href="tel:+33665188820">Appeler Pauline<small>06 65 18 88 20</small></a>
+        <a class="btn btn-navy" href="tel:+33658291666">Appeler Théo<small>06 58 29 16 66</small></a>
+        <a class="btn btn-line" href="tel:+33321330044">La Villa Conciergerie<small>03 21 33 00 44</small></a>
+        <a class="btn btn-coral" href="https://www.google.com/maps/dir/?api=1&destination=50.7798027,1.6136528" target="_blank" rel="noopener noreferrer">Itinéraire<small>vers le Belmaris</small></a>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <p class="kicker">Arrivée</p>
+          <p class="big">À partir de 16h00</p>
+          <p class="small muted" style="margin-top:8px">Les clés sont à récupérer à la <strong>Villa Conciergerie</strong>, dans le centre de Wimereux :</p>
+          <p style="margin-top:6px"><a href="https://www.google.com/maps/search/?api=1&query=59+rue+Carnot+62930+Wimereux" target="_blank" rel="noopener noreferrer"><strong>59 rue Carnot</strong></a></p>
+        </div>
+        <div class="card">
+          <p class="kicker">Départ</p>
+          <p class="big">Avant 10h00</p>
+          <p class="small muted" style="margin-top:8px">Les clés sont à déposer à la <strong>Villa Conciergerie</strong>, dans le centre de Wimereux :</p>
+          <p style="margin-top:6px"><a href="https://www.google.com/maps/search/?api=1&query=59+rue+Carnot+62930+Wimereux" target="_blank" rel="noopener noreferrer"><strong>59 rue Carnot</strong></a></p>
+        </div>
+      </div>
+      <p class="small muted" style="margin-top:10px">Horaires de la conciergerie : <strong>24h/24, 7j/7</strong> · <a href="https://www.lavilla-conciergerie.fr/#contact" target="_blank" rel="noopener noreferrer">Contacter la conciergerie en ligne</a></p>
+      <div class="card" style="margin-top:12px">
+        <p class="kicker">Contacts</p>
+        <ul class="list">
+          <li><strong>Pauline</strong> — <a href="tel:+33665188820">06 65 18 88 20</a></li>
+          <li><strong>Théo</strong> — <a href="tel:+33658291666">06 58 29 16 66</a></li>
+          <li><strong>La Villa Conciergerie</strong> — <a href="tel:+33321330044">03 21 33 00 44</a> (24h/24, 7j/7) · <a href="https://www.lavilla-conciergerie.fr/#contact" target="_blank" rel="noopener noreferrer">Contact en ligne</a></li>
+        </ul>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <p class="kicker">Pour bien commencer</p>
+        <ol class="steps">
+          <li><div><strong>Passez à la Villa Conciergerie</strong> (59 rue Carnot, centre de Wimereux) pour récupérer vos clés, à partir de 16h00.</div></li>
+          <li><div><strong>Rejoignez le Belmaris</strong> grâce au bouton « Itinéraire » ci-dessus (rue Maryse Bastié).</div></li>
+          <li><div><strong>Garez-vous</strong> : consultez la section <a href="#stationnement">Stationnement</a> selon la hauteur de votre véhicule.</div></li>
+          <li><div><strong>Connectez-vous au Wi-Fi</strong> (ci-dessous), <a href="#television">allumez la télévision</a> en suivant le mode d’emploi, et installez-vous : vos vacances commencent !</div></li>
+        </ol>
+      </div>
+
+      </div>
+
+      <div class="part" id="wifi">
+        <h3 class="subhead">Wi-Fi</h3>
+      <div class="wifi" style="margin-top:0" role="group" aria-label="Connexion Wi-Fi">
+        <p class="kicker">Wi-Fi haut débit</p>
+        <dl>
+          <div>
+            <dt>Nom du réseau</dt>
+            <dd><code id="wifi-ssid">Livebox-4FC0</code><button class="copy" type="button" data-copy="Livebox-4FC0">Copier</button></dd>
+          </div>
+          <div>
+            <dt>Mot de passe</dt>
+            <dd><code id="wifi-pass">belmaris62</code><button class="copy" type="button" data-copy="belmaris62">Copier</button></dd>
+          </div>
+        </dl>
+        <figure class="qr">
+          <img src="wifi/wifi-qr.png" width="210" height="210" alt="QR code de connexion Wi-Fi à la Livebox" loading="lazy">
+          <figcaption><strong>Connexion rapide :</strong> scannez ce QR code avec l’appareil photo de votre téléphone, puis appuyez sur le lien qui s’affiche pour vous connecter au Wi-Fi.</figcaption>
+        </figure>
+        <figure>
+          <img src="wifi-reseau.png" width="157" height="110" alt="Capture d’écran : le réseau Livebox-4FC0 dans la liste des réseaux Wi-Fi de l’appareil" loading="lazy">
+          <figcaption>Voici comment le réseau apparaît dans la liste Wi-Fi de votre appareil.</figcaption>
+        </figure>
+      </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- STATIONNEMENT (nouvelle section) -->
+  <section class="block" id="stationnement">
+    <div class="wrap">
+      <p class="eyebrow">Garer votre véhicule</p>
+      <h2>Stationnement</h2>
+      <p style="margin-bottom:14px">Le Belmaris dispose de <strong>3 places de parking privées</strong> : 2 pour tous les véhicules et 1 réservée aux véhicules hauts. Merci de choisir en fonction de la hauteur de votre véhicule. Un <strong>parking public</strong>, juste à côté, offre aussi 4 places supplémentaires possibles.</p>
+
+      <div class="park ok">
+        <span class="tag">Privé · Tous véhicules</span>
+        <h3>2 places devant la maison</h3>
+        <p>Ces 2 places sont <strong>adaptées à tous les véhicules</strong>, y compris les voitures basses.</p>
+      </div>
+
+      <div class="park warn">
+        <span class="tag">Privé · Véhicules hauts uniquement</span>
+        <h3>1 place derrière le portail</h3>
+        <p>Elle est <strong>accessible uniquement aux véhicules hauts</strong> (SUV, 4×4, monospaces…) : <strong>la pente n’est pas adaptée aux véhicules bas de caisse</strong>.</p>
+      </div>
+
+      <div class="callout">
+        <strong>Votre véhicule est bas ?</strong> Garez-vous sur l’une des 2 places devant la maison. En cas de doute, c’est toujours le bon choix.
+      </div>
+
+      <div class="park pub">
+        <span class="tag">Parking public</span>
+        <h3>4 places supplémentaires possibles</h3>
+        <p>Un parking public se trouve <strong>juste à côté de la maison</strong>, à droite en regardant la façade. Sur le plan ci-dessous, il est repéré par le <strong>P</strong> bleu.</p>
+        <figure class="pfig"><img src="parking/parking-plan.jpg" width="974" height="850" loading="lazy" alt="Vue aérienne de la rue Maryse Bastié : le P bleu indique le parking public, à côté de la maison Le Belmaris"></figure>
+        <figure class="pfig"><img src="parking/parking-photo.jpg" width="900" height="675" loading="lazy" alt="Le parking public vu depuis la rue, avec ses marquages blancs au sol"><figcaption>Le parking public vu depuis la rue.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- LA MAISON -->
+  <section class="block" id="maison">
+    <div class="wrap">
+      <p class="eyebrow">Votre logement</p>
+      <h2>La maison</h2>
+      <p>Nous avons préparé ce logement avec soin afin que votre séjour soit le plus agréable possible. Vous y trouverez tout le confort nécessaire pour des vacances en toute sérénité.</p>
+      <p style="margin-top:10px">Le Belmaris est une maison semi-mitoyenne entièrement rénovée : une vaste pièce ouverte avec cuisine, table en bois massif et coin salon au rez-de-chaussée ; à l’étage, deux chambres doubles (l’une au mur turquoise, l’autre plus cosy), une chambre sous combles avec deux couchages, fresque murale et coin jeux, une salle de bain avec baignoire et double vasque, et une douche à l’italienne indépendante.</p>
+
+      <div class="carousel" aria-label="Photos de la maison">
+        <button type="button" data-full="../photo-04.jpg"><img src="../photo-04.jpg" alt="Le coin salon avec canapé et télévision" loading="lazy"></button>
+        <button type="button" data-full="../photo-02.jpg"><img src="../photo-02.jpg" alt="La cuisine avec son îlot central" loading="lazy"></button>
+        <button type="button" data-full="../photo-03.jpg"><img src="../photo-03.jpg" alt="La grande table en bois massif" loading="lazy"></button>
+        <button type="button" data-full="../photo-05.jpg"><img src="../photo-05.jpg" alt="Chambre au mur turquoise" loading="lazy"></button>
+        <button type="button" data-full="../photo-06.jpg"><img src="../photo-06.jpg" alt="Chambre cosy" loading="lazy"></button>
+        <button type="button" data-full="../photo-07.jpg"><img src="../photo-07.jpg" alt="Chambre sous les combles avec coin jeux" loading="lazy"></button>
+        <button type="button" data-full="../photo-08.jpg"><img src="../photo-08.jpg" alt="Salle de bain avec baignoire et double vasque" loading="lazy"></button>
+        <button type="button" data-full="../photo-09.jpg"><img src="../photo-09.jpg" alt="Douche à l’italienne" loading="lazy"></button>
+        <button type="button" data-full="../photo-14.jpg"><img src="../photo-14.jpg" alt="La terrasse et le jardin" loading="lazy"></button>
+      </div>
+
+      <details open>
+        <summary>Les équipements</summary>
+        <div class="body">
+          <ul class="chips plain">
+            <li>Wi-Fi haut débit</li><li>Télévision</li><li>Cuisine entièrement équipée</li><li>Four</li><li>Micro-ondes</li>
+            <li>Air Fryer</li><li>Plaques de cuisson</li><li>Réfrigérateur avec congélateur</li><li>Lave-vaisselle</li>
+            <li>Lave-linge</li><li>Cafetière</li><li>Bouilloire</li><li>Sèche-cheveux</li><li>Jeux de cartes</li>
+            <li>Documentation touristique</li><li>Chariot de course</li>
+          </ul>
+          <div class="callout sea"><strong>Équipements bébé</strong> : lit parapluie, chaise haute, baignoire bébé.</div>
+        </div>
+      </details>
+
+      <details open>
+        <summary>L’extérieur</summary>
+        <div class="body">
+          <ul class="list">
+            <li>Terrasse avec table de pique-nique</li>
+            <li>Store banne</li>
+            <li>2 transats dans l’abri de jardin</li>
+            <li>Barbecue charbon dans l’abri de jardin</li>
+            <li>Petit parasol</li>
+            <li>Molky – Jeux de plage</li>
+          </ul>
+          <p>Vous pouvez stocker vos vélos dans l’abri de jardin.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Chauffage</summary>
+        <div class="body">
+          <p><strong>Radiateurs</strong> : une seule consigne, <strong>ne les éteignez pas</strong>, car ils sont commandables à distance. Ne touchez pas au bouton marche/arrêt (<strong>⏻</strong>, barré de rouge sur la photo ci-dessous).</p>
+          <figure class="pfig" style="max-width:340px"><img src="chauffage/radiateur-power.jpg" width="600" height="581" loading="lazy" alt="Panneau de commande d’un radiateur : le bouton marche/arrêt, en haut à gauche, est barré d’une croix rouge, à ne pas utiliser"><figcaption>Ne pas appuyer sur ce bouton.</figcaption></figure>
+        </div>
+      </details>
+      <details>
+        <summary>Poubelles et tri</summary>
+        <div class="body">
+          <p>Les poubelles sont à déposer dans les <strong>containers du parking Foch</strong> (avenue du Maréchal Foch), dans le centre de Wimereux.</p>
+          <figure class="pfig"><img src="poubelles/containers-foch.jpg" width="900" height="320" loading="lazy" alt="Les containers de tri du parking Foch : verre, emballages et papiers, près du panneau « Avenue Foch »"><figcaption>Les containers de tri, avenue Foch.</figcaption></figure>
+          <div class="actions" style="margin:14px 0 4px">
+            <a class="btn btn-coral" href="https://www.google.com/maps/dir/?api=1&origin=50.7798027,1.6136528&destination=7+Avenue+du+Mar%C3%A9chal+Foch,+62930+Wimereux&travelmode=driving" target="_blank" rel="noopener noreferrer">Itinéraire en voiture<small>depuis la maison · Google Maps</small></a>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- RÈGLES -->
+  <section class="block" id="regles">
+    <div class="wrap">
+      <p class="eyebrow">Pour le confort de tous</p>
+      <h2>Quelques règles simples</h2>
+      <p style="margin-bottom:12px">Nous vous remercions de respecter quelques règles simples :</p>
+      <ul class="list">
+        <li><strong>Logement non-fumeur.</strong></li>
+        <li>Merci de respecter le calme du voisinage, <strong>particulièrement entre 22 h et 8 h</strong>.</li>
+        <li><strong>Les fêtes ne sont pas autorisées.</strong></li>
+        <li>Merci de signaler rapidement tout incident afin que nous puissions intervenir.</li>
+      </ul>
+      <p class="intro accent" style="margin-top:14px;font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--navy)">Votre bien-être est notre priorité.</p>
+    </div>
+  </section>
+
+  <!-- TÉLÉVISION -->
+  <section class="block" id="television">
+    <div class="wrap">
+      <p class="eyebrow">Mode d’emploi</p>
+      <h2>Allumer la télévision</h2>
+      <p>La télévision fonctionne avec <strong>deux télécommandes</strong>. Suivez simplement les 7 étapes ci-dessous, dans l’ordre.</p>
+
+      <div class="remotes">
+        <div class="remote"><b class="k">LG</b><p>La télécommande <strong>de la télévision</strong> : elle sert à <strong>allumer la TV</strong> et à <strong>choisir la box</strong>.</p></div>
+        <div class="remote"><b class="k or">Orange</b><p>La télécommande <strong>de la box</strong> : elle sert ensuite à <strong>zapper</strong>. Le volume se règle avec l’une ou l’autre.</p></div>
+      </div>
+
+      <ol class="tvsteps">
+        <li>
+          <div class="txt">
+            <h3>Allumez la télévision</h3>
+            <p>Prenez la télécommande <strong>LG</strong> (celle de la télévision).</p>
+            <p>Appuyez sur le <strong>gros bouton rouge</strong> en haut à gauche, puis patientez quelques secondes.</p>
+          </div>
+          <div class="shot">
+            <img src="tv/tv-1-lg.jpg" width="800" height="1067" loading="lazy" alt="Télécommande LG noire : le bouton rouge d’alimentation, en haut à gauche, est entouré en jaune">
+            <span class="pin" style="left:31.3%;top:8%;width:17%"><span class="lbl r">Appuyer ici</span></span>
+          </div>
+        </li>
+        <li>
+          <div class="txt">
+            <h3>Repérez la télécommande Orange</h3>
+            <p>C’est la télécommande <strong>de la box</strong>. Elle servira à zapper une fois la TV réglée.</p>
+            <p>En haut : <strong>allumer la box</strong>. En bas à gauche : <strong>+ et −</strong> pour le volume. En bas à droite : <strong>^ et v</strong> pour changer de chaîne.</p>
+          </div>
+          <div class="shot">
+            <img src="tv/tv-2-orange.jpg" width="800" height="1111" loading="lazy" alt="Télécommande Orange noire : le bouton d’alimentation en haut, les touches de volume plus et moins à gauche et de chaînes à droite sont entourés en jaune">
+            <span class="pin" style="left:43.1%;top:17%;width:14%"><span class="lbl r">Allumer la box</span></span>
+            <span class="pin rect" style="left:24.2%;top:81%;width:15%;height:18%"><span class="lbl">Volume</span></span>
+            <span class="pin rect" style="left:46.9%;top:81%;width:15%;height:18%"><span class="lbl">Chaînes</span></span>
+          </div>
+        </li>
+        <li>
+          <div class="txt">
+            <h3>Vérifiez que la box est allumée</h3>
+            <p>La box (la Livebox) se trouve <strong>dans le meuble TV</strong>. Son <strong>voyant orange</strong> doit être allumé : c’est normal, même quand elle est en veille.</p>
+            <p>Il faut parfois l’allumer séparément : appuyez alors sur le <strong>bouton d’alimentation en haut de la télécommande Orange</strong>.</p>
+          </div>
+          <div class="shot">
+            <img src="tv/tv-3-box.jpg" width="800" height="800" loading="lazy" alt="La Livebox dans le meuble TV : son voyant orange allumé est entouré en jaune">
+            <span class="pin" style="left:53.1%;top:48.4%;width:9%"><span class="lbl b">Voyant orange</span></span>
+          </div>
+        </li>
+        <li>
+          <div class="txt">
+            <h3>Ouvrez le menu de la TV</h3>
+            <p>Reprenez la télécommande <strong>LG</strong> et appuyez sur le bouton <strong>Home</strong> (la petite maison blanche, au centre).</p>
+            <p>Le menu s’affiche à l’écran.</p>
+          </div>
+          <div class="shot">
+            <img src="tv/tv-4-home.jpg" width="800" height="681" loading="lazy" alt="Gros plan sur la télécommande LG : le bouton Home, représenté par une petite maison, est entouré en jaune">
+            <span class="pin rect" style="left:30.5%;top:19.5%;width:20.5%;height:14%"><span class="lbl">Home</span></span>
+          </div>
+        </li>
+        <li>
+          <div class="txt">
+            <h3>Choisissez la box</h3>
+            <p>Avec les <strong>flèches ◀ ▶</strong> de la télécommande LG, placez-vous sur la tuile <strong>« Boîtier décodeur/Box »</strong> (entrée <strong>HDMI-1</strong>).</p>
+            <p>Puis appuyez sur <strong>OK</strong>.</p>
+          </div>
+          <div class="shot">
+            <img src="tv/tv-5-hdmi.jpg" width="800" height="519" loading="lazy" alt="Écran d’accueil de la télévision LG : la tuile « Boîtier décodeur/Box », entrée HDMI, est entourée en jaune">
+            <span class="pin rect" style="left:17%;top:25%;width:57%;height:64%"><span class="lbl">Boîtier décodeur/Box</span></span>
+          </div>
+          <p class="small" style="margin-top:14px"><strong>Bon à savoir :</strong> selon les moments, la tuile de la box peut aussi s’afficher avec cette icône (fond noir, nom « Boîtier décodeur » écrit dessous), un peu plus à droite dans la liste. C’est la même : choisissez-la, puis appuyez sur <strong>OK</strong>.</p>
+          <div class="shot" style="margin-top:10px">
+            <img src="tv/tv-5b-box-icone.jpg" width="800" height="453" loading="lazy" alt="Autre aspect de la tuile « Boîtier décodeur » sur la télévision LG : fond noir avec une icône blanche, entourée en jaune, à gauche de la tuile HDMI2">
+            <span class="pin rect" style="left:35.8%;top:2.6%;width:34.6%;height:90%"><span class="lbl">Boîtier décodeur</span></span>
+          </div>
+        </li>
+        <li>
+          <div class="txt">
+            <h3>Lancez la télévision en direct</h3>
+            <p>L’écran d’accueil <strong>Orange</strong> s’affiche. Prenez maintenant la télécommande <strong>Orange</strong>.</p>
+            <p>Placez-vous sur <strong>« Voir le direct »</strong> (entouré en jaune) avec les flèches, puis appuyez sur <strong>OK</strong>.</p>
+          </div>
+          <div class="shot">
+            <img src="tv/tv-6-direct.jpg" width="800" height="476" loading="lazy" alt="Écran d’accueil Orange sur la télévision : le bouton « Voir le direct », à gauche, est entouré en jaune">
+            <span class="pin rect" style="left:9.4%;top:49%;width:22%;height:16.5%"><span class="lbl">Voir le direct</span></span>
+          </div>
+        </li>
+        <li>
+          <div class="txt">
+            <h3>C’est prêt !</h3>
+            <p>Vous pouvez poser la télécommande LG : elle ne servira plus.</p>
+            <p>Pour <strong>changer de chaîne</strong>, utilisez la télécommande <strong>Orange</strong> (touches <strong>^</strong> et <strong>v</strong>).</p>
+            <p>Pour le <strong>volume</strong>, utilisez <strong>+</strong> et <strong>−</strong> sur l’une ou l’autre des deux télécommandes.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="callout"><strong>L’écran reste noir ou indique « pas de signal » ?</strong> Allumez la box avec la télécommande Orange (bouton d’alimentation en haut), patientez un instant, puis recommencez à l’étape 4.</div>
+    </div>
+  </section>
+
+  <!-- AVANT DE PARTIR -->
+  <section class="block" id="depart">
+    <div class="wrap">
+      <p class="eyebrow">Avant votre départ</p>
+      <h2>Avant de partir</h2>
+      <p style="margin-bottom:12px">Départ <strong>avant 10h00</strong>. Avant votre départ, merci de :</p>
+      <ul class="check">
+        <li><label><input type="checkbox"><span>Faire la vaisselle.</span></label></li>
+        <li><label><input type="checkbox"><span>Retirer les draps des lits et les déposer dans la baignoire avec les serviettes.</span></label></li>
+        <li><label><input type="checkbox"><span>Sortir les poubelles — à déposer dans les containers du parking Foch, dans le centre de Wimereux.</span></label></li>
+        <li><label><input type="checkbox"><span>Fermer les fenêtres.</span></label></li>
+        <li><label><input type="checkbox"><span>Fermer le store banne.</span></label></li>
+        <li><label><input type="checkbox"><span>Ne pas éteindre les radiateurs.</span></label></li>
+        <li><label><input type="checkbox"><span>S’assurer que le portail est correctement fermé à clef.</span></label></li>
+        <li><label><input type="checkbox"><span>Vérifier que vous n’avez rien oublié.</span></label></li>
+        <li><label><input type="checkbox"><span>Déposer les clés à la Villa Conciergerie, 59 rue Carnot, selon les consignes.</span></label></li>
+      </ul>
+
+      <div class="thanks">
+        <h3>Merci !</h3>
+        <p>Merci d’avoir choisi notre maison pour vos vacances. Nous espérons sincèrement que vous garderez de merveilleux souvenirs de votre séjour à Wimereux.</p>
+        <p>Si vous avez apprécié votre expérience, un avis sera toujours très apprécié.</p>
+        <div class="actions">
+          <a class="btn btn-coral" href="https://www.airbnb.fr/rooms/1696355783970532804" target="_blank" rel="noopener noreferrer">Laisser un avis<small>sur Airbnb</small></a>
+          <a class="btn btn-line" href="https://www.booking.com/hotel/fr/le-belmaris.fr.html" target="_blank" rel="noopener noreferrer">Laisser un avis<small>sur Booking.com</small></a>
+        </div>
+        <p style="margin:18px 0 0;font-family:var(--serif);font-style:italic;font-size:1.15rem">Au plaisir de vous accueillir de nouveau sur la Côte d’Opale.<br>Bon retour… et à bientôt !</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WIMEREUX -->
+  <section class="block" id="wimereux">
+    <div class="wrap">
+      <p class="eyebrow">Vivre à Wimereux</p>
+      <h2>Découvrir Wimereux et la Côte d’Opale</h2>
+      <p>Prenez un café sur la digue, observez les kite-surfeurs, flânez dans les rues bordées de magnifiques villas Belle Époque et profitez du rythme paisible de cette élégante station balnéaire.</p>
+      <p style="margin-top:10px">À quelques minutes seulement, vous découvrirez certains des plus beaux paysages du nord de la France.</p>
+
+      <h3 style="margin:26px 0 12px;font-size:1.35rem">Nos coups de cœur</h3>
+      <div class="moments">
+        <div class="moment"><span class="when">Au lever du soleil</span><p>Une promenade sur la plage presque déserte. Pour les sportifs, un footing vers la Pointe aux Oies, Ambleteuse et la Dune de la Slack.</p></div>
+        <div class="moment"><span class="when">En journée</span><p>Une randonnée entre le Cap Gris-Nez et le Cap Blanc-Nez.</p></div>
+        <div class="moment"><span class="when">En famille</span><p>Une visite de Nausicaá, l’un des plus grands aquariums d’Europe.</p></div>
+        <div class="moment"><span class="when">En soirée</span><p>Un dîner face à la mer suivi d’une promenade sur la digue au coucher du soleil.</p></div>
+      </div>
+
+      <div class="carousel" aria-label="Photos de la Côte d’Opale">
+        <button type="button" data-full="../photo-16.jpg"><img src="../photo-16.jpg" alt="Coucher de soleil sur la Manche depuis la Pointe aux Oies" loading="lazy"></button>
+        <button type="button" data-full="../photo-17.jpg"><img src="../photo-17.jpg" alt="La plage et la Côte d’Opale au crépuscule" loading="lazy"></button>
+      </div>
+
+      <details open>
+        <summary>Les incontournables</summary>
+        <div class="body">
+          <ul class="chips">
+            <li>La digue de Wimereux</li><li>Les villas Belle Époque</li><li>La plage</li><li>La Pointe aux Oies</li>
+            <li>Le Cap Gris-Nez</li><li>Le Cap Blanc-Nez</li><li>Audresselles</li><li>Wissant</li><li>Boulogne-sur-Mer</li><li>Nausicaá</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>Les plus belles balades</summary>
+        <div class="body">
+          <ul class="list">
+            <li>Sentier du littoral</li><li>Les Deux Caps</li><li>Fort de la Crèche</li><li>Les Dunes de la Slack</li>
+            <li>Pointe de la Courte-Dune</li><li>Dunes d’Amont</li><li>Plage d’Ambleteuse</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>Les marchés</summary>
+        <div class="body">
+          <p>Le marché de Wimereux est l’occasion idéale de découvrir les produits locaux. Profitez-en pour goûter les fromages régionaux, les spécialités de la mer et les pâtisseries artisanales.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Si vous restez plusieurs jours</summary>
+        <div class="body">
+          <ul class="days">
+            <li><b>Jour 1</b><span>Découverte de Wimereux.</span></li>
+            <li><b>Jour 2</b><span>Randonnée des Deux Caps.</span></li>
+            <li><b>Jour 3</b><span>Boulogne-sur-Mer et Nausicaá.</span></li>
+            <li><b>Jour 4</b><span>Wissant et Audresselles.</span></li>
+            <li><b>Jour 5</b><span>Détente, plage et coucher de soleil.</span></li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- BONNES ADRESSES -->
+  <section class="block" id="adresses">
+    <div class="wrap">
+      <p class="eyebrow">Les bonnes adresses</p>
+      <h2>Gourmandises &amp; restaurants</h2>
+      <p style="margin-bottom:12px">Impossible de repartir sans avoir dégusté :</p>
+      <ul class="chips plain">
+        <li>Les moules-frites</li><li>Les poissons fraîchement débarqués</li><li>Les fruits de mer</li><li>Le Welsh</li><li>Les gaufres</li><li>Les glaces artisanales</li>
+      </ul>
+      <p class="small" style="margin-top:12px">Pour les glaces, nous recommandons <strong>Chez Nicole</strong>.</p>
+
+      <h3 style="margin:26px 0 12px;font-size:1.25rem">Nos suggestions de restaurants</h3>
+      <p class="kicker">À Wimereux</p>
+      <ul class="addr">
+        <li><span class="n">La Dérive</span><a href="https://www.google.com/maps/search/?api=1&query=La+D%C3%A9rive+Wimereux" target="_blank" rel="noopener noreferrer">Voir sur la carte</a></li>
+        <li><span class="n">Cap Nord</span><a href="https://www.google.com/maps/search/?api=1&query=Cap+Nord+Wimereux" target="_blank" rel="noopener noreferrer">Voir sur la carte</a></li>
+        <li><span class="n">L’Atlantic</span><a href="https://www.google.com/maps/search/?api=1&query=L%27Atlantic+Wimereux" target="_blank" rel="noopener noreferrer">Voir sur la carte</a></li>
+      </ul>
+      <p class="kicker" style="margin-top:16px">À Boulogne-sur-Mer</p>
+      <ul class="addr">
+        <li><span class="n">La Grange de Monsieur Guy</span><a href="https://www.google.com/maps/search/?api=1&query=La+Grange+de+Monsieur+Guy+Boulogne-sur-Mer" target="_blank" rel="noopener noreferrer">Voir sur la carte</a></li>
+      </ul>
+      <div class="callout"><strong>Pensez à réserver tôt</strong> : même hors saison, les restaurants sont souvent complets.</div>
+    </div>
+  </section>
+
+  <!-- URGENCES -->
+  <section class="block" id="urgences">
+    <div class="wrap">
+      <p class="eyebrow">En cas de besoin</p>
+      <h2>Numéros utiles</h2>
+      <div class="sos">
+        <a class="main" href="tel:112"><b>112</b><span>Urgence européen</span></a>
+        <a href="tel:15"><b>15</b><span>SAMU</span></a>
+        <a href="tel:17"><b>17</b><span>Police</span></a>
+        <a href="tel:18"><b>18</b><span>Pompiers</span></a>
+        <a href="tel:196"><b>196</b><span>Urgence en mer</span></a>
+        <a href="tel:3237"><b>3237</b><span>Pharmacie de garde</span></a>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <p class="kicker">Pharmacie la plus proche</p>
+        <h3 style="font-size:1.3rem;margin-bottom:4px">Pharmacie Degrave</h3>
+        <p class="small muted">Tout près de la maison, à environ 200 m.</p>
+        <div class="actions" style="margin:14px 0 12px">
+          <a class="btn btn-navy" href="https://pharmaciedegrave.pharminfo.fr/" target="_blank" rel="noopener noreferrer">Site de la pharmacie</a>
+          <a class="btn btn-coral" href="https://www.google.com/maps/dir/?api=1&destination=50.77850935,1.61163341" target="_blank" rel="noopener noreferrer">Itinéraire<small>Google Maps</small></a>
+        </div>
+        <div class="mapframe">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2281.3999548459533!2d1.6116334072789134!3d50.77850935474174!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47dc2eee9938425f%3A0x4b7d76dc64c19a44!2sPharmacie%20Degrave!5e0!3m2!1sfr!2sfr!4v1795952191454!5m2!1sfr!2sfr" width="600" height="450" title="Carte : Pharmacie Degrave à Wimereux" style="border:0" allowfullscreen loading="lazy" referrerpolicy="no-referrer"></iframe>
+        </div>
+        <p class="small" style="margin-top:10px"><a href="https://www.google.com/maps/search/?api=1&query=Pharmacie+Degrave+50.77850935,1.61163341" target="_blank" rel="noopener noreferrer">Ouvrir dans Google Maps</a></p>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <p class="kicker">Médecin le plus proche</p>
+        <h3 style="font-size:1.3rem;margin-bottom:4px">Dr Alexandre Servais</h3>
+        <p class="small muted">À Wimereux.</p>
+        <div class="actions" style="margin:14px 0 12px">
+          <a class="btn btn-coral" href="https://www.google.com/maps/dir/?api=1&destination=Dr+Alexandre+Servais+Wimereux" target="_blank" rel="noopener noreferrer">Itinéraire<small>Google Maps</small></a>
+        </div>
+        <div class="mapframe">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2522.8756595242253!2d1.6099753617577952!3d50.77787849070277!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47dc2fb0d48b6737%3A0x190274e479ef3ee0!2sDr%20Alexandre%20SERVAIS!5e0!3m2!1sfr!2sfr!4v1795952365252!5m2!1sfr!2sfr" width="600" height="450" title="Carte : Dr Alexandre Servais, médecin à Wimereux" style="border:0" allowfullscreen loading="lazy" referrerpolicy="no-referrer"></iframe>
+        </div>
+        <p class="small" style="margin-top:10px"><a href="https://www.google.com/maps/search/?api=1&query=Dr+Alexandre+Servais+Wimereux" target="_blank" rel="noopener noreferrer">Ouvrir dans Google Maps</a></p>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <p class="kicker">Hôpital le plus proche</p>
+        <h3 style="font-size:1.3rem;margin-bottom:4px">Centre Hospitalier de Boulogne-sur-Mer</h3>
+        <p class="small muted">Pour une urgence vitale, appelez le 15 ou le 112.</p>
+        <div class="actions" style="margin:14px 0 12px">
+          <a class="btn btn-navy" href="http://www.ch-boulogne.fr/" target="_blank" rel="noopener noreferrer">Site de l’hôpital</a>
+          <a class="btn btn-coral" href="https://www.google.com/maps/dir/?api=1&destination=Centre+Hospitalier+de+Boulogne-sur-Mer" target="_blank" rel="noopener noreferrer">Itinéraire<small>Google Maps</small></a>
+        </div>
+        <div class="mapframe">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3175.777245808228!2d1.6062698175571697!3d50.767761618415605!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47dc2db3d13603ab%3A0xe3d8598c579a6d5f!2sCentre%20Hospitalier%20de%20Boulogne-sur-Mer!5e0!3m2!1sfr!2sfr!4v1795952429793!5m2!1sfr!2sfr" width="600" height="450" title="Carte : Centre Hospitalier de Boulogne-sur-Mer" style="border:0" allowfullscreen loading="lazy" referrerpolicy="no-referrer"></iframe>
+        </div>
+        <p class="small" style="margin-top:10px"><a href="https://www.google.com/maps/search/?api=1&query=Centre+Hospitalier+de+Boulogne-sur-Mer" target="_blank" rel="noopener noreferrer">Ouvrir dans Google Maps</a></p>
+      </div>
+      <p class="small muted" style="margin-top:14px">Pour tout souci dans la maison : appelez prioritairement <a href="tel:+33321330044" aria-label="Appeler la Villa Conciergerie au 03 21 33 00 44"><strong>la Villa Conciergerie</strong></a>, à défaut Théo ou Pauline.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Guide réservé aux voyageurs du Belmaris — merci de ne pas le diffuser.</p>
+    <div class="pdf-langs noprint">
+      <p class="pdf-title">Télécharger le guide en PDF</p>
+      <div class="pdf-list" translate="no">
+        <a class="btn btn-line" href="Guide-de-bienvenue-Le-Belmaris.pdf" download hreflang="fr" lang="fr">Français</a>
+        <a class="btn btn-line" href="Welcome-guide-Le-Belmaris.pdf" download hreflang="en" lang="en">English</a>
+        <a class="btn btn-line" href="Welkomstgids-Le-Belmaris.pdf" download hreflang="nl" lang="nl">Nederlands</a>
+        <a class="btn btn-line" href="Willkommensmappe-Le-Belmaris.pdf" download hreflang="de" lang="de">Deutsch</a>
+      </div>
+    </div>
+    <p class="noprint" style="margin-top:14px">
+      <a class="btn btn-navy" href="#top" id="topBtn">Haut de page</a>
+    </p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="lb" aria-label="Photo agrandie">
+  <button class="close" type="button" aria-label="Fermer la photo">×</button>
+  <img id="lbImg" alt="">
+</dialog>
+
+<script>
+(function(){
+  'use strict';
+  var toast = document.getElementById('toast'), tt;
+  function say(msg){ toast.textContent = msg; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(function(){ toast.classList.remove('show'); }, 1800); }
+
+  // Copier
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var v = b.getAttribute('data-copy');
+      function ok(){ b.classList.add('done'); b.textContent = 'Copié ✓'; say('Copié dans le presse-papiers'); setTimeout(function(){ b.classList.remove('done'); b.textContent = 'Copier'; }, 2200); }
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(v).then(ok, fallback); } else { fallback(); }
+      function fallback(){
+        var t = document.createElement('textarea'); t.value = v; t.setAttribute('readonly',''); t.style.position='fixed'; t.style.opacity='0';
+        document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); ok(); } catch(e){ say('Copie impossible — sélectionnez le texte'); }
+        document.body.removeChild(t);
+      }
+    });
+  });
+
+  // Défilement vers une section (sans jamais être interrompu par la mise à jour du menu)
+  var navEl = document.querySelector('.nav');
+  var navList = document.getElementById('navlist');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function centerNav(a){
+    // fait défiler uniquement la barre de menu (horizontalement), jamais la page
+    var left = a.offsetLeft - (navList.clientWidth - a.offsetWidth) / 2;
+    navList.scrollTo({ left: left, behavior: reduce ? 'auto' : 'smooth' });
+  }
+  function targetTop(el){ return el.getBoundingClientRect().top + window.pageYOffset - navEl.offsetHeight - 8; }
+  var settleToken = 0;
+  // si la personne fait défiler elle-même, on n'ajuste plus
+  ['wheel','touchstart','keydown'].forEach(function(ev){ window.addEventListener(ev, function(){ settleToken++; }, { passive: true }); });
+  function goTo(id){
+    var el = document.getElementById(id);
+    if (!el) return;
+    window.scrollTo({ top: targetTop(el), behavior: reduce ? 'auto' : 'smooth' });
+    // Ajustement une fois le défilement terminé (jamais pendant : cela fausserait la position)
+    var token = ++settleToken, last = -1, still = 0, t0 = Date.now();
+    (function tick(){
+      if (token !== settleToken) return;
+      var y = window.pageYOffset;
+      still = Math.abs(y - last) < 1 ? still + 1 : 0; last = y;
+      if (still >= 8 || Date.now() - t0 > 4000) {
+        var d = targetTop(el) - y;
+        if (Math.abs(d) > 4) window.scrollTo({ top: targetTop(el), behavior: 'auto' });
+        return;
+      }
+      window.requestAnimationFrame(tick);
+    })();
+    if (history.replaceState) history.replaceState(null, '', '#' + id);
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if (!id || id === 'top' || id === 'contenu' || !document.getElementById(id)) return;
+    e.preventDefault();
+    goTo(id);
+  });
+
+  // Lien actif dans le menu : dernière section dont le haut a dépassé la barre de menu
+  var links = Array.prototype.slice.call(document.querySelectorAll('#navlist a'));
+  var sections = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); });
+  var current = null, ticking = false;
+  function updateActive(){
+    ticking = false;
+    var limit = navEl.offsetHeight + 24, idx = 0;
+    for (var i = 0; i < sections.length; i++) { if (sections[i] && sections[i].getBoundingClientRect().top <= limit) idx = i; }
+    if (window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 4) idx = sections.length - 1;
+    var firstTop = sections[0] ? sections[0].getBoundingClientRect().top : 0;
+    var a = firstTop > limit ? null : links[idx];
+    if (a === current) return;
+    current = a;
+    links.forEach(function(l){ l.classList.remove('active'); l.removeAttribute('aria-current'); });
+    if (a) { a.classList.add('active'); a.setAttribute('aria-current','true'); centerNav(a); }
+  }
+  window.addEventListener('scroll', function(){ if (!ticking) { ticking = true; window.requestAnimationFrame(updateActive); } }, { passive: true });
+  window.addEventListener('resize', updateActive);
+  updateActive();
+
+  // Lien direct avec ancre (ex. …/#wimereux) : positionnement exact une fois la page chargée
+  var userMoved = false;
+  ['wheel','touchstart','keydown','mousedown'].forEach(function(ev){ window.addEventListener(ev, function(){ userMoved = true; }, { passive: true, once: true }); });
+  function jumpToHash(){
+    if (userMoved) return;
+    var id = location.hash.slice(1), el = id && document.getElementById(id);
+    if (el && Math.abs(targetTop(el) - window.pageYOffset) > 3) window.scrollTo({ top: targetTop(el), behavior: 'auto' });
+  }
+  window.addEventListener('load', function(){ [100, 900, 2200].forEach(function(t){ setTimeout(jumpToHash, t); }); });
+
+  // Photos agrandies
+  var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg');
+  document.querySelectorAll('.carousel button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var im = b.querySelector('img'); lbImg.src = b.getAttribute('data-full'); lbImg.alt = im ? im.alt : '';
+      if (lb.showModal) lb.showModal(); else window.open(b.getAttribute('data-full'));
+    });
+  });
+  lb.addEventListener('click', function(e){ if (e.target === lb || e.target.classList.contains('close')) lb.close(); });
+
+  // Impression : tout déplier
+  var prior = [];
+  window.addEventListener('beforeprint', function(){ prior = []; document.querySelectorAll('details').forEach(function(d){ prior.push(d.open); d.open = true; }); });
+  window.addEventListener('afterprint', function(){ document.querySelectorAll('details').forEach(function(d, i){ d.open = prior[i]; }); });
+  document.getElementById('topBtn').addEventListener('click', function(e){ e.preventDefault(); window.scrollTo({top:0}); });
+})();
+</script>
+</body>
+</html>
