@@ -1,0 +1,85 @@
+{
+  "expo": {
+    "name": "Mes Poussières d'Étoiles",
+    "slug": "mes-poussieres-detoiles",
+    "scheme": "mespoussieres",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#FFF5ED",
+    "locales": {
+      "fr": "./languages/fr.json",
+      "en": "./languages/en.json"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "fr.lespoussieresdetoiles.app",
+      "infoPlist": {
+        "CFBundleAllowMixedLocalizations": true,
+        "CFBundleDevelopmentRegion": "fr",
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "fr.lespoussieresdetoiles.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#FFF5ED",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "output": "single",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-router",
+        {
+          "asyncRoutes": {
+            "web": false
+          }
+        }
+      ],
+      [
+        "expo-secure-store",
+        {
+          "faceIDPermission": "Face ID permet d'ouvrir l'application sans saisir votre mot de passe."
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Face ID permet d'ouvrir l'application sans saisir votre mot de passe."
+        }
+      ],
+      [
+        "expo-calendar",
+        {
+          "calendarPermission": "L'accès au calendrier permet d'y ajouter les événements de l'école."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#69745D",
+          "defaultChannel": "default"
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#FFF5ED",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 220
+        }
+      ],
+      "expo-localization",
+      "expo-font",
+      "expo-sharing",
+      "expo-web-browser"
+    ]
+  }
+}

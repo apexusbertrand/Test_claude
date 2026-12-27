@@ -1,0 +1,6 @@
+{
+  "ios": {
+    "NSFaceIDUsageDescription": "Face ID lets you open the app without typing your password.",
+    "NSCalendarsWriteOnlyAccessUsageDescription": "Calendar access lets you add school events to it."
+  }
+}
