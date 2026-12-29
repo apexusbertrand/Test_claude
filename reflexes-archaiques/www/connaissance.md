@@ -5,7 +5,7 @@ Texte de la page, mot pour mot. « Je » désigne Audrey Marat.
 ## Les réflexes archaïques à Chamonix.
 Venez découvrir votre plein potentiel en travaillant simplement vos réflexes.
 Audrey Marat, certifiée RMTi© et membre de l’AFReM©.
-Je consulte les mercredis et samedis.
+Je consulte les samedis.
 Corpus santé, 7 place Edmond Desailloud, Chamonix
 
 ## Qu’est ce qu’un réflexe ?
@@ -94,7 +94,7 @@ par SMS au 06 64 67 95 02
 chamonix@reflexesarchaiques.org
 Corpus santé,
 7 place Edmond Desailloud, Chamonix
-Je consulte les mercredis et samedis
+Je consulte les samedis
 
 ### Venir au cabinet
 Corpus santé, 7 place Edmond Desailloud, Chamonix Ouvrir dans Google Maps Pour finir à pied, repérez l’épingle rouge sur ces deux vues.

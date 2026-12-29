@@ -103,7 +103,7 @@ Même architecture que LOGE&NERJ et Nataliia : widget `@n8n/chat`, flux n8n, Cla
 ## À valider avec Audrey
 
 - Durée du bilan : la page dit « environ 1,5h » (repris de son site), sa consigne dit 1h à 1h15.
-- Jours : la page dit « mercredis et samedis », elle consulte surtout le samedi.
+- Jours : la page dit « Je consulte les samedis » (« mercredis » retiré, il figurait sur son ancien site). La changer si elle ouvre régulièrement un autre jour.
 - Fautes laissées telles quelles, le contenu n'a pas été réécrit : « schémes », « Qu'est ce qu'un », « est il recommandé », « du traitements », « les faire seul », « Contactez moi ».
 - Chat : à « est-ce prouvé ? », il donne les recherches citées par reflexes.org et la mise en garde de Wikipédia, qui parle de « pseudos sciences ». Est-ce que cela lui convient ?
 - « Venir au cabinet » : le repère de l'image est côté rivière, l'adresse officielle côté cour, à une vingtaine de mètres. Confirmer la bonne entrée.
