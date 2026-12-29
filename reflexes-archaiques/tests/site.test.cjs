@@ -245,3 +245,17 @@ test('les coordonnées et les prix de config.js sont les mêmes que dans la page
   const tarifs = (await page.locator('.tarifs dd').allInnerTexts()).map((t) => t.replace(/\s/g, ' '));
   assert.deepEqual(tarifs, config.rendezVous.map((r) => r.prix));
 }));
+
+// textes-origine.txt : les phrases de reflexesarchaiques.org, une par ligne. Chacune doit se lire d'une traite sur la page.
+test('chaque phrase du site d’origine est là, entière', avec({}, async (ouvrir) => {
+  const nettoyer = (t) => t.toLowerCase().replaceAll('’', '\'').replaceAll('…', '...').replace(/06\s64\s67\s95\s02/, '0664679502').replace(/[^a-z0-9à-ÿ€]+/g, ' ').trim();
+  const page = await ouvrir();
+  const blocs = (await page.locator('main :is(h1,h2,h3,p,li,.btn,.tarifs div)').evaluateAll((l) => l.flatMap((e) => [e.textContent, ...e.innerText.split('\n')]))).map(nettoyer);
+  const origine = readFileSync(join(__dirname, 'textes-origine.txt'), 'utf8').trim().split('\n');
+  assert.deepEqual(origine.filter((phrase) => !blocs.includes(nettoyer(phrase))), []);
+}));
+
+test('la connaissance du chat est à jour', () => {
+  const { connaissance, SORTIE } = require('../outils/connaissance.cjs');
+  assert.equal(readFileSync(SORTIE, 'utf8'), connaissance(), 'relancer node reflexes-archaiques/outils/connaissance.cjs');
+});

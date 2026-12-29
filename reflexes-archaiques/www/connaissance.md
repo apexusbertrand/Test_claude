@@ -12,20 +12,17 @@ Corpus santé, 7 place Edmond Desailloud, Chamonix
 Les réflexes sont des mouvements innés, spontanés et stéréotypés qui interviennent de manière involontaire suite à une stimulation sensorielle. Ils sont les premiers schémes moteurs inscrits dans notre cerveau. Ils sont indispensables à la lutte contre la gravité à la naissance, à la survie, à notre protection, pour se nourrir, pour se développer harmonieusement.
 
 ### Il existe plusieurs types de réflexes :
-- Les réflexes intra-utérins : qui émergent et s’intègrent normalement in utero
+- Les réflexes intra-utérins : qui émergent et s’intègrent normalement in utero.
 - Les réflexes archaïques dits primitifs : Ils sont comme des programmes, ils restent présents toute notre vie et se réactivent si nécessaire pour nous protéger lors d’un choc émotionnel, d’un accident de la vie, du stress... Ils doivent s’intégrer et se transformer en réflexes de vie.
 - Les réflexes transitionnels : Ils émergent après la naissance et se transforment en réflexes de vie, ils peuvent se réactiver aussi.
 - Les réflexes posturaux dits de vie : Ils sont observables toute la vie si tout va bien.
 
 ### Ils évoluent en 3 étapes :
-#### L’émergence
-où le « programme réflexe » s’active et se développe
+- L’émergence où le « programme réflexe » s’active et se développe.
 
-#### La maturation
-pendant laquelle le mouvement réflexe est déclenché et répété jusqu’à l’acquisition de la compétence en lien avec le réflexe.
+- La maturation pendant laquelle le mouvement réflexe est déclenché et répété jusqu’à l’acquisition de la compétence en lien avec le réflexe.
 
-#### L’intégration
-où le mouvement devient volontaire et précis. S’ensuit la transformation en réflexes de vie.
+- L’intégration où le mouvement devient volontaire et précis. S’ensuit la transformation en réflexes de vie.
 
 ## Quels sont les rôles des réflexes archaïques ?
 
