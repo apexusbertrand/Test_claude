@@ -41,15 +41,20 @@
 .r-confirmation :focus-visible{outline-color:#fff}
 
 @media (max-width:979px){
-  .reservation>.colonne{padding:20px 20px 40px}
-  .r-intro{font-size:16px;line-height:26px;margin-top:10px}
-  #r-app{margin-top:22px;font-size:16px}
+  .reservation>.colonne{padding:44px clamp(20px,5.5vw,32px) 48px}
+  .r-intro{margin-top:12px;font-size:17px;line-height:26px;text-wrap:balance}
+  #r-app{margin-top:26px}
   .r-dates{grid-template-columns:1fr 1fr;gap:10px}
-  .r-grille{grid-template-columns:repeat(3,1fr);gap:8px}
+  .r-grille{grid-template-columns:repeat(3,1fr);gap:10px}
   .r-champs{grid-template-columns:1fr}
-  .reservation h3{font-size:23px;margin-top:24px}
-  .reservation .r-valider{font-size:21px;line-height:27px}
-  .r-confirmation{padding:20px 16px}
-  .reservation .r-confirmation h3{font-size:27px;line-height:35px}
-  .r-quand{font-size:18px;line-height:27px}
+  .reservation h3{margin-top:28px}
+  .reservation .r-valider{font-size:21px;line-height:27px;text-wrap:balance}
+  .r-confirmation{padding:24px 18px}
+  .reservation .r-confirmation h3{font-size:29px;line-height:37px}
+  .r-quand{font-size:19px;line-height:28px}
+}
+@media (min-width:600px) and (max-width:979px){
+  .r-dates{grid-template-columns:repeat(4,1fr)}
+  .r-grille{grid-template-columns:repeat(4,1fr)}
+  .r-champs{grid-template-columns:1fr 1fr}
 }

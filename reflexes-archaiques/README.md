@@ -48,7 +48,7 @@ Tout est dans `js/config.js` : jours proposés (ajouter `6` pour les samedis), d
 ## Écarts avec le site d'origine
 
 - Police des titres : l'original utilise une Baskerville de Monotype dont la licence passe par Wix. Elle est remplacée par Baskervville (licence libre, voir `fonts/`), réglée pour garder les mêmes largeurs et les mêmes coupures de ligne. Les deux autres polices, Wix Madefor Display et Playfair Display, sont les mêmes que sur l'original.
-- Sur téléphone, l'original a environ 8 500 px de vide noir entre le formulaire de contact et le pied de page, et un blanc au milieu du premier tarif. Ils ne sont pas repris.
+- Mise en page sur téléphone et tablette (moins de 980 px) : l'original fige une page de 320 px et l'agrandit, ce qui donne un texte énorme et des lignes très courtes. Elle est refaite à la largeur réelle de l'écran, avec les mêmes contenus, couleurs et photos. Le grand vide noir avant le pied de page disparaît aussi.
 - La bulle « Contactez-nous » ouvrait la messagerie instantanée de Wix. Elle mène au formulaire de contact.
 - Boutons Phone et Email sur téléphone : les liens étaient vides, ils utilisent maintenant le numéro et l'adresse du site.
 - Ajouts : la rubrique « Réserver un créneau », sa bulle et son entrée dans le menu du téléphone.

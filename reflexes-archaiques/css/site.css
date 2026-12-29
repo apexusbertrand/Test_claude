@@ -1,5 +1,5 @@
 /* Reprise du site d'origine. Mesures relevées sur reflexesarchaiques.org.
-   Bureau : colonne de 980 px centrée. Téléphone (sous 980 px) : base de 320 px. */
+   Bureau (980 px et plus) : identique à l'original. En dessous : mise en page mobile du site. */
 @font-face{font-family:Baskervville;font-style:normal;font-weight:400 700;font-display:swap;src:url(../fonts/baskervville-italic.woff2) format("woff2")}
 @font-face{font-family:Madefor;font-style:normal;font-weight:400 800;font-display:swap;src:url(../fonts/wix-madefor-display.woff2) format("woff2")}
 @font-face{font-family:Playfair;font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/playfair-display.woff2) format("woff2")}
@@ -162,93 +162,77 @@ em{font-style:oblique;text-decoration:underline}
 .modules-titre{color:var(--jaune)}
 .modules-titre span{text-decoration:underline}
 
-/* ---------- Téléphone ---------- */
+/* ---------- Téléphone et tablette ----------
+   Mise en page propre au site, à la vraie largeur de l'écran (l'original fige 320 px et agrandit). */
 @media (max-width:979px){
-  .entete{height:384px}
-  .entete p{line-height:1.41}
-  .e-titre{left:10px;right:10px;top:17px;font-size:18px}
-  .e-titre a{margin-left:29px;white-space:nowrap;letter-spacing:-.012em}
-  .e-nom{margin-left:103px}
-  .e-adresse{left:10px;right:10px;top:125px;font-size:19px;text-align:center}
-  .e-jours{left:10px;right:10px;top:216px;font-size:20px;line-height:35.4px!important;text-align:center;word-spacing:.057em}
-  .e-mail{left:20px;top:301px;font-size:16px}
-  .e-sms{left:56px;top:326px;font-size:19px;word-spacing:0}
-  .burger{position:absolute;z-index:2;right:15px;top:-15px;width:40px;height:40px;padding:0;border:0;background:none;cursor:pointer}
-  .burger span{position:absolute;left:9px;width:22px;height:2px;background:#000}
+  .bureau{display:none}
+  .colonne,.cote{width:100%;max-width:640px;margin:0 auto;padding:0 clamp(20px,5.5vw,32px)}
+  section>.colonne{padding-top:44px;padding-bottom:48px}
+  p,li{overflow-wrap:break-word;text-wrap:pretty}
+
+  .entete{padding:22px 0 26px;text-align:center}
+  .entete p{position:static;font-size:18px;line-height:27px}
+  .entete .e-titre{font-size:clamp(14.5px,4.55vw,19px);line-height:1.5}
+  .entete .e-adresse{margin-top:14px}
+  .entete .e-sms{margin-top:14px;font-size:19px}
+  .entete .e-mail{font-size:clamp(17px,5vw,21px);line-height:32px}
+  .entete .e-jours{margin-top:14px;font-size:20px;line-height:28px}
+  .burger{position:absolute;z-index:2;right:10px;top:-12px;width:48px;height:48px;padding:0;border:0;background:none;cursor:pointer}
+  .burger span{position:absolute;left:12px;width:24px;height:2px;background:#000}
   .burger span:first-child{top:19px}
-  .burger span:last-child{top:29px}
-  .menu{position:fixed;inset:0;z-index:50;background:var(--jaune);text-align:center;padding-top:78px;font:400 20px/46px var(--champ);color:var(--ardoise)}
+  .burger span:last-child{top:28px}
+  .menu{position:fixed;inset:0;z-index:50;background:var(--jaune);text-align:center;padding-top:96px;font:400 24px/60px var(--champ);color:#000}
   .menu a{display:block}
-  .menu-fermer{position:absolute;right:12px;top:0;width:44px;height:44px;border:0;background:none;color:#000;font:300 34px/40px Arial,sans-serif;cursor:pointer}
+  .menu-fermer{position:absolute;right:10px;top:10px;width:48px;height:48px;border:0;background:none;color:#000;font:300 36px/44px Arial,sans-serif;cursor:pointer}
 
-  h2{font-size:26px;line-height:32.5px;word-spacing:.051em}
-  .noir>.colonne,.jaune>.colonne{padding:20px}
+  h1,h2,h3,.sous-titre{text-wrap:balance}
+  h2{font-size:clamp(28px,8vw,40px);line-height:1.25;word-spacing:.036em}
+  .texte{margin-top:24px;font-size:17px;line-height:28px}
+  .texte p+p,.texte ul+p,.texte p+ul{margin-top:14px}
+  .texte li{margin-left:1.25em}
+  .texte li+li{margin-top:10px}
 
-  .accroche h1{font-size:35px;line-height:43.75px}
-  .sous-titre{margin-top:10px;font:650 21px/26.25px var(--titre);color:var(--jaune);text-align:center;word-spacing:.024em}
-  .accroche>.colonne{padding-bottom:10px}
-  .accroche{padding-bottom:20px}
-  .photo-pleine img{width:100%;height:auto;aspect-ratio:4/3}
+  .accroche>.colonne{padding-top:32px;padding-bottom:28px}
+  .accroche h1{font-size:clamp(36px,10.5vw,60px);line-height:1.2}
+  .sous-titre{margin-top:14px;font:650 clamp(21px,6vw,32px)/1.3 var(--titre);color:var(--jaune);text-align:center}
+  .photo-pleine img{width:100%;height:auto;aspect-ratio:4/3;max-height:80vh}
 
-  .texte{font-size:16px;line-height:30px}
-  .definition h2{font-size:25px;line-height:31.25px}
-  .definition .texte{padding-top:36px}
-  .definition .p2,.types,.etapes li:first-child{line-height:27.25px}
-  .types li{margin-top:2px}
-  .definition .p3{margin:27px 0 30px}
-  .etapes li:first-child{margin-left:25.2px}
+  .intertitre{margin-top:26px;font-size:18px;line-height:28px;text-wrap:balance}
+  .roles .texte{margin-top:12px}
+  .t1{font-weight:800}
 
-  .roles h2{margin:0 -10px;font-size:27px;line-height:36.45px;word-spacing:0}
-  .intertitre{font-size:17px;line-height:29.75px}
-  .it1{margin-top:46px}
-  .t1{margin-top:10px;font-weight:800}
-  .it2{margin:10px 0}
-  .roles>.colonne{padding-bottom:50px}
+  .situations h3{margin-top:26px;font-size:20px;line-height:28px}
+  .texte h3+p{margin-top:6px}
 
-  .situations .texte{margin-top:10px;padding-bottom:27px}
-  .situations .large{line-height:33.73px}
-  .situations .serre{line-height:26.72px}
-  .situations h3{font-size:19px;line-height:32.7px;margin-top:26.7px}
-
-  .integrer h2{font-size:30px;line-height:40.2px;padding:0 30px}
-  .integrer .texte{margin-top:10px;font-size:17px;line-height:29.75px}
-  .integrer .texte p{padding-top:29.75px}
-  .rmti{font-size:16px}
-
-  .audrey h2{font-size:28px;line-height:37.8px}
-  .audrey h3{font-size:23px;line-height:32.4px;text-align:center;word-spacing:.063em}
   .audrey img{margin:0 auto}
-  .qui img{width:250px;height:234px;margin-top:20px}
-  .qui h3{margin-top:12px}
-  .qui .texte{padding:0 0 0 6px;margin-right:-6px}
-  .apres-blanc{margin-top:30px}
-  .suivi img{width:240px;height:300px;margin-top:18px}
-  .suivi h3{margin:11px -6px 0 -14px}
-  .suivi .texte{margin:11px -10px 0;text-align:center}
-  .suivi .mains{font-size:24px;line-height:47px;word-spacing:.057em;color:var(--ocre)}
-  .certification img{width:250px;height:239px;margin-top:53px}
-  .certification h3{font-size:20px;line-height:28.2px;margin-top:18px}
-  .certification .texte{margin:12px -5px 0 5px}
-  .modules-titre{margin:30px 0 0 6px}
-  .jours{margin-top:32px;font:650 20px/27.5px var(--titre);color:var(--jaune);text-align:center;word-spacing:.057em}
-  .audrey>.colonne{padding-bottom:26px}
+  .audrey h3{margin-top:22px;font-size:26px;line-height:34px;text-align:center}
+  .audrey .texte{margin-top:14px}
+  .qui img{width:100%;max-width:400px;height:auto;aspect-ratio:358/335;margin-top:28px}
+  .suivi,.certification{margin-top:52px}
+  .suivi img{width:80%;max-width:320px;height:auto;aspect-ratio:286/357}
+  .suivi .mains{font-size:24px;line-height:32px;margin-top:22px}
+  .certification img{width:70%;max-width:280px;height:auto;aspect-ratio:362/346}
+  .modules-titre{margin-top:22px!important}
+  .certification li+li{margin-top:4px}
+  .jours{margin-top:36px;font:650 24px/32px var(--titre);color:var(--jaune);text-align:center;text-wrap:balance}
 
-  .feuille img{width:100%;height:auto;aspect-ratio:320/397}
-  .cote{padding:26px 20px 24px}
-  .tarif{font-size:22px;line-height:31px}
-  .contact h2{margin-top:40px;font-size:21px;line-height:28.35px}
-  .contact form{margin:9px 10px 0}
-  .contact label{font-size:16px;line-height:16px}
-  .contact form button{width:120px;height:42px;margin:0 auto}
-  .contact .retour{margin-top:10px;font-size:17px;line-height:22px}
+  .feuille img{width:100%;height:auto;aspect-ratio:320/397;max-width:640px;margin:0 auto}
+  .cote{padding-top:36px;padding-bottom:20px}
+  .tarif{font-size:22px;line-height:31px;text-align:center;text-wrap:balance}
+  .tarif span{text-indent:0}
+  .t-l2{margin-top:18px}
+  .contact h2{margin-top:44px;font-size:30px;line-height:38px;scroll-margin-top:16px}
+  .contact form{margin-top:18px}
+  .contact label{font-size:17px;line-height:24px;padding-left:0}
+  .contact input,.contact textarea{margin:4px 0 16px;padding-left:12px;font-size:17px}
+  .contact textarea{height:140px}
+  .contact form button{width:100%;height:52px;font-size:17px}
+  .contact .retour{margin-top:14px}
 
-  .pied{padding:34px 10px 4px}
-  .pied p{margin-top:20px;font-size:12px;line-height:21.48px}
-}
-@media (min-width:600px) and (max-width:979px){
-  /* Fenêtre étroite sur ordinateur : même ordre que le téléphone, largeur de lecture limitée. */
-  .noir>.colonne,.jaune>.colonne,.cote{max-width:560px;margin:0 auto}
-  .feuille img{max-width:560px;margin:0 auto}
+  /* La marge du bas laisse la place aux boutons flottants. */
+  .pied{padding:32px 20px 96px}
+  .pied a{display:grid;place-items:center;width:44px;height:44px}
+  .pied p{margin-top:10px;font-size:13px;line-height:21px}
 }
 
 /* Bulles flottantes */
@@ -272,7 +256,8 @@ em{font-style:oblique;text-decoration:underline}
 .actions-liste svg{width:18px;height:18px;fill:#fff}
 @media (max-width:979px){
   .bulle-contact{display:none}
-  .bulle-reserver{right:76px;bottom:19px;width:112px;height:44px;font-size:0}
-  .bulle-reserver::after{content:"Réserver";font-size:17px}
+  .bulle-reserver{right:78px;bottom:16px;width:auto;height:50px;padding:0 22px;font-size:0}
+  .bulle-reserver::after{content:"Réserver";font-size:18px}
+  body:has(.actions-bouton[aria-expanded=true]) .bulle-reserver{visibility:hidden}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
