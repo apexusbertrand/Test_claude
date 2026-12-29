@@ -1,4 +1,4 @@
-name: Deploy Guillaume l'Échanson to GitHub Pages
+name: Deploy previews to GitHub Pages
 
 on:
   push:
@@ -23,8 +23,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      # Guillaume l'Échanson reste à la racine, les autres préversions vont dans un sous-dossier.
+      - name: Assemble the previews
+        run: |
+          mkdir _site
+          cp -r guillaume-echanson/. _site/
+          cp -r reflexes-archaiques _site/reflexes-archaiques
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: guillaume-echanson
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4

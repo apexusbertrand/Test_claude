@@ -6,7 +6,12 @@ HTML, CSS et JavaScript sans dépendance ni compilation.
 
 ## Voir la démo
 
-Ouvrir `index.html` dans un navigateur, ou :
+En ligne, déployée à chaque push sur `main` par `.github/workflows/deploy-pages.yml` :
+
+- Site et réservation : https://apexusbertrand.github.io/Test_claude/reflexes-archaiques/
+- Administration : https://apexusbertrand.github.io/Test_claude/reflexes-archaiques/admin.html
+
+En local, ouvrir `index.html` dans un navigateur, ou :
 
     cd reflexes-archaiques
     python3 -m http.server 8000
