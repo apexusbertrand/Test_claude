@@ -1,4 +1,4 @@
-// Menu du téléphone, barre du bas et formulaire de contact.
+// Menu du téléphone, barre du bas, formulaire de contact et année du pied de page.
 
 (() => {
   const bouton = document.querySelector('.menu-bouton');
@@ -45,3 +45,5 @@
     retour.replaceChildren('Le message n’est pas parti. ', el('a', { href: adresse, texte: 'L’envoyer depuis ma messagerie' }));
   });
 })();
+
+document.getElementById('annee').textContent = new Date().getFullYear();

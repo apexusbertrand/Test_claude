@@ -413,6 +413,12 @@ test('chaque phrase du site d’origine est là, entière', avec({}, async (ouvr
   assert.deepEqual(origine.filter((phrase) => !blocs.includes(nettoyer(phrase))), []);
 }));
 
+test('pied de page : année en cours et lien vers Apexus', avec({ maintenant: '2028-03-05T09:00:00Z' }, async (ouvrir) => {
+  const page = await ouvrir();
+  assert.match(await page.locator('.pied').innerText(), /© 2023-2028 Chamonix réflexes archaïques\. Tous droits réservés\./);
+  assert.equal(await page.locator('.credit a').getAttribute('href'), 'https://apexus.fr/IAWebsite/');
+}));
+
 test('la connaissance du chat est à jour', () => {
   const { connaissance, SORTIE } = require('../outils/connaissance.cjs');
   assert.equal(readFileSync(SORTIE, 'utf8'), connaissance(), 'relancer node reflexes-archaiques/outils/connaissance.cjs');

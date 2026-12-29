@@ -116,8 +116,10 @@ address{display:grid;gap:.8rem;margin-top:1.5rem;font-size:1.1rem}
 #formulaire-contact{position:relative;display:grid;gap:1.1rem}
 .piege{position:absolute;bottom:0;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none} /* rempli seulement par les robots */
 .retour:empty{display:none}
-.pied{padding:1.75rem 0;background:var(--sapin);color:#c9d8d0;font-size:.95rem}
-.pied p{padding-top:1.5rem;border-top:1px solid rgb(255 255 255 / .18)}
+.pied{padding:1.75rem 0 5.5rem;background:var(--sapin);color:#c9d8d0;font-size:.95rem} /* en bas, la place du bouton du chat */
+.pied p:first-child{padding-top:1.5rem;border-top:1px solid rgb(255 255 255 / .18)}
+.pied .credit{margin-top:.5rem;font-size:.85rem}
+.credit a{padding:.4rem 0;color:inherit}
 
 /* Barre du bas, sur téléphone */
 .barre{position:fixed;inset:auto 0 0;z-index:15;display:grid;grid-template-columns:1fr auto;gap:.6rem;padding:.65rem var(--marge) calc(.65rem + env(safe-area-inset-bottom));background:var(--jaune);box-shadow:0 -.5rem 1.5rem rgb(19 36 30 / .16);transition:transform .25s,visibility .25s}
@@ -132,6 +134,7 @@ address{display:grid;gap:.8rem;margin-top:1.5rem;font-size:1.1rem}
 
 @media (min-width:62rem){
   .menu-bouton,.barre{display:none}
+  .pied{padding-bottom:1.75rem}
   .menu-bouton[aria-expanded]+.menu{position:static;display:flex;align-items:center;gap:clamp(1rem,2vw,1.9rem);padding:0;box-shadow:none}
   .menu a:not(.btn){padding:.4rem 0;border:0;font-size:1.02rem;white-space:nowrap}
   .menu a:not(.btn):hover{text-decoration:underline}
