@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administration | Réflexes archaïques à Chamonix</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#16362c">
+<link rel="icon" type="image/svg+xml" href="img/icone.svg">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/admin.css">
+<script src="js/config.js" defer></script>
+<script src="js/outils.js" defer></script>
+<script src="js/dates.js" defer></script>
+<script src="js/agenda.js" defer></script>
+<script src="js/mail.js" defer></script>
+<script src="js/admin.js" defer></script>
+</head>
+<body>
+<header class="entete">
+  <div class="cadre">
+    <h1>Mon agenda</h1>
+    <a href="index.html#reservation">Voir la page de réservation</a>
+  </div>
+</header>
+
+<main class="cadre">
+  <p class="demo">Démo : l’agenda est gardé dans ce navigateur et cette page n’a pas encore de mot de passe. <button type="button" class="lien" id="reinitialiser">Remettre la démo à zéro</button></p>
+
+  <section aria-labelledby="titre-creneaux">
+    <h2 id="titre-creneaux">Ouvrir des créneaux</h2>
+    <p>Choisissez un jour dans le calendrier, puis touchez une heure pour l’ouvrir ou la fermer.</p>
+    <!-- Remplis par js/admin.js -->
+    <div class="agenda">
+      <div id="calendrier"></div>
+      <div id="jour"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="titre-reservations">
+    <h2 id="titre-reservations">Réservations à venir</h2>
+    <div class="cartes" id="reservations"></div>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,77 @@
+/* Commun au site et à l'administration : couleurs, polices, boutons, champs, heures.
+   Mise en page fluide, pensée d'abord pour le téléphone : les tailles suivent la largeur de l'écran,
+   et chaque page n'a qu'un seul palier (62rem) pour passer sur deux colonnes. */
+
+@font-face{font-family:Bricolage;font-weight:200 800;font-display:swap;src:url(../fonts/bricolage-grotesque.woff2) format("woff2")}
+@font-face{font-family:Atkinson;font-weight:200 800;font-display:swap;src:url(../fonts/atkinson-hyperlegible-next.woff2) format("woff2");
+  /* Sans les chiffres, pris dans Bricolage : le zéro barré d'Atkinson gêne dans les heures et le téléphone. */
+  unicode-range:U+0-2F,U+3A-10FFFF}
+
+:root{
+  --jaune:#ffc23d;
+  --jaune-pale:#fff4d6;
+  --sapin:#16362c;
+  --sapin-clair:#234a3d;
+  --encre:#13241e;
+  --gris:#4d5f57;
+  --blanc:#fff;
+  --rouge:#a3201a;
+  --filet:rgb(19 36 30 / .18);
+
+  --titre:Bricolage,"Trebuchet MS",sans-serif;
+  --texte:Atkinson,Bricolage,Verdana,sans-serif;
+
+  --marge:clamp(1.25rem,5vw,4rem);
+  --large:74rem;
+  --arrondi:.75rem;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:5.5rem}
+body{margin:0;background:var(--blanc);color:var(--encre);font:400 1.0625rem/1.6 var(--texte)}
+h1,h2,h3,h4{margin:0;font-family:var(--titre);font-weight:700;line-height:1.1;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(2.4rem,1.3rem + 4.8vw,5rem);line-height:1;letter-spacing:-.03em}
+h2{font-size:clamp(1.9rem,1.35rem + 2.3vw,3.1rem);letter-spacing:-.025em}
+h3{font-size:clamp(1.25rem,1.1rem + .6vw,1.55rem)}
+p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}
+p,li,dd{text-wrap:pretty;overflow-wrap:break-word}
+img,svg{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.18em}
+address{font-style:normal}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:disabled{cursor:not-allowed}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:4px}
+main:focus,.confirmation:focus{outline:none}
+.cadre{width:min(100% - 2*var(--marge),var(--large));margin-inline:auto}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:3.1rem;padding:.6rem 1.4rem;border:2px solid var(--sapin);border-radius:99px;background:var(--sapin);color:var(--blanc);font-weight:700;line-height:1.25;text-align:center;text-decoration:none;text-wrap:balance}
+.btn:hover{background:var(--sapin-clair)}
+.btn-contour{background:transparent;color:inherit;border-color:currentColor}
+.btn-contour:hover{background:rgb(19 36 30 / .08)}
+.btn:disabled{opacity:.45}
+.lien{padding:.4rem 0;border:0;background:none;font-weight:700;text-decoration:underline;text-underline-offset:.18em}
+
+/* Champs de formulaire */
+.champ{display:grid;gap:.35rem}
+.champ label,.champ legend{font-weight:700}
+.champ input:not([type=radio]),.champ textarea,select{width:100%;min-height:3.1rem;padding:.6rem .9rem;border:1.5px solid var(--gris);border-radius:var(--arrondi);background:var(--blanc);color:var(--encre)}
+.champ textarea{resize:vertical}
+.champ [aria-invalid=true]{border-color:var(--rouge);box-shadow:0 0 0 1px var(--rouge)}
+.erreur{color:var(--rouge);font-size:.95rem;font-weight:600}
+.erreur:empty{display:none}
+
+/* Heures : mêmes boutons pour le visiteur et l'administration */
+.heures{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.6rem,1fr));gap:.6rem}
+.heure{min-height:3.1rem;padding:.4rem;border:1.5px solid var(--sapin);border-radius:var(--arrondi);background:var(--blanc);font-weight:700}
+.heure:hover:not(:disabled){background:var(--jaune-pale)}
+.heure[aria-pressed=true]{background:var(--sapin);color:var(--jaune)}
+.heure[aria-pressed=true]:hover:not(:disabled){background:var(--sapin-clair)}
+
+pre{margin:.75rem 0;padding:1rem;border-radius:var(--arrondi);background:var(--jaune-pale);color:var(--encre);font:400 .95rem/1.55 var(--texte);white-space:pre-wrap;overflow-wrap:anywhere}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
