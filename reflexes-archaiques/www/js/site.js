@@ -32,14 +32,16 @@
     if (!valeurs) return;
     bouton.disabled = true;
     retour.textContent = 'Envoi en cours...';
-    const mail = Mail.contact(valeurs);
-    const statut = await Mail.envoyer(mail);
+    const { ok } = await Serveur.appeler('message', valeurs);
     bouton.disabled = false;
-    if (statut === 'envoye') {
+    if (ok) {
       retour.textContent = 'Merci pour votre envoi !';
       form.reset();
       return;
     }
-    retour.replaceChildren(statut === 'demo' ? 'Démo : le message ne part pas tout seul. ' : 'Le message n’est pas parti. ', Mail.lien(mail, 'L’envoyer depuis ma messagerie'));
+    // Rien n'est perdu : la messagerie du visiteur s'ouvre avec le message déjà rédigé.
+    const { email } = CONFIG.cabinet;
+    const adresse = `mailto:${email}?subject=${encodeURIComponent(valeurs.objet || 'Message depuis le site')}&body=${encodeURIComponent(valeurs.message.replaceAll('\n', '\r\n'))}`;
+    retour.replaceChildren('Le message n’est pas parti. ', el('a', { href: adresse, texte: 'L’envoyer depuis ma messagerie' }));
   });
 })();

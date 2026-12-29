@@ -73,6 +73,7 @@
   async function ouvrir() {
     bouton.disabled = true;
     bouton.setAttribute('aria-busy', 'true');
+    if (Agenda.etat !== 'pret') Agenda.charger(); // l'assistant aura les créneaux libres avec la première question
     try {
       const fenetre = await (widget ??= charger());
       basculer(true);

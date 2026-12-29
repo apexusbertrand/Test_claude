@@ -19,19 +19,21 @@ HTML, CSS et JavaScript sans dépendance ni compilation. Seul `www/` est publié
     www/js/config.js      tous les réglages
     www/js/outils.js      création d'éléments, contrôle des formulaires
     www/js/dates.js       dates et heures, à l'heure de Paris
-    www/js/agenda.js      créneaux et réservations (seul fichier qui touche au stockage)
-    www/js/mail.js        rédaction et envoi des mails
+    www/js/serveur.js     appels au serveur (n8n)
+    www/js/agenda.js      l'agenda reçu du serveur, et les questions qu'on lui pose
     www/js/reservation.js rubrique « Réserver un créneau »
     www/js/site.js        menu, barre du bas, formulaire de contact
     www/js/chat.js        bouton « Une question ? » et fenêtre du chat (style dans css/chat.css)
-    www/js/admin.js       calendrier, heures, réservations
+    www/js/acces.js       administration : code par mail et jeton
+    www/js/admin.js       administration : calendrier, heures, réservations, discussions du chat
+    serveur/              copie des deux flux n8n de l'agenda et de l'administration
     sources/              photos d'origine, jamais publiées
     outils/images.cjs     fabrique www/img/ à partir de sources/
     chat/                 ce que sait le chat (reflexes.org, Wikipédia) et copie des deux flux n8n
     outils/connaissance.cjs  fabrique www/connaissance.md, seule source du chat
-    tests/                tests de bout en bout
+    tests/                tests de bout en bout, avec un serveur d'essai qui exécute les vraies règles de serveur/
 
-Les scripts sont des scripts classiques en `defer`, chargés dans l'ordre des balises, et non des modules : la page s'ouvre ainsi aussi d'un double-clic, sans serveur.
+Les scripts sont des scripts classiques en `defer`, chargés dans l'ordre des balises, et non des modules : la page s'ouvre ainsi aussi d'un double-clic (mais sans l'agenda, que n8n ne donne qu'à l'adresse du site).
 
 ## Modifier le site
 
@@ -56,8 +58,21 @@ Charte : jaune tournesol (repris de l'ancien site) et vert sapin, titres en Bric
 ## Réservation
 
 - Consigne d'Audrey : « Le bilan c'est 1h-1h15 et la séance c'est 45 min mais je mets des créneaux toutes les heures. » Un créneau démarre donc toutes les heures (`pasMinutes: 60`) et un rendez-vous occupe un créneau, bilan ou suivi. Le visiteur choisit lequel des deux. Aucune heure de fin n'est affichée.
-- L'administration ouvre n'importe quel jour, depuis un calendrier. Pas de jour fixe dans le code. La démo démarre avec les 4 prochains samedis ouverts, ces heures sont un exemple.
-- L'agenda est relu juste avant d'enregistrer : un créneau ne peut pas être pris deux fois dans le même navigateur.
+- L'administration ouvre n'importe quel jour, depuis un calendrier. Pas de jour fixe dans le code.
+- L'agenda n'est lu que si le visiteur approche de la rubrique ou ouvre le chat : chaque lecture compte pour une exécution n8n.
+
+## Serveur
+
+Deux flux sur https://apexus.app.n8n.cloud, à modifier dans `serveur/` puis à reporter dans n8n. Les tests exécutent les nœuds Code de ces fichiers : lancer les tests avant de reporter.
+
+- `serveur/flux-agenda.js`, « Site Réflexes archaïques, Agenda », `t8P00BAltOI6Jeqn` : créneaux publics (jamais de nom), réservation, message de contact. L'adresse qui reçoit les mails est la constante `cabinet`. Le nœud « Vérifier la demande » porte les règles (4 rendez-vous à venir par personne, 10 réservations par heure en tout) et le texte des mails.
+- `serveur/flux-administration.js`, « Site Réflexes archaïques, Administration », `yWlfNyvtPrOsE0Ij` : accès, agenda complet, ouverture, fermeture, annulation, discussions du chat, ménage de la nuit. Les adresses qui peuvent entrer sont en tête du nœud « Décider ».
+- Table `agenda_reflexes_archaiques`, `9WFQ6ETgYlKywt4U` : une ligne par créneau ouvert, `id_reservation` vide = libre. Fermer un créneau efface la ligne, annuler la vide.
+- Table `acces_reflexes_archaiques`, `liRyC8ubA7qsFqrH` : empreintes des codes et des jetons, jamais les valeurs.
+- Double réservation : l'écriture ne vise que la ligne encore libre (`id_reservation` vide), le deuxième arrivé reçoit « déjà pris ». Vérifié en vrai avec dix demandes simultanées. Ne pas remplacer par « lire puis écrire ».
+- Le visiteur a sa réponse avant l'envoi des mails. Si sa confirmation ne part pas, la réservation tient et la carte le signale dans l'administration.
+- Les rendez-vous sont effacés trois mois après leur date (c'est écrit sous le formulaire).
+- Pour essayer sans déranger personne : adresses en `.invalid`, et désactiver les deux nœuds Gmail de la réservation le temps de l'essai.
 
 ## Chat
 
@@ -76,10 +91,10 @@ Même architecture que LOGE&NERJ et Nataliia : widget `@n8n/chat`, flux n8n, Cla
 
 ## Avant la vraie mise en ligne
 
-1. Base partagée. L'agenda est dans le `localStorage` : une réservation faite sur un autre appareil n'arrive pas chez Audrey. `lire()` et `ecrire()` dans `agenda.js` sont à remplacer, et les fonctions qui les appellent deviendront asynchrones. Le refus d'une double réservation devra se faire côté serveur.
-2. Envoi des mails. Tant que `webhookMail` est vide, le mail s'affiche à l'écran. Avec une URL (n8n), chaque réservation et chaque message y part en POST : `{ type, destinataire, repondreA, sujet, texte, donnees }`. Le webhook doit fixer lui-même le destinataire (sinon n'importe qui peut s'en servir pour envoyer des mails) et autoriser l'origine du site (CORS).
-3. Mot de passe sur l'administration.
-4. Mentions légales et politique de confidentialité : le site recueille des coordonnées.
+1. Dans `flux-agenda.js`, mettre l'adresse d'Audrey dans `cabinet` et `DEMO` à `false`. Dans `flux-administration.js`, ajouter son adresse à `ADMINISTRATEURS`.
+2. Dans les deux flux, remplacer `https://apexusbertrand.github.io` (origine autorisée) par le nouveau domaine, et l'adresse de `admin.html` dans le mail au cabinet.
+3. Mentions légales et politique de confidentialité : le site recueille des coordonnées et des conversations.
+4. Vider les réservations d'essai de la table de l'agenda.
 5. Chat : dans les deux flux, remplacer `apexus.claude@gmail.com` par l'adresse d'Audrey. Dans le flux du chat, mettre la nouvelle adresse du site (`allowedOrigins` et l'adresse de `connaissance.md`) et retirer la ligne « Ce site est une démonstration » de la consigne.
 6. Retirer le bandeau « Démo », les `noindex` et `robots.txt`, et remplacer l'adresse `apexusbertrand.github.io` dans l'en-tête de `index.html`.
 

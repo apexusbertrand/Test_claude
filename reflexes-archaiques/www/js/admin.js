@@ -1,24 +1,54 @@
-// Administration : un calendrier pour ouvrir n'importe quel jour, et la liste des réservations.
+// Administration : un calendrier pour ouvrir n'importe quel jour, la liste des réservations et les discussions du chat.
 (() => {
-  const STATUTS = {
-    'en cours': 'Mail en cours',
-    envoye: 'Mail envoyé',
-    echec: 'Mail non parti (erreur d’envoi)',
-    demo: 'Mail non envoyé (démo, envoi pas encore branché)',
-  };
-  const zones = Object.fromEntries(['calendrier', 'jour', 'reservations'].map((id) => [id, document.getElementById(id)]));
+  const zones = Object.fromEntries(['calendrier', 'jour', 'reservations', 'discussions', 'etat'].map((id) => [id, document.getElementById(id)]));
   const aujourdhui = () => Dates.maintenant().slice(0, 10);
 
-  let date = Agenda.datesAVenir()[0] ?? aujourdhui();
+  let date = aujourdhui();
   let mois = date.slice(0, 7);
   let semaines = '4';
-  let message = '';
+
+  // ----- Échanges avec le serveur -----
+  let effacement;
+  function dire(phrase, echec = false) {
+    // Accès expiré : l'écran du code dit déjà quoi faire.
+    const texte = document.getElementById('espace').hidden ? '' : phrase;
+    clearTimeout(effacement);
+    zones.etat.textContent = texte;
+    zones.etat.classList.toggle('echec', echec);
+    if (texte && !echec) effacement = setTimeout(() => dire(''), 4000);
+  }
+
+  // L'écran change tout de suite, le serveur confirme derrière. Les demandes partent une par une, dans l'ordre.
+  let file = Promise.resolve();
+  let enAttente = 0;
+  let confirme = []; // le dernier agenda donné par le serveur, remis en place si une demande échoue
+  function enregistrer(action, donnees, apercu, fait = 'C’est enregistré.') {
+    enAttente += 1;
+    dire('Enregistrement...');
+    Agenda.modifier(apercu);
+    file = file.then(async () => {
+      const { creneaux } = await Acces.appeler(action, donnees);
+      enAttente -= 1;
+      if (creneaux) confirme = creneaux;
+      if (!creneaux || !enAttente) Agenda.remplacer(confirme);
+      if (!creneaux) dire('Ce changement n’a pas été enregistré. Vérifiez votre connexion et recommencez.', true);
+      else if (!enAttente && !zones.etat.classList.contains('echec')) dire(fait);
+    });
+  }
+
+  const ouvrir = (liste, fait) => enregistrer('ouvrir', { creneaux: liste }, (agenda) => {
+    const connus = new Set(agenda.map((c) => c.creneau));
+    return [...agenda, ...liste.filter((c) => !connus.has(c) && c > Dates.maintenant()).map((creneau) => ({ creneau, libre: true }))];
+  }, fait);
+  // Un créneau réservé ne se ferme pas : il faut d'abord annuler le rendez-vous.
+  const fermer = (liste) => enregistrer('fermer', { creneaux: liste }, (agenda) => agenda.filter((c) => !c.libre || !liste.includes(c.creneau)));
+  const annuler = (id) => enregistrer('annuler', { id }, (agenda) => agenda.map((c) => (c.reservation?.id === id ? { creneau: c.creneau, libre: true } : c)), 'Le rendez-vous est annulé.');
 
   const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
   const bouton = (cle, texte, clic, attributs) => el('button', { type: 'button', class: 'btn btn-contour', 'data-cle': cle, texte, clic, ...attributs });
   const comptes = (d) => {
     const creneaux = Agenda.creneauxDuJour(d);
-    return { libres: creneaux.filter((c) => !c.reservation && !c.passe).length, reserves: creneaux.filter((c) => c.reservation).length };
+    return { libres: creneaux.filter((c) => c.libre && !c.passe).length, reserves: creneaux.filter((c) => c.reservation).length };
   };
 
   // ----- Calendrier -----
@@ -33,7 +63,7 @@
     return el('button', {
       type: 'button', 'data-cle': d, class: libres ? 'ouvert' : false,
       'aria-pressed': String(d === date), 'aria-label': `${Dates.jour(d)}, ${etat}`, disabled: d < aujourdhui(),
-      clic: () => { date = d; message = ''; dessiner(); },
+      clic: () => { date = d; dessiner(); },
     }, el('span', { texte: Number(d.slice(8)) }), reserves > 0 && el('small', { texte: reserves }));
   }
 
@@ -66,14 +96,13 @@
       return el('button', {
         type: 'button', class: `heure ${reservation ? 'reserve' : ''}`, 'data-cle': creneau, 'aria-pressed': String(ouvert),
         disabled: Boolean(reservation) || creneau <= Dates.maintenant(),
-        clic: () => { message = ''; (ouvert ? Agenda.fermer : Agenda.ouvrir)([creneau]); },
+        clic: () => (ouvert ? fermer : ouvrir)([creneau]),
       }, el('strong', { texte: Dates.heure(creneau) }), el('small', { texte: reservation ? `${reservation.prenom} ${reservation.nom}` : ouvert ? 'ouvert' : 'fermé' }));
     };
 
     const recopier = () => {
       const dates = Array.from({ length: Number(semaines) }, (_, i) => Dates.plus(date, 7 * (i + 1)));
-      message = `C’est fait, jusqu’au ${Dates.jour(dates.at(-1))}.`;
-      Agenda.ouvrir(dates.flatMap((d) => [...connus.keys()].map((c) => d + c.slice(10))));
+      ouvrir(dates.flatMap((d) => [...connus.keys()].map((c) => d + c.slice(10))), `C’est fait, jusqu’au ${Dates.jour(dates.at(-1))}.`);
     };
     const choixSemaines = el('select', { id: 'semaines', 'data-cle': 'semaines' },
       ...Array.from({ length: 12 }, (_, i) => el('option', { texte: i + 1, selected: String(i + 1) === semaines })));
@@ -82,45 +111,82 @@
     remplacer(zones.jour,
       el('h3', { texte: Dates.jour(date) }),
       el('div', { class: 'raccourcis' },
-        bouton('matin', `Ouvrir ${plage(CONFIG.matin)}`, () => Agenda.ouvrir(Dates.creneaux(date, CONFIG.matin))),
-        bouton('apres-midi', `Ouvrir ${plage(CONFIG.apresMidi)}`, () => Agenda.ouvrir(Dates.creneaux(date, CONFIG.apresMidi))),
-        connus.size > 0 && bouton('fermer', 'Fermer la journée', () => Agenda.fermer([...connus.keys()]))),
+        bouton('matin', `Ouvrir ${plage(CONFIG.matin)}`, () => ouvrir(Dates.creneaux(date, CONFIG.matin))),
+        bouton('apres-midi', `Ouvrir ${plage(CONFIG.apresMidi)}`, () => ouvrir(Dates.creneaux(date, CONFIG.apresMidi))),
+        connus.size > 0 && bouton('fermer', 'Fermer la journée', () => fermer([...connus.keys()]))),
       el('div', { class: 'heures', role: 'group', 'aria-label': `Heures du ${Dates.jour(date)}` }, ...heures.map(heure)),
       connus.size > 0 && el('p', { class: 'recopier' },
         el('label', { for: 'semaines', texte: 'Mêmes heures sur les' }), choixSemaines, el('span', { texte: `${nomDuJour}s suivants` }),
-        bouton('recopier', 'Recopier', recopier)),
-      el('p', { role: 'status', texte: message }));
+        bouton('recopier', 'Recopier', recopier)));
   }
 
   // ----- Réservations -----
-  function carte(r) {
-    const mail = Mail.reservation(r);
-    const annuler = () => {
+  function carte({ creneau, reservation: r }) {
+    const demander = () => {
       const question = `Annuler le rendez-vous de ${r.prenom} ${r.nom} ?\nLe créneau redevient libre. Pensez à prévenir la personne, aucun mail ne lui est envoyé.`;
-      if (confirm(question)) Agenda.annuler(r.id);
+      if (confirm(question)) annuler(r.id);
     };
     return el('article', { class: 'carte' },
-      el('h3', { texte: Dates.creneau(r.creneau) }),
-      el('p', {}, el('strong', { texte: `${r.prenom} ${r.nom}` }), `, ${CONFIG.rendezVous.find((x) => x.id === r.rendezVous).nom}`),
+      el('h3', { texte: Dates.creneau(creneau) }),
+      el('p', {}, el('strong', { texte: `${r.prenom} ${r.nom}` }), `, ${CONFIG.rendezVous.find((x) => x.id === r.rendezVous)?.nom ?? r.rendezVous}`),
       el('p', {}, el('a', { href: `mailto:${encodeURIComponent(r.email)}`, texte: r.email }), ' · ', el('a', { href: `tel:${r.telephone.replace(/[^\d+]/g, '')}`, texte: r.telephone })),
-      el('details', {}, el('summary', { texte: STATUTS[r.mail] }), el('pre', { texte: `À : ${mail.destinataire}\nObjet : ${mail.sujet}\n\n${mail.texte}` })),
-      bouton(`annuler-${r.id}`, 'Annuler ce rendez-vous', annuler));
+      r.mail === 'echec' && el('p', { class: 'alerte', texte: 'Le mail de confirmation n’est pas parti. Prévenez la personne.' }),
+      bouton(`annuler-${r.id}`, 'Annuler ce rendez-vous', demander));
   }
 
   function dessinerReservations() {
-    const liste = Agenda.reservationsAVenir();
+    const liste = Agenda.reservations();
     remplacer(zones.reservations, ...(liste.length ? liste.map(carte) : [el('p', { texte: 'Aucune réservation pour l’instant.' })]));
   }
 
+  // ----- Discussions du chat -----
+  const quand = (heure) => `${Dates.jour(heure.slice(0, 10))} à ${Dates.heure(heure)}`;
+  const sansLiens = (texte) => String(texte ?? '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1');
+
+  const discussion = (messages) => el('details', { class: 'carte' },
+    el('summary', {}, el('strong', { texte: messages[0].visiteur }), ' ', el('span', { texte: `${quand(messages[0].quand)}, ${pluriel(messages.length, 'question')}` })),
+    el('div', { class: 'echange' }, ...messages.flatMap((m) => [
+      el('p', { class: 'visiteur', texte: m.visiteur }),
+      el('p', { class: 'assistant', texte: sansLiens(m.assistant) }),
+    ])));
+
+  async function lireDiscussions() {
+    const { discussions } = await Acces.appeler('discussions');
+    if (!discussions) return zones.discussions.replaceChildren(el('p', { texte: 'Les discussions n’ont pas pu être lues. Rechargez la page.' }));
+    zones.discussions.replaceChildren(...(discussions.length ? discussions.map(discussion) : [el('p', { texte: 'Aucune discussion pour l’instant.' })]));
+  }
+
+  // ----- Départ -----
   function dessiner() {
     dessinerCalendrier();
     dessinerJour();
     dessinerReservations();
   }
 
-  document.getElementById('reinitialiser').addEventListener('click', () => {
-    if (confirm('Effacer toutes les réservations de la démo et revenir aux créneaux de départ ?')) Agenda.reinitialiser();
-  });
+  async function lireAgenda() {
+    if (enAttente) return;
+    const { creneaux } = await Acces.appeler('lire');
+    if (enAttente) return;
+    if (!creneaux) { dire('L’agenda n’a pas pu être lu. Rechargez la page.', true); return; }
+    confirme = creneaux;
+    Agenda.remplacer(creneaux);
+  }
+
   Agenda.abonner(dessiner);
-  dessiner();
+  Acces.demarrer(async () => {
+    zones.discussions.replaceChildren(el('p', { texte: 'Lecture des discussions...' }));
+    dire('Lecture de l’agenda...');
+    lireDiscussions();
+    await lireAgenda();
+    if (Agenda.etat !== 'pret') return;
+    dire('');
+    date = Agenda.datesAVenir()[0] ?? aujourdhui();
+    mois = date.slice(0, 7);
+    dessiner();
+  });
+  document.getElementById('quitter').addEventListener('click', () => Acces.quitter());
+  // De retour sur la page : une réservation a pu arriver entre-temps.
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && Agenda.etat === 'pret') lireAgenda();
+  });
 })();

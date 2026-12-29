@@ -13,8 +13,9 @@
 <script src="js/config.js" defer></script>
 <script src="js/outils.js" defer></script>
 <script src="js/dates.js" defer></script>
+<script src="js/serveur.js" defer></script>
 <script src="js/agenda.js" defer></script>
-<script src="js/mail.js" defer></script>
+<script src="js/acces.js" defer></script>
 <script src="js/admin.js" defer></script>
 </head>
 <body>
@@ -26,22 +27,35 @@
 </header>
 
 <main class="cadre">
-  <p class="demo">Démo : l’agenda est gardé dans ce navigateur et cette page n’a pas encore de mot de passe. <button type="button" class="lien" id="reinitialiser">Remettre la démo à zéro</button></p>
+  <!-- Rempli par js/acces.js tant que l'accès n'est pas ouvert -->
+  <section class="connexion" id="connexion" aria-labelledby="titre-connexion" hidden></section>
 
-  <section aria-labelledby="titre-creneaux">
-    <h2 id="titre-creneaux">Ouvrir des créneaux</h2>
-    <p>Choisissez un jour dans le calendrier, puis touchez une heure pour l’ouvrir ou la fermer.</p>
-    <!-- Remplis par js/admin.js -->
-    <div class="agenda">
-      <div id="calendrier"></div>
-      <div id="jour"></div>
-    </div>
-  </section>
+  <!-- Rempli par js/admin.js -->
+  <div id="espace" hidden>
+    <section aria-labelledby="titre-creneaux">
+      <h2 id="titre-creneaux">Ouvrir des créneaux</h2>
+      <p>Choisissez un jour dans le calendrier, puis touchez une heure pour l’ouvrir ou la fermer.</p>
+      <div class="agenda">
+        <div id="calendrier"></div>
+        <div id="jour"></div>
+      </div>
+    </section>
 
-  <section aria-labelledby="titre-reservations">
-    <h2 id="titre-reservations">Réservations à venir</h2>
-    <div class="cartes" id="reservations"></div>
-  </section>
+    <section aria-labelledby="titre-reservations">
+      <h2 id="titre-reservations">Réservations à venir</h2>
+      <div class="cartes" id="reservations"></div>
+    </section>
+
+    <section aria-labelledby="titre-discussions">
+      <h2 id="titre-discussions">Discussions du chat</h2>
+      <p>Tout ce que les visiteurs ont demandé à l’assistant ces 30 derniers jours. Au-delà, c’est effacé.</p>
+      <div class="discussions" id="discussions"></div>
+    </section>
+
+    <p class="sortie"><button type="button" class="lien" id="quitter">Me déconnecter de cet appareil</button></p>
+  </div>
 </main>
+
+<p class="etat" id="etat" role="status"></p>
 </body>
 </html>

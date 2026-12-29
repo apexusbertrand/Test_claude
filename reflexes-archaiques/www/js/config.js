@@ -5,11 +5,12 @@ const CONFIG = {
     praticienne: 'Audrey Marat',
     adresse: 'Corpus santé, 7 place Edmond Desailloud, Chamonix',
     telephone: '06 64 67 95 02',
-    email: 'chamonix@reflexesarchaiques.org', // reçoit les réservations et les messages
+    email: 'chamonix@reflexesarchaiques.org',
+    itineraire: 'https://www.google.com/maps/search/?api=1&query=Corpus+Sant%C3%A9%2C+7+place+Edmond+Desailloud%2C+74400+Chamonix-Mont-Blanc',
   },
 
-  // URL qui reçoit les mails à envoyer (webhook n8n, par exemple). Vide : mode démo, rien ne part tout seul.
-  webhookMail: '',
+  // Serveur : flux n8n « Site Réflexes archaïques, Agenda » et « Administration ». Les adresses des mails y sont réglées.
+  serveur: 'https://apexus.app.n8n.cloud/webhook/reflexes-archaiques',
 
   // Assistant du chat (flux n8n « Site Réflexes archaïques, Agent Chat »). webhook vide : pas de chat.
   chat: {
@@ -24,7 +25,7 @@ const CONFIG = {
   // Un créneau démarre toutes les heures, quel que soit le rendez-vous.
   pasMinutes: 60,
 
-  // Rendez-vous proposés au visiteur. Les prix sont aussi dans la rubrique Réserver de index.html.
+  // Rendez-vous proposés au visiteur. Les noms et les prix sont aussi dans index.html et dans serveur/flux-agenda.js (mails).
   rendezVous: [
     { id: 'bilan', nom: '1ère rencontre, test de vos réflexes', prix: '75 €' },
     { id: 'suivi', nom: 'Suivi', prix: '50 €' },
@@ -34,8 +35,4 @@ const CONFIG = {
   journee: ['08:00', '20:00'],
   matin: ['09:00', '12:00'],
   apresMidi: ['14:00', '17:00'],
-
-  // Démo : au premier lancement, les 4 prochains samedis (6) sont ouverts matin et après-midi.
-  // 0 = dimanche, 1 = lundi... nombre: 0 pour partir d'un agenda vide.
-  depart: { jourDeSemaine: 6, nombre: 4 },
 };

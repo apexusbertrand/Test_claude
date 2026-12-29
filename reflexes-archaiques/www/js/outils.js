@@ -26,6 +26,7 @@ const REGLES = {
   nom: { valide: Boolean, message: 'Indiquez votre nom.' },
   email: { valide: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v), message: 'Vérifiez votre adresse e-mail.' },
   telephone: { valide: (v) => /^\+?\d{10,15}$/.test(v.replace(/[\s.\-()]/g, '')), message: 'Vérifiez votre numéro (10 chiffres).' },
+  code: { valide: (v) => v.replace(/\D/g, '').length === 8, message: 'Le code a 8 chiffres.' },
 };
 
 // Affiche ou efface l'erreur d'un champ. Renvoie l'élément fautif, ou null.
