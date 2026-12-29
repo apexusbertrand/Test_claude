@@ -96,6 +96,9 @@ Corpus santé,
 7 place Edmond Desailloud, Chamonix
 Je consulte les mercredis et samedis
 
+### Venir au cabinet
+Corpus santé, 7 place Edmond Desailloud, Chamonix Ouvrir dans Google Maps Pour finir à pied, repérez l’épingle rouge sur ces deux vues.
+
 # SOURCE 2 : reflexes.org
 
 Site de l'IMP (Intégration Motrice Primordiale), édité par la SARL Volodalen. Notes reformulées, relevées le 29 décembre 2026. Ce site présente sa propre approche, l'IMP : ce n'est pas la méthode d'Audrey Marat, qui est certifiée RMTi. Ses affirmations sont les siennes : les présenter avec « selon reflexes.org ».

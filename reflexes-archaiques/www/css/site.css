@@ -105,7 +105,13 @@ body{background:var(--jaune)}
 
 /* Contact et pied de page */
 address{display:grid;gap:.8rem;margin-top:1.5rem;font-size:1.1rem}
-#contact .photo{aspect-ratio:4/3;object-position:50% 40%}
+#contact .duo .photo{aspect-ratio:4/3;object-position:50% 40%}
+.venir{display:grid;gap:1.25rem;margin-top:clamp(3rem,7vw,5.5rem)}
+.venir p{margin-top:1.25rem}
+.itineraire{display:inline-flex;align-items:center;gap:1rem;margin-top:1.1rem;font-size:1.1rem;line-height:1.4}
+.itineraire svg{flex:none;fill:var(--jaune)}
+.itineraire strong{display:block;color:var(--blanc)}
+.vues{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:clamp(1rem,2.5vw,1.75rem)}
 #formulaire-contact{display:grid;gap:1.1rem}
 .retour:empty{display:none}
 .pied{padding:1.75rem 0;background:var(--sapin);color:#c9d8d0;font-size:.95rem}
@@ -141,4 +147,5 @@ address{display:grid;gap:.8rem;margin-top:1.5rem;font-size:1.1rem}
   .reserver{grid-template-columns:1fr 1.45fr;gap:4rem}
   #contact .duo{grid-template-rows:auto 1fr;gap:2.25rem 5rem;align-items:start}
   #contact form{grid-area:1/2/3/3}
+  .venir{grid-template-columns:1fr 2.2fr;gap:3rem}
 }

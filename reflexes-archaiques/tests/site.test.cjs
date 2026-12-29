@@ -242,6 +242,8 @@ test('les coordonnées et les prix de config.js sont les mêmes que dans la page
   const config = await page.evaluate('CONFIG');
   const contact = (await page.innerText('address')).replace(/\s+/g, ' ');
   for (const v of [config.cabinet.telephone, config.cabinet.email, config.cabinet.adresse]) assert.ok(contact.includes(v), v);
+  assert.ok((await page.innerText('.itineraire')).replace(/\s+/g, ' ').includes(config.cabinet.adresse));
+  for (const lien of await page.locator('#contact a[href*=maps]').all()) assert.match(decodeURIComponent(await lien.getAttribute('href')), /7\+place\+Edmond\+Desailloud/);
   const tarifs = (await page.locator('.tarifs dd').allInnerTexts()).map((t) => t.replace(/\s/g, ' '));
   assert.deepEqual(tarifs, config.rendezVous.map((r) => r.prix));
 }));
