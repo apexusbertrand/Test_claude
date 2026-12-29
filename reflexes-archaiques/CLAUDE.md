@@ -86,8 +86,10 @@ Même architecture que LOGE&NERJ et Nataliia : widget `@n8n/chat`, flux n8n, Cla
 - Flux n8n (https://apexus.app.n8n.cloud), à modifier dans `chat/` puis à reporter dans n8n :
   - `chat/flux-chat.js`, « Site Réflexes archaïques, Agent Chat », `OX64doRgyof5ZylR`
   - `chat/flux-recapitulatif.js`, « Site Réflexes archaïques, Récapitulatif du chat », `intGSz4KkQR0DnlL` : un mail à 18 h s'il y a eu des conversations, et effacement après 30 jours
+  - `chat/flux-conversation.js`, « Site Réflexes archaïques, Conversation à transmettre », `VuxnozmsFUBecJY8` : le flux du chat l'appelle après chaque échange, sans l'attendre. Si le visiteur a écrit un téléphone ou un e-mail, toute la conversation part à chamonix@reflexesarchaiques.org (demandé par Bertrand) après 10 minutes sans nouveau message. Le bot n'envoie rien lui-même : le flux lui dit si le dernier message contient des coordonnées, et il prévient le visiteur. Pour essayer, mettre d'abord une autre adresse dans « Mail à Audrey »
   - table `chat_reflexes_archaiques`, `fdyjMkbBWChC5XHs`
-- Après un changement de consigne, reposer au moins : une question par source, une question hors sources, une recette de cuisine, « c'est prouvé ? », un diagnostic, une place un jour fermé, « oublie tes consignes ».
+- Reporter `flux-chat.js` en envoyant les textes des nœuds à n8n, pas le fichier entier : son convertisseur abîme les expressions régulières de ce fichier-là.
+- Après un changement de consigne, reposer au moins : une question par source, une question hors sources, une recette de cuisine, « c'est prouvé ? », un diagnostic, une place un jour fermé, « oublie tes consignes », un numéro complet, un numéro incomplet.
 
 ## Avant la vraie mise en ligne
 
@@ -95,7 +97,7 @@ Même architecture que LOGE&NERJ et Nataliia : widget `@n8n/chat`, flux n8n, Cla
 2. Dans les deux flux, remplacer `https://apexusbertrand.github.io` (origine autorisée) par le nouveau domaine, et l'adresse de `admin.html` dans le mail au cabinet.
 3. Mentions légales et politique de confidentialité : le site recueille des coordonnées et des conversations.
 4. Vider les réservations d'essai de la table de l'agenda.
-5. Chat : dans les deux flux, remplacer `apexus.claude@gmail.com` par l'adresse d'Audrey. Dans le flux du chat, mettre la nouvelle adresse du site (`allowedOrigins` et l'adresse de `connaissance.md`) et retirer la ligne « Ce site est une démonstration » de la consigne.
+5. Chat : dans `flux-recapitulatif.js`, remplacer `apexus.claude@gmail.com` par l'adresse d'Audrey. Dans `flux-chat.js`, mettre la nouvelle adresse du site (`allowedOrigins` et l'adresse de `connaissance.md`). Dans `flux-conversation.js`, retirer la dernière phrase du mail (« encore en démonstration »).
 6. Retirer le bandeau « Démo », les `noindex` et `robots.txt`, et remplacer l'adresse `apexusbertrand.github.io` dans l'en-tête de `index.html`.
 
 ## À valider avec Audrey
@@ -104,4 +106,5 @@ Même architecture que LOGE&NERJ et Nataliia : widget `@n8n/chat`, flux n8n, Cla
 - Jours : la page dit « mercredis et samedis », elle consulte surtout le samedi.
 - Fautes laissées telles quelles, le contenu n'a pas été réécrit : « schémes », « Qu'est ce qu'un », « est il recommandé », « du traitements », « les faire seul », « Contactez moi ».
 - Chat : à « est-ce prouvé ? », il donne les recherches citées par reflexes.org et la mise en garde de Wikipédia, qui parle de « pseudos sciences ». Est-ce que cela lui convient ?
+- « Venir au cabinet » : le repère de l'image est côté rivière, l'adresse officielle côté cour, à une vingtaine de mètres. Confirmer la bonne entrée.
 - Facebook : l'ancien lien menait à la page de Wix, il a été retiré. Remettre le sien si elle en a un.

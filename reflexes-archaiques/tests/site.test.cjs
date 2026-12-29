@@ -6,7 +6,7 @@ const { createServer } = require('node:http');
 const { existsSync, readFileSync } = require('node:fs');
 const { extname, join } = require('node:path');
 const { chromium } = require('playwright');
-const { creerServeur } = require('./serveur.cjs');
+const { creerServeur, noeudsCode } = require('./serveur.cjs');
 
 const WWW = join(__dirname, '../www');
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2' };
@@ -413,6 +413,36 @@ test('chaque phrase du site d’origine est là, entière', avec({}, async (ouvr
 test('la connaissance du chat est à jour', () => {
   const { connaissance, SORTIE } = require('../outils/connaissance.cjs');
   assert.equal(readFileSync(SORTIE, 'utf8'), connaissance(), 'relancer node reflexes-archaiques/outils/connaissance.cjs');
+});
+
+// Les vrais nœuds du flux qui envoie à Audrey la conversation de quelqu'un qui a laissé ses coordonnées.
+describe('conversation transmise', () => {
+  const codes = noeudsCode('chat/flux-conversation.js');
+  const executer = (nom, lignes, avant) => new Function('$input', '$', codes[nom])({ all: () => lignes.map((json) => ({ json })) }, () => ({ first: () => ({ json: avant }) }));
+  const chercher = (...textes) => executer('Coordonnées laissées ?', textes.map((t) => ({ message_visiteur: t })), { echange: 2 })[0]?.json.trouvees ?? [];
+
+  test('téléphones et e-mails reconnus', () => {
+    for (const t of ['06 12 34 56 78', '0612345678', '06.12.34.56.78', '04-50-12-34-56', '+33 6 12 34 56 78', '+33 (0)6 12 34 56 78', '0033612345678', '+41 79 123 45 67', 'zoe.martin@exemple.fr']) assert.deepEqual(chercher(`Bonjour, ${t}, merci`), [t]);
+    assert.deepEqual(chercher('zoe@exemple.fr.', 'ou au 0612345678 10h'), ['zoe@exemple.fr', '0612345678']);
+    for (const t of ['06 64 67 95 02 ?', '+33 6 64 67 95 02', 'chamonix@reflexesarchaiques.org', '06 12 34', 'le 09/01/2027 à 10h', 'né le 2019-03-14, 7 ans, 75 €', '']) assert.deepEqual(chercher(t), [], t);
+  });
+
+  test('un seul mail, avec toute la conversation, au dernier échange', () => {
+    const lignes = [
+      { id: 2, horodatage: '2027-01-09T10:05:00.000+01:00', message_visiteur: '<b>zoe@exemple.fr</b>', reponse_assistant: 'Merci. [Réserver](#reservation)' },
+      { id: 1, horodatage: '2027-01-09T09:58:00.000+01:00', message_visiteur: 'Bonjour', reponse_assistant: 'Bonjour.' },
+    ];
+    const composer = (echange) => executer('Composer le mail', lignes, { echange, trouvees: ['06 12 34 56 78', 'zoe@exemple.fr'] });
+    assert.deepEqual(composer(1), []);
+    const { html, repondreA } = composer(2)[0].json;
+    assert.equal(repondreA, 'zoe@exemple.fr');
+    assert.match(html, /tel:0612345678[^]*le 09\/01\/2027 à 09h58[^]*Bonjour[^]*&lt;b&gt;zoe@exemple\.fr[^]*Merci\. Réserver</);
+  });
+
+  test('même reconnaissance dans les deux flux', () => {
+    const fonction = (code) => code.match(/const coordonnees = [^]*?\n\];/)[0];
+    assert.equal(fonction(noeudsCode('chat/flux-chat.js')['Préparer le message']), fonction(codes['Coordonnées laissées ?']));
+  });
 });
 
 // Faux widget n8n : mêmes classes, même message envoyé, sans rien télécharger. Le vrai se vérifie à la main après un changement de version.

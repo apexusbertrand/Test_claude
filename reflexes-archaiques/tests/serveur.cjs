@@ -3,15 +3,16 @@
 const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
 
+const RIEN = ['workflow', 'sticky', 'newCredential', 'nodeJson', 'languageModel', 'memory'];
 function noeudsCode(fichier) {
   const codes = {};
   const chaine = new Proxy(() => {}, { get: () => chaine, apply: () => chaine });
   const noter = (d) => { if (d.config.parameters?.jsCode) codes[d.config.name] = d.config.parameters.jsCode; return chaine; };
-  const source = readFileSync(join(__dirname, '../serveur', fichier), 'utf8').replace('export default', 'return');
-  new Function('node', 'trigger', 'ifElse', 'switchCase', 'workflow', 'sticky', 'expr', source)(noter, noter, noter, noter, chaine, chaine, String);
+  const source = readFileSync(join(__dirname, '..', fichier), 'utf8').replace('export default', 'return');
+  new Function('node', 'trigger', 'ifElse', 'switchCase', 'expr', ...RIEN, source)(noter, noter, noter, noter, String, ...RIEN.map(() => chaine));
   return codes;
 }
-const CODES = { ...noeudsCode('flux-agenda.js'), ...noeudsCode('flux-administration.js') };
+const CODES = { ...noeudsCode('serveur/flux-agenda.js'), ...noeudsCode('serveur/flux-administration.js') };
 
 // maintenant : l'heure du serveur, pour les scénarios à date fixe.
 function creerServeur({ creneaux = [], discussions = [], maintenant } = {}) {
@@ -72,4 +73,4 @@ function creerServeur({ creneaux = [], discussions = [], maintenant } = {}) {
   return bdd;
 }
 
-module.exports = { creerServeur };
+module.exports = { creerServeur, noeudsCode };
