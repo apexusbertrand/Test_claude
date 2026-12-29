@@ -25,9 +25,8 @@ jobs:
         run: |
           mkdir _site
           cp -r guillaume-echanson/. _site/
-          cp -r reflexes-archaiques/www _site/reflexes-archaiques
-          # Un numéro de version sur les CSS et JS, pour ne jamais mélanger avec ceux gardés en cache.
-          sed -i -E "s#\"((css|js)/[^\"]+)\"#\"\1?v=${GITHUB_SHA::7}\"#g" _site/reflexes-archaiques/*.html
+          # Réflexes archaïques a son dépôt (ReflexesArchaiques) : il ne reste ici que la redirection de l'ancienne adresse.
+          cp -r reflexes-archaiques _site/reflexes-archaiques
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
