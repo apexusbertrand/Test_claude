@@ -64,6 +64,13 @@ const Agenda = (() => {
       return [...new Set(aVenir.map((c) => c.slice(0, 10)))].sort();
     },
 
+    // Tous les créneaux qu'un visiteur peut encore réserver.
+    creneauxLibres() {
+      const { ouverts, reservations } = lire();
+      const maintenant = Dates.maintenant();
+      return ouverts.filter((c) => c > maintenant && !reservations.some((r) => r.creneau === c)).sort();
+    },
+
     reservationsAVenir() {
       const aujourdhui = Dates.maintenant().slice(0, 10);
       return lire().reservations.filter((r) => r.creneau >= aujourdhui).sort((a, b) => a.creneau.localeCompare(b.creneau));

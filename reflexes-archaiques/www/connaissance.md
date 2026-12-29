@@ -168,7 +168,6 @@ Pages : https://www.reflexes.org/reflexes/ et https://www.reflexes.org/historiqu
 - Selon ce site, une centaine de publications scientifiques, au 1er janvier 2025, établissent une association entre la persistance de réflexes archaïques et des troubles du comportement, de la motricité ou de la cognition.
 - Il cite l'étude de McPhillips, Hepper et Mulhern, parue en 2000 dans The Lancet : 60 enfants en difficulté de lecture avec des réflexes persistants, répartis en trois groupes. Seul le groupe qui a suivi le programme de mouvements spécifique a réduit de manière significative son réflexe tonique asymétrique du cou.
 - Il cite les travaux de Julie Bastière avec le laboratoire Volodalen (2024) : 68,1 % de joueurs de football âgés de 17 ans auraient encore des réflexes archaïques actifs.
-- Ces études sont celles que ce site a choisies pour appuyer son approche. Voir aussi la mise en garde de Wikipédia, dans la source 3.
 
 # SOURCE 3 : Wikipédia
 

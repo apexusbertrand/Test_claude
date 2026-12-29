@@ -259,3 +259,115 @@ test('la connaissance du chat est à jour', () => {
   const { connaissance, SORTIE } = require('../outils/connaissance.cjs');
   assert.equal(readFileSync(SORTIE, 'utf8'), connaissance(), 'relancer node reflexes-archaiques/outils/connaissance.cjs');
 });
+
+// Faux widget n8n : mêmes classes, même message envoyé, sans rien télécharger. Le vrai se vérifie à la main après un changement de version.
+const WIDGET = `export function createChat(o) {
+  document.body.insertAdjacentHTML('beforeend', '<div id="n8n-chat"><div class="chat-window-wrapper"><div class="chat-window" style="display:none"><textarea></textarea><div class="recu"></div></div><button class="chat-window-toggle">+</button></div></div>');
+  const q = (s) => document.querySelector('#n8n-chat ' + s);
+  q('.chat-window-toggle').onclick = () => { const f = q('.chat-window').style; f.display = f.display ? '' : 'none'; };
+  q('textarea').onkeydown = async (e) => {
+    if (e.key !== 'Enter') return;
+    const r = await fetch(o.webhookUrl, { method: 'POST', body: JSON.stringify({ chatInput: e.target.value, metadata: o.metadata }) });
+    q('.recu').innerHTML = (await r.json()).output;
+  };
+}`;
+const PERMIS = { 'access-control-allow-origin': '*' };
+const brancherChat = async (ctx, repondre) => {
+  const vus = { widget: 0, messages: [] };
+  await ctx.route('https://cdn.jsdelivr.net/**', (route) => {
+    vus.widget += 1;
+    const css = route.request().url().endsWith('.css');
+    return route.fulfill({ contentType: css ? 'text/css' : 'text/javascript', headers: PERMIS, body: css ? '' : WIDGET });
+  });
+  await ctx.route('https://apexus.app.n8n.cloud/**', (route) => {
+    const message = route.request().postDataJSON();
+    vus.messages.push(message);
+    return route.fulfill({ contentType: 'application/json', headers: PERMIS, body: JSON.stringify({ output: repondre(message) }) });
+  });
+  return vus;
+};
+const demander = async (page, question) => { await page.fill('#n8n-chat textarea', question); await page.press('#n8n-chat textarea', 'Enter'); };
+const lienCreneau = (c) => `<a target="_blank" href="#creneau=${c}">heure</a>`;
+
+describe('chat', { concurrency: true }, () => {
+  test('rien n’est chargé avant le clic, un créneau proposé ouvre le formulaire', avec({}, async (ouvrir, ctx) => {
+    const vus = await brancherChat(ctx, (m) => lienCreneau(m.metadata.creneaux[8]));
+    const page = await ouvrir();
+    assert.equal(vus.widget, 0);
+    await page.click('.chat-bouton');
+    await page.waitForSelector('.chat-window', { state: 'visible' });
+    await demander(page, 'Une place samedi ?');
+    await page.click('#n8n-chat a');
+    await page.waitForSelector('#agenda form');
+    const { creneaux } = vus.messages[0].metadata;
+    assert.deepEqual(creneaux, (await lireAgenda(page)).ouverts);
+    assert.equal(await page.locator('.chat-window').isVisible(), false);
+    assert.equal(await page.locator('.heure[aria-pressed=true]').innerText(), `${Number(creneaux[8].slice(11, 13))}h00`);
+    await remplir(page);
+    await envoyer(page);
+    await page.waitForFunction((cle) => JSON.parse(localStorage.getItem(cle)).reservations.length === 1, CLE);
+    assert.equal((await lireAgenda(page)).reservations[0].creneau, creneaux[8]);
+    // Le créneau réservé n'est plus proposé au message suivant.
+    await page.evaluate(() => scrollTo(0, 0));
+    await page.click('.chat-bouton');
+    await demander(page, 'Et maintenant ?');
+    await page.waitForFunction(() => document.querySelector('#n8n-chat .recu').innerHTML);
+    await page.waitForTimeout(100);
+    assert.equal(vus.messages[1].metadata.creneaux.includes(creneaux[8]), false);
+  }));
+
+  test('créneau pris entre-temps, rubrique, Échap', avec({}, async (ouvrir, ctx) => {
+    await brancherChat(ctx, (m) => (m.chatInput === 'contact' ? '<a href="#contact">contact</a>' : lienCreneau('2020-01-01T09:00')));
+    const page = await ouvrir();
+    await page.click('.chat-bouton');
+    await demander(page, 'place');
+    await page.click('#n8n-chat a');
+    await page.waitForSelector('#agenda .avis');
+    assert.equal(await page.locator('#agenda form').count(), 0);
+    await page.evaluate(() => scrollTo(0, 0));
+    await page.click('.chat-bouton');
+    await page.waitForSelector('.chat-window', { state: 'visible' });
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('.chat-window').isVisible(), false);
+    assert.equal(await page.evaluate(() => document.activeElement.className), 'chat-bouton');
+    await page.click('.chat-bouton');
+    await demander(page, 'contact');
+    await page.click('#n8n-chat a[href="#contact"]');
+    await page.waitForFunction(() => Math.abs(document.getElementById('contact').getBoundingClientRect().top) < 200);
+  }));
+
+  test('chat injoignable : on arrive au formulaire de contact', avec({}, async (ouvrir, ctx) => {
+    await ctx.route('https://cdn.jsdelivr.net/**', (route) => route.abort());
+    const page = await ouvrir();
+    await page.click('.chat-bouton');
+    await page.waitForFunction(() => location.hash === '#contact');
+  }));
+
+  test('sans webhook, pas de bouton', avec({ reglages: { chat: { webhook: '' } } }, async (ouvrir) => {
+    assert.equal(await (await ouvrir()).locator('.chat-bouton').count(), 0);
+  }));
+
+  for (const [width, height] of [[320, 568], [390, 844], [844, 390], [820, 1180], [1280, 800]]) {
+    test(`le bouton ne couvre aucun formulaire à ${width} x ${height}`, avec({ viewport: { width, height } }, async (ouvrir) => {
+      const page = await ouvrir();
+      await page.click('.date >> nth=0');
+      await page.click('.heure >> nth=0');
+      const couverts = await page.evaluate(async () => {
+        const vus = [];
+        const bouton = document.querySelector('.chat-bouton');
+        for (let y = 0; y < document.body.scrollHeight; y += innerHeight / 3) {
+          scrollTo({ top: y, behavior: 'instant' });
+          await new Promise((ok) => { setTimeout(ok, 60); });
+          if (getComputedStyle(bouton).visibility === 'hidden') continue;
+          const b = bouton.getBoundingClientRect();
+          for (const e of document.querySelectorAll('.panneau, .barre:not(.cachee)')) {
+            const p = e.getBoundingClientRect();
+            if (p.left < b.right && p.right > b.left && p.top < b.bottom - 1 && p.bottom > b.top) vus.push([y, e.className]);
+          }
+        }
+        return vus;
+      });
+      assert.deepEqual(couverts, []);
+    }));
+  }
+});

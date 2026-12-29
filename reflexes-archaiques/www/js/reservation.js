@@ -1,5 +1,5 @@
 // Rubrique « Réserver un créneau » : un jour, une heure, ses coordonnées.
-(() => {
+const Reservation = (() => {
   const DATES_AFFICHEES = 8;
   const DEJA_PRIS = 'Ce créneau vient d’être pris. Choisissez une autre heure.';
   const { cabinet } = CONFIG;
@@ -131,6 +131,21 @@
     zone.querySelector(partie).scrollIntoView({ block: 'nearest' });
   }
 
+  // Un créneau choisi ailleurs (dans le chat) : ouvre le formulaire, ou prévient s'il n'est plus libre.
+  function choisir(creneau) {
+    const date = creneau.slice(0, 10);
+    const libre = libres(date).includes(creneau);
+    const { toutesLesDates } = etat;
+    Object.assign(etat, {
+      confirmation: null, avis: libre ? '' : DEJA_PRIS, creneau: libre ? creneau : null,
+      date: libre ? date : etat.date, toutesLesDates: toutesLesDates || Agenda.datesAVenir().indexOf(date) >= DATES_AFFICHEES,
+    });
+    dessiner();
+    document.getElementById('reservation').scrollIntoView();
+    if (libre) montrer('form', 'input');
+  }
+
   Agenda.abonner(dessiner);
   dessiner();
+  return { choisir };
 })();

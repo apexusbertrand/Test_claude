@@ -1,0 +1,76 @@
+/* Assistant du chat : notre bouton, et le widget n8n aux couleurs du site. */
+
+.chat-bouton{position:fixed;right:var(--marge);bottom:calc(1rem + env(safe-area-inset-bottom));z-index:16;display:inline-flex;align-items:center;gap:.6rem;min-height:3.25rem;padding:.6rem 1.25rem;border:2px solid var(--jaune);border-radius:99px 99px .35rem 99px;background:var(--sapin);color:var(--blanc);font-weight:700;box-shadow:0 .4rem 1.4rem rgb(19 36 30 / .3);transition:bottom .25s}
+.chat-bouton::before{content:"";width:.7rem;height:.7rem;border-radius:50%;background:var(--jaune)}
+.chat-bouton:hover{background:var(--sapin-clair)}
+.chat-bouton:focus-visible{outline-color:var(--jaune);border-radius:99px 99px .35rem 99px}
+.chat-bouton[aria-busy]::before{animation:chat-attente .8s ease-in-out infinite alternate}
+.chat-bouton.cachee,.chat-ouvert .chat-bouton{visibility:hidden}
+@keyframes chat-attente{to{transform:scale(.4)}}
+
+#n8n-chat{
+  --chat--font-family:var(--texte);
+  --chat--color--primary:var(--sapin);
+  --chat--color--secondary:var(--sapin);
+  --chat--border-radius:var(--arrondi);
+  --chat--window--width:min(26rem,100vw);
+  --chat--window--height:min(42rem,100dvh - 3rem);
+  --chat--window--bottom:1.5rem;
+  --chat--window--right:1.5rem;
+  --chat--window--margin-bottom:0;
+  --chat--window--border:0;
+  --chat--window--border-radius:var(--arrondi);
+  --chat--window--z-index:40;
+  --chat--header--background:var(--sapin);
+  --chat--header--color:var(--blanc);
+  --chat--header--padding:1.1rem 4rem 1.1rem 1.25rem;
+  --chat--heading--font-size:1.4rem;
+  --chat--subtitle--font-size:.95rem;
+  --chat--body--background:var(--jaune-pale);
+  --chat--footer--background:var(--blanc);
+  --chat--footer--padding:0;
+  --chat--messages-list--padding:1.1rem;
+  --chat--message--font-size:1.0625rem;
+  --chat--message-line-height:1.5;
+  --chat--message--padding:.8rem 1rem;
+  --chat--message--border-radius:var(--arrondi);
+  --chat--message--margin-bottom:.6rem;
+  --chat--message--bot--background:var(--blanc);
+  --chat--message--bot--color:var(--encre);
+  --chat--message--user--background:var(--sapin);
+  --chat--message--user--color:var(--blanc);
+  --chat--color-typing:var(--sapin);
+  --chat--input--font-size:1.0625rem;
+  --chat--input--line-height:1.5;
+  --chat--input--container--padding:0 .5rem 0 0;
+  --chat--input--padding:1.1rem 0 1.1rem 1.25rem;
+  --chat--textarea--height:3.8rem;
+  --chat--input--text-color:var(--encre);
+  --chat--input--container--border-radius:0;
+  --chat--input--container--border:0;
+  --chat--input--container--background:var(--blanc);
+  --chat--input--send--button--color:var(--sapin);
+  --chat--input--send--button--color-hover:var(--sapin);
+}
+#n8n-chat .chat-window-toggle{display:none}
+#n8n-chat .chat-window{position:relative;box-shadow:0 1rem 3rem rgb(19 36 30 / .35)}
+#n8n-chat .chat-header{gap:.2rem;font-family:var(--titre)}
+#n8n-chat .chat-header p{font-family:var(--texte)}
+#n8n-chat .chat-message{max-width:92%;overflow-wrap:anywhere}
+#n8n-chat .chat-message-markdown :is(p,ul,ol){margin:.6rem 0 0}
+#n8n-chat .chat-message-markdown>:first-child{margin-top:0}
+#n8n-chat .chat-message-markdown :is(ul,ol){padding-left:1.2rem}
+#n8n-chat .chat-message a{color:inherit;font-weight:700;text-decoration:underline}
+#n8n-chat .chat-message-actions{display:none}
+#n8n-chat .chat-inputs{align-items:center}
+.chat-fermer{position:absolute;top:.75rem;right:.75rem;width:3rem;height:3rem;padding:0;border:0;border-radius:50%;background:transparent;color:var(--blanc);font-size:1.9rem;line-height:1}
+.chat-fermer:hover{background:var(--sapin-clair)}
+
+/* Téléphone : au-dessus de la barre du bas, et le chat prend tout l'écran. */
+@media not all and (min-width:62rem){
+  .barre:not(.cachee)~.chat-bouton{bottom:calc(5.4rem + env(safe-area-inset-bottom))}
+}
+@media (max-width:40rem),(max-height:30rem){
+  .chat-ouvert{overflow:hidden}
+  #n8n-chat{--chat--window--width:100vw;--chat--window--height:100dvh;--chat--window--bottom:0px;--chat--window--right:0px;--chat--window--border-radius:0}
+}
