@@ -99,6 +99,7 @@ Même architecture que LOGE&NERJ et Nataliia : widget `@n8n/chat`, flux n8n, Cla
 4. Vider les réservations d'essai de la table de l'agenda.
 5. Chat : dans `flux-recapitulatif.js`, remplacer `apexus.claude@gmail.com` par l'adresse d'Audrey. Dans `flux-chat.js`, mettre la nouvelle adresse du site (`allowedOrigins` et l'adresse de `connaissance.md`). Dans `flux-conversation.js`, retirer la dernière phrase du mail (« encore en démonstration »).
 6. Retirer le bandeau « Démo », les `noindex` et `robots.txt`, et remplacer l'adresse `apexusbertrand.github.io` dans l'en-tête de `index.html`.
+7. Portfolio Apexus : sur https://apexus.fr/IAWebsite/ (dépôt `apexus-bmt-site`, copie dans `apexus-site/`), mettre la nouvelle adresse du site dans la tuile « Réflexes archaïques » et retirer « En finalisation ».
 
 ## À valider avec Audrey
 
