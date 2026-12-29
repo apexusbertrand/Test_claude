@@ -43,7 +43,7 @@ const decider = node({
       mode: 'runOnceForAllItems',
       language: 'javaScript',
       jsCode: `// Vérifie l'accès, puis choisit la suite. Rien ne passe sans un jeton valable, sauf la demande de code.
-const ADMINISTRATEURS = ['apexus.claude@gmail.com']; // adresses qui peuvent ouvrir l'administration
+const ADMINISTRATEURS = ['chamonix@reflexesarchaiques.org', 'apexus.claude@gmail.com']; // adresses qui peuvent ouvrir l'administration
 const CODE_MINUTES = 10;
 const ESSAIS = 5; // par code
 const CODES_PAR_HEURE = 5;

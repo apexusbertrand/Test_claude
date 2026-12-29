@@ -65,7 +65,7 @@ Charte : jaune tournesol (repris de l'ancien site) et vert sapin, titres en Bric
 
 Deux flux sur https://apexus.app.n8n.cloud, à modifier dans `serveur/` puis à reporter dans n8n. Les tests exécutent les nœuds Code de ces fichiers : lancer les tests avant de reporter.
 
-- `serveur/flux-agenda.js`, « Site Réflexes archaïques, Agenda », `t8P00BAltOI6Jeqn` : créneaux publics (jamais de nom), réservation, message de contact. L'adresse qui reçoit les mails est la constante `cabinet`. Le nœud « Vérifier la demande » porte les règles (4 rendez-vous à venir par personne, 10 réservations par heure en tout) et le texte des mails.
+- `serveur/flux-agenda.js`, « Site Réflexes archaïques, Agenda », `t8P00BAltOI6Jeqn` : créneaux publics (jamais de nom), réservation, message de contact. Tout part à Audrey (constante `cabinet`) : un essai sur le site lui écrit pour de vrai. Le nœud « Vérifier la demande » porte les règles (4 rendez-vous à venir par personne, 10 réservations par heure en tout) et le texte des mails.
 - `serveur/flux-administration.js`, « Site Réflexes archaïques, Administration », `yWlfNyvtPrOsE0Ij` : accès, agenda complet, ouverture, fermeture, annulation, discussions du chat, ménage de la nuit. Les adresses qui peuvent entrer sont en tête du nœud « Décider ».
 - Table `agenda_reflexes_archaiques`, `9WFQ6ETgYlKywt4U` : une ligne par créneau ouvert, `id_reservation` vide = libre. Fermer un créneau efface la ligne, annuler la vide.
 - Table `acces_reflexes_archaiques`, `liRyC8ubA7qsFqrH` : empreintes des codes et des jetons, jamais les valeurs.
@@ -93,7 +93,7 @@ Même architecture que LOGE&NERJ et Nataliia : widget `@n8n/chat`, flux n8n, Cla
 
 ## Avant la vraie mise en ligne
 
-1. Dans `flux-agenda.js`, mettre l'adresse d'Audrey dans `cabinet` et `DEMO` à `false`. Dans `flux-administration.js`, ajouter son adresse à `ADMINISTRATEURS`.
+1. Dans `flux-agenda.js`, mettre `DEMO` à `false` (phrases « en démonstration » des deux mails). Vérifier avec Audrey que les créneaux ouverts sont bien les siens : ceux de janvier 2027 ont été mis pour la démo.
 2. Dans les deux flux, remplacer `https://apexusbertrand.github.io` (origine autorisée) par le nouveau domaine, et l'adresse de `admin.html` dans le mail au cabinet.
 3. Mentions légales et politique de confidentialité : le site recueille des coordonnées et des conversations.
 4. Vider les réservations d'essai de la table de l'agenda.

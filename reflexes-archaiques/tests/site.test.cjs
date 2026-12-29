@@ -109,7 +109,7 @@ describe('réservation', { concurrency: true }, () => {
     assert.match(cabinet.sujet, /^Réservation : samedi .* à 10h00, Camille/);
     for (const attendu of ['Rendez-vous : Suivi (50 €)', VISITEUR.email, VISITEUR.telephone]) assert.ok(cabinet.texte.includes(attendu), attendu);
     assert.equal(visiteur.a, VISITEUR.email);
-    assert.match(visiteur.texte, /Samedi .* à 10h00\nSuivi \(50 €\)/);
+    assert.match(visiteur.texte, /Votre rendez-vous est réservé[^]*Samedi .* à 10h00\nSuivi \(50 €\)/);
 
     // Le nom n'est jamais lu comme du HTML, et le site public ne le reçoit pas.
     const admin = await ouvrir('admin.html');
@@ -299,6 +299,9 @@ describe('administration', { concurrency: true }, () => {
     await code('12345678');
     await page.locator('.erreur', { hasText: 'plus valable' }).waitFor();
     assert.equal(bdd.codes.length, 0);
+    assert.deepEqual(await page.evaluate(() => Serveur.appeler('admin', { action: 'code', email: CONFIG.cabinet.email })), { ok: true });
+    assert.equal(bdd.codes.length, 1); // Audrey peut entrer
+    bdd.codes.length = 0;
 
     // Cinq essais faux, puis le bon code ne marche plus.
     await page.click('text=Demander un autre code');
@@ -309,7 +312,7 @@ describe('administration', { concurrency: true }, () => {
     for (let i = 1; i <= 5; i += 1) {
       await code(faux);
       await page.waitForFunction(() => !document.querySelector('#connexion [type=submit]').disabled);
-      assert.equal(bdd.acces[0].essais, i);
+      assert.equal(bdd.acces.find((l) => l.email === 'apexus.claude@gmail.com').essais, i);
     }
     await code(bdd.codes[0]);
     await page.locator('.erreur', { hasText: 'plus valable' }).waitFor();

@@ -5,7 +5,7 @@
 //   POST /webhook/reflexes-archaiques/message   { nom, email, objet, message }
 const agenda = { __rl: true, mode: 'id', value: '9WFQ6ETgYlKywt4U', cachedResultName: 'agenda_reflexes_archaiques' };
 const gmail = { gmailOAuth2: { id: 'Lvc7ImPNsOcz6WAu', name: 'Gmail Claude' } };
-const cabinet = 'apexus.claude@gmail.com'; // reçoit les réservations et les messages. Provisoire : à remplacer par l'adresse d'Audrey.
+const cabinet = 'chamonix@reflexesarchaiques.org'; // reçoit les réservations et les messages
 const origine = 'https://apexusbertrand.github.io';
 const depuisAujourdhui = { conditions: [{ keyName: 'creneau', condition: 'gte', keyValue: expr("{{ $now.setZone('Europe/Paris').toFormat('yyyy-LL-dd') }}") }] };
 
@@ -144,14 +144,15 @@ const mailCabinet = {
     'Prénom : ' + r.prenom, 'Nom : ' + r.nom, 'E-mail : ' + r.email, 'Téléphone : ' + r.telephone, '',
     'Une confirmation part aussi à la personne. Répondre à ce mail lui écrit directement.',
     'Agenda : https://apexusbertrand.github.io/Test_claude/reflexes-archaiques/admin.html',
+    ...(DEMO ? ['', 'Mail envoyé par la nouvelle version du site, encore en démonstration.'] : []),
   ].join('\\n'),
 };
 const mailVisiteur = {
   sujet: 'Votre rendez-vous du ' + quand,
   texte: [
     'Bonjour ' + r.prenom + ',', '',
-    ...(DEMO ? ['Ce mail vient d\\'un site en démonstration. Ce rendez-vous n\\'est pas transmis à Audrey Marat.', ''] : []),
     'Votre rendez-vous est réservé.', '',
+    ...(DEMO ? ['Le site est encore en démonstration : Audrey Marat reçoit votre réservation, mais vérifiez avec elle par SMS avant de vous déplacer.', ''] : []),
     quand.charAt(0).toUpperCase() + quand.slice(1),
     RENDEZ_VOUS[r.rendezVous],
     'Audrey Marat, réflexes archaïques',
@@ -463,4 +464,4 @@ export default workflow('reflexes-archaiques-agenda', 'Site Réflexes archaïque
   .add(mailMessage.onError(messageEchoue))
   .add(sticky(`## Agenda public du site Réflexes archaïques
 Trois demandes du site : la liste des créneaux (jamais de nom), une réservation, un message de contact. L'agenda est la table agenda_reflexes_archaiques : une ligne par créneau ouvert, id_reservation vide = libre. Le créneau est pris par une écriture filtrée sur « encore libre », donc jamais deux fois.
-Mails provisoirement à apexus.claude. L'administration a son propre flux. Source : reflexes-archaiques/serveur/flux-agenda.js.`, [], { position: [0, -240], width: 900, height: 180, color: 5 }));
+Réservations et messages partent à chamonix@reflexesarchaiques.org. L'administration a son propre flux. Source : reflexes-archaiques/serveur/flux-agenda.js.`, [], { position: [0, -240], width: 900, height: 180, color: 5 }));
